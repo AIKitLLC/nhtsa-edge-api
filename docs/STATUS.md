@@ -53,6 +53,7 @@ Nine issues are open. None use `status:blocked`. Milestone fields are empty beca
 | [#79](https://github.com/AIKitLLC/nhtsa-edge-api/issues/79) Full VIN decode on the web (lazy pattern shards) + per-field truth table (FIELD_TRUTH) | `type:feature`, `area:data` | none |
 | [#81](https://github.com/AIKitLLC/nhtsa-edge-api/issues/81) Web demo: stale not-comparable labels (legacy diffVinFields) + 135-file snapshot — pack core into core.bin | `type:bug`, `area:data` | none |
 | [#74](https://github.com/AIKitLLC/nhtsa-edge-api/issues/74) Monthly vPIC upgrade process for the rulite chain: runbook + new-dump check workflow | `type:docs`, `area:pipeline` | none |
+| [#31](https://github.com/AIKitLLC/nhtsa-edge-api/issues/31) Add SEC Form 144 insider sale notices dataset | `type:feature`, `area:routes`, `area:pipeline`, `area:data`, `status:in-progress`, `priority:p2` | M3 Further public datasets |
 | [#22](https://github.com/AIKitLLC/nhtsa-edge-api/issues/22) Follow-ups from Security review of #21 (non-blocking) | none | none |
 | [#8](https://github.com/AIKitLLC/nhtsa-edge-api/issues/8) Bundle an offline copy of NHTSA safety recalls | `type:feature`, `area:pipeline`, `area:routes`, `status:ready`, `priority:p2` | M2 Dataset completeness |
 | [#10](https://github.com/AIKitLLC/nhtsa-edge-api/issues/10) Add NHTSA complaints and [NCAP](https://www.nhtsa.gov/ratings) (New Car Assessment Program) crash-test ratings | `type:feature`, `area:enrichment`, `status:ready`, `priority:p2` | M2 Dataset completeness |
@@ -91,7 +92,7 @@ None exist. The milestones list for this repository was empty on 2026-10-15. The
 | :-- | :-- | :-- |
 | M1 Foundation | Offline vPIC decoder, dataset hub, weekly git-tracked data, dev deploy. Shipped on `main`. | none open |
 | M2 Dataset completeness | Hub datasets that are partial or planned: offline recalls, complaints and NCAP (full fuel economy shipped in #26) | #8, #10 |
-| M3 Further public datasets | Sources named in `HANDOFF.md`: United Kingdom DVSA MOT history, Australian Green Vehicle Guide, Euro NCAP | #11, #12, #13 |
+| M3 Further public datasets | Sources named in `HANDOFF.md`: United Kingdom DVSA MOT history, Australian Green Vehicle Guide, Euro NCAP; plus SEC Form 144 (#31) | #11, #12, #13, #31 |
 
 ## CI
 
