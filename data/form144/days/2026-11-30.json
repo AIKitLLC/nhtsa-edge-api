@@ -1,0 +1,4344 @@
+{
+ "date": "2026-11-30",
+ "indexCount": 161,
+ "failed": [],
+ "notices": [
+  {
+   "ticker": "KNTK",
+   "cik": "1692787",
+   "issuer": "Kinetik Holdings Inc.",
+   "name": "ISQ Global Fund II GP LLC",
+   "relationships": [
+    "10% Stockholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0000905148-26-005190",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A Common Stock",
+     "shares_to_sell": 852042,
+     "market_value": 48038127.96,
+     "shares_outstanding": 82464974,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Goldman Sachs & Co. LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "FRHC",
+   "cik": "924805",
+   "issuer": "Freedom Holding Corp.",
+   "name": "Yerdessov Azamat",
+   "relationships": [
+    "Freedom Life Chief Exec. Ofc."
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0000929638-26-004449",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "COMMON",
+     "shares_to_sell": 12500,
+     "market_value": 2106000,
+     "shares_outstanding": 63787666,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "The Nasdaq Capital M",
+     "broker": "Freedom Finance Global PLC"
+    }
+   ]
+  },
+  {
+   "ticker": "FRHC",
+   "cik": "924805",
+   "issuer": "Freedom Holding Corp.",
+   "name": "Zhumagulov Aidos",
+   "relationships": [
+    "BoD Member, Freedom Bank KZ & Advisor, Dev & Intl"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0000929638-26-004451",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock, par value $0.001 per share",
+     "shares_to_sell": 6000,
+     "market_value": 1000380,
+     "shares_outstanding": 63787666,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "The Nasdaq Capital M",
+     "broker": "Freedom Finance Global PLC"
+    }
+   ]
+  },
+  {
+   "ticker": "LEGH",
+   "cik": "1436208",
+   "issuer": "Legacy Housing Corp",
+   "name": "Hodgson 2015 Grandchild Trust",
+   "relationships": [
+    "CO-FOUNDER"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001000275-26-000137",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-13"
+   ],
+   "securities": [
+    {
+     "security_title": "COMMON",
+     "shares_to_sell": 16500,
+     "market_value": 491002,
+     "shares_outstanding": 23783038,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "RBC CAPITAL MARKETS LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "CDRE",
+   "cik": "1860543",
+   "issuer": "Cadre Holdings, Inc.",
+   "name": "Warren B. Kanders",
+   "relationships": [
+    "Officer, Director, 10% Stockholder"
+   ],
+   "form_type": "144/A",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001104659-26-132846",
+   "replaces_accession_number": "0001628280-26-058903",
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 1417039,
+     "market_value": 42511170,
+     "shares_outstanding": 42920853,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "J.P. Morgan"
+    }
+   ]
+  },
+  {
+   "ticker": "CMP",
+   "cik": "1227654",
+   "issuer": "Compass Minerals International, Inc.",
+   "name": "KM&T Investment Holdings, LLC",
+   "relationships": [
+    "10% Stockholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-27",
+   "accession_number": "0001193125-26-480736",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 2177559,
+     "market_value": 48124053.9,
+     "shares_outstanding": 42158426,
+     "approximate_sale_date": "2026-11-27",
+     "exchange": "NYSE",
+     "broker": "Goldman Sachs & Co. LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "CB",
+   "cik": "896159",
+   "issuer": "Chubb Limited",
+   "name": "Olivier Steimer",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001193125-26-480950",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2000,
+     "market_value": 762040,
+     "shares_outstanding": 382079222,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Lombard Odier & Cie SA"
+    }
+   ]
+  },
+  {
+   "ticker": "AFG",
+   "cik": "1042046",
+   "issuer": "American Financial Group, Inc.",
+   "name": "John I. Von Lehman",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001193125-26-481156",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 2526,
+     "market_value": 407165.94,
+     "shares_outstanding": 82757593,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Schwab Institutional"
+    }
+   ]
+  },
+  {
+   "ticker": "PAYC",
+   "cik": "1590955",
+   "issuer": "Paycom Software, Inc.",
+   "name": "Hadlock Terrell Shane",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001193125-26-482175",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 1324,
+     "market_value": 319130.47,
+     "shares_outstanding": 45033456,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Co."
+    }
+   ]
+  },
+  {
+   "ticker": "DHR",
+   "cik": "313616",
+   "issuer": "DANAHER CORP /DE/",
+   "name": "The Mitchell P. Rales Family Foundation",
+   "relationships": [
+    "See Remarks"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001193125-26-482356",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 70000,
+     "market_value": 16022300,
+     "shares_outstanding": 703530815,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Monness, Crespi, Hardt & Co., Inc"
+    }
+   ]
+  },
+  {
+   "ticker": "ALMR",
+   "cik": "2104204",
+   "issuer": "Alamar Biosciences, Inc.",
+   "name": "Illumina Innovation Fund II, L.P.",
+   "relationships": [
+    "Affiliate of director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001193125-26-482525",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 94974,
+     "market_value": 2680869.09,
+     "shares_outstanding": 69481651,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "Nasdaq",
+     "broker": "JP Morgan Securities LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "MWH",
+   "cik": "2065636",
+   "issuer": "SOLV Energy, Inc.",
+   "name": "ASP Endeavor Investco LP",
+   "relationships": [
+    "10% Stockholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001193125-26-482563",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A common stock",
+     "shares_to_sell": 901496,
+     "market_value": 23709344.8,
+     "shares_outstanding": 136406387,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Citadel Securities, LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "MWH",
+   "cik": "2065636",
+   "issuer": "SOLV Energy, Inc.",
+   "name": "ASP VIII Alternative Investments Solstice, L.P.",
+   "relationships": [
+    "10% Stockholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001193125-26-482565",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A common stock",
+     "shares_to_sell": 5486739,
+     "market_value": 144301235.7,
+     "shares_outstanding": 136406387,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Citadel Securities, LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "MWH",
+   "cik": "2065636",
+   "issuer": "SOLV Energy, Inc.",
+   "name": "ASP SOLV Aggregator LP",
+   "relationships": [
+    "10% Stockholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001193125-26-482567",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A common stock",
+     "shares_to_sell": 2575946,
+     "market_value": 67747379.8,
+     "shares_outstanding": 136406387,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Citadel Securities, LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "MWH",
+   "cik": "2065636",
+   "issuer": "SOLV Energy, Inc.",
+   "name": "SOLV Energy Management Holdings LP",
+   "relationships": [
+    "10% Stockholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001193125-26-482569",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A Common Stock",
+     "shares_to_sell": 1496918,
+     "market_value": 39368943.4,
+     "shares_outstanding": 136406387,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Citadel Securities, LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "ENVA",
+   "cik": "1529864",
+   "issuer": "ENOVA INTERNATIONAL INC.",
+   "name": "KIRK CHARTIER",
+   "relationships": [
+    "OFFICER"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076222",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "COMMON",
+     "shares_to_sell": 18478,
+     "market_value": 3080097,
+     "shares_outstanding": 24460078,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "ENOVA INTERNATIONAL",
+     "broker": "MERRILL LYNCH"
+    }
+   ]
+  },
+  {
+   "ticker": "IRON",
+   "cik": "1816736",
+   "issuer": "Disc Medicine, Inc.",
+   "name": "Atlas Venture Fund XII, LP",
+   "relationships": [
+    "Shareholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076279",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-07-30"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 203,
+     "market_value": 18259.85,
+     "shares_outstanding": 45540842,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "Nasdaq",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "IRON",
+   "cik": "1816736",
+   "issuer": "Disc Medicine, Inc.",
+   "name": "Atlas Venture Fund X, LP",
+   "relationships": [
+    "Shareholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076280",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-07-30"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 25545,
+     "market_value": 2297772.75,
+     "shares_outstanding": 45540842,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "Nasdaq",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "IRON",
+   "cik": "1816736",
+   "issuer": "Disc Medicine, Inc.",
+   "name": "Atlas Venture Opportunity Fund I, LP",
+   "relationships": [
+    "Shareholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076281",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-07-30"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 10523,
+     "market_value": 946543.85,
+     "shares_outstanding": 45540842,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "Nasdaq",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "IRON",
+   "cik": "1816736",
+   "issuer": "Disc Medicine, Inc.",
+   "name": "Atlas Venture Opportunity Fund II, LP",
+   "relationships": [
+    "Shareholder"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076282",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-07-30"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 8758,
+     "market_value": 787782.1,
+     "shares_outstanding": 45540842,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "Nasdaq",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "TYRA",
+   "cik": "1863127",
+   "issuer": "Tyra Biosciences, Inc.",
+   "name": "Yuliya Rueb",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076286",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-03-06"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 42261,
+     "market_value": 940000,
+     "shares_outstanding": 69082747,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "Nasdaq",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "VAL",
+   "cik": "314808",
+   "issuer": "Valaris Ltd",
+   "name": "Christopher Weber",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076298",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common stock",
+     "shares_to_sell": 48918,
+     "market_value": 3852727,
+     "shares_outstanding": 69443058,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "VAL",
+   "cik": "314808",
+   "issuer": "Valaris Ltd",
+   "name": "Catherine Hughes",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076299",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common stock",
+     "shares_to_sell": 6000,
+     "market_value": 478320,
+     "shares_outstanding": 69443058,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "VAL",
+   "cik": "314808",
+   "issuer": "Valaris Ltd",
+   "name": "Davor Vukadin",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076300",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common stock",
+     "shares_to_sell": 11478,
+     "market_value": 901429,
+     "shares_outstanding": 69443058,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "SKWD",
+   "cik": "1519449",
+   "issuer": "Skyward Specialty Insurance Inc.",
+   "name": "John Burkahrt III",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076301",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-26"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 12784,
+     "market_value": 812150.78,
+     "shares_outstanding": 44521162,
+     "approximate_sale_date": "2026-11-27",
+     "exchange": "NYSE",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "ECL",
+   "cik": "31462",
+   "issuer": "Ecolab Inc.",
+   "name": "Darrell R. Brown",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076311",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 17274,
+     "market_value": 5383788,
+     "shares_outstanding": 280467785,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC - Executive Services"
+    }
+   ]
+  },
+  {
+   "ticker": "SKWD",
+   "cik": "1519449",
+   "issuer": "Skyward Specialty Insurance Inc",
+   "name": "Sandip Kapadia",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001628280-26-076326",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 27862,
+     "market_value": 1777603.02,
+     "shares_outstanding": 44521162,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Merrill Lynch"
+    }
+   ]
+  },
+  {
+   "ticker": "META",
+   "cik": "1326801",
+   "issuer": "Meta Platforms, Inc.",
+   "name": "Olivan Javier",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001921094-26-001260",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-11-17"
+   ],
+   "securities": [
+    {
+     "security_title": "Class A Common Shares",
+     "shares_to_sell": 1466,
+     "market_value": 925031,
+     "shares_outstanding": 2214472367,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Charles Schwab & Co., Inc."
+    }
+   ]
+  },
+  {
+   "ticker": "ROK",
+   "cik": "1024478",
+   "issuer": "ROCKWELL AUTOMATION, INC",
+   "name": "Perducat Cyril",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001921094-26-001261",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2980,
+     "market_value": 1194522,
+     "shares_outstanding": 109758673,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Charles Schwab & Co., Inc."
+    }
+   ]
+  },
+  {
+   "ticker": "BLND",
+   "cik": "1855747",
+   "issuer": "Blend Labs, Inc.",
+   "name": "Ghamsari Nima",
+   "relationships": [
+    "Officer",
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001921094-26-001262",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-06-15"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 28839,
+     "market_value": 24445,
+     "shares_outstanding": 235014095,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Charles Schwab & Co., Inc."
+    }
+   ]
+  },
+  {
+   "ticker": "U",
+   "cik": "1810806",
+   "issuer": "Unity Software Inc.",
+   "name": "Blum Alexander",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001921094-26-001263",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-05-15"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 52719,
+     "market_value": 2684192,
+     "shares_outstanding": 443828709,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Charles Schwab & Co., Inc."
+    }
+   ]
+  },
+  {
+   "ticker": "BWA",
+   "cik": "908255",
+   "issuer": "BORGWARNER INC",
+   "name": "McKenzie Isabelle",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001921094-26-001264",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 5000,
+     "market_value": 253955,
+     "shares_outstanding": 200814060,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Charles Schwab & Co., Inc."
+    }
+   ]
+  },
+  {
+   "ticker": "RDWR",
+   "cik": "1094366",
+   "issuer": "RADWARE LTD",
+   "name": "Moshe Meir",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001949846-26-000691",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "COMMON",
+     "shares_to_sell": 75800,
+     "market_value": 3048961,
+     "shares_outstanding": 42080000,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "THE CHARLES SCHWAB CORPORATION"
+    }
+   ]
+  },
+  {
+   "ticker": "IHT",
+   "cik": "82473",
+   "issuer": "INNSUITES HOSPITALITY TRUST",
+   "name": "WIRTH JAMES F",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001949846-26-000692",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 70000,
+     "market_value": 72800,
+     "shares_outstanding": 11224569,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Charles Schwab Corp."
+    }
+   ]
+  },
+  {
+   "ticker": "PCTY",
+   "cik": "1591698",
+   "issuer": "PAYLOCITY HOLDING CORPORATION",
+   "name": "ROBIN L PEDERSON",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011599",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 6047,
+     "market_value": 1077648.57,
+     "shares_outstanding": 51963311,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "PLXS",
+   "cik": "785786",
+   "issuer": "PLEXUS CORP.",
+   "name": "ANGELO M NINIVAGGI",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011600",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1996,
+     "market_value": 399718.96,
+     "shares_outstanding": 26563872,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "DOCS",
+   "cik": "1516513",
+   "issuer": "DOXIMITY, INC.",
+   "name": "MATTHEW SONEFELDT",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011601",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 23394,
+     "market_value": 684547.09,
+     "shares_outstanding": 127521009,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "WAB",
+   "cik": "943452",
+   "issuer": "WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORPORATION",
+   "name": "DAVID L DENINNO",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011602",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2625,
+     "market_value": 775417.39,
+     "shares_outstanding": 167802384,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "TRAX",
+   "cik": "2091349",
+   "issuer": "FIRST TRACKS BIOTHERAPEUTICS, INC.",
+   "name": "JOHN SCHMID",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011603",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 23000,
+     "market_value": 1156329.6,
+     "shares_outstanding": 42017901,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "CLH",
+   "cik": "822818",
+   "issuer": "CLEAN HARBORS, INC.",
+   "name": "JOHN WELCH",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011604",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 450,
+     "market_value": 133308,
+     "shares_outstanding": 52729841,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "NDAQ",
+   "cik": "1120193",
+   "issuer": "NASDAQ, INC.",
+   "name": "CHARLENE BEGLEY",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011605",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 7400,
+     "market_value": 804084.74,
+     "shares_outstanding": 554962751,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "APH",
+   "cik": "820313",
+   "issuer": "AMPHENOL CORPORATION",
+   "name": "LUC WALTER",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011606",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 100000,
+     "market_value": 7768160,
+     "shares_outstanding": 2469261188,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "KRSA",
+   "cik": "1755237",
+   "issuer": "KORSANA BIOSCIENCES, INC.",
+   "name": "RHONDA CHICKO",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011607",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2000,
+     "market_value": 88150,
+     "shares_outstanding": 45541358,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "GWRE",
+   "cik": "1528396",
+   "issuer": "GUIDEWIRE SOFTWARE, INC.",
+   "name": "MIKE ROSENBAUM",
+   "relationships": [
+    "Officer",
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011608",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-10-14"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1200,
+     "market_value": 177480,
+     "shares_outstanding": 81992669,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "ATEX",
+   "cik": "1304492",
+   "issuer": "ANTERIX INC.",
+   "name": "THOMAS KUHN",
+   "relationships": [
+    "Director",
+    "Executive Chairman"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011609",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-21"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 5000,
+     "market_value": 425000,
+     "shares_outstanding": 19671740,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "SITM",
+   "cik": "1451809",
+   "issuer": "SITIME CORPORATION",
+   "name": "LIONEL FABRICE BONNOT",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011610",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1000,
+     "market_value": 450000,
+     "shares_outstanding": 30209731,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "OTHER",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "ESTC",
+   "cik": "1707753",
+   "issuer": "ELASTIC N.V.",
+   "name": "STICHTING RNYB",
+   "relationships": [
+    "Affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011611",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 24405,
+     "market_value": 2059081.58,
+     "shares_outstanding": 105699302,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "ATRC",
+   "cik": "1323885",
+   "issuer": "ATRICURE, INC.",
+   "name": "KARL DAHLQUIST",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011612",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 5964,
+     "market_value": 329928.48,
+     "shares_outstanding": 50922283,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "DOCU",
+   "cik": "1261333",
+   "issuer": "DOCUSIGN, INC.",
+   "name": "JAMES A BEER",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011613",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-06-17"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 450,
+     "market_value": 36000,
+     "shares_outstanding": 186902452,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "ESTC",
+   "cik": "1707753",
+   "issuer": "ELASTIC N.V.",
+   "name": "SHAY-SHALOM BANON",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011614",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 150000,
+     "market_value": 12699140,
+     "shares_outstanding": 105699302,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "MIRM",
+   "cik": "1759425",
+   "issuer": "MIRUM PHARMACEUTICALS, INC.",
+   "name": "ERIC BJERKHOLT",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011615",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-03-09"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 5000,
+     "market_value": 541345,
+     "shares_outstanding": 65282044,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "MIRM",
+   "cik": "1759425",
+   "issuer": "MIRUM PHARMACEUTICALS, INC.",
+   "name": "PETER J RADOVICH",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011616",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-10"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 4392,
+     "market_value": 483120,
+     "shares_outstanding": 65282044,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "WWD",
+   "cik": "108312",
+   "issuer": "WOODWARD, INC.",
+   "name": "JOHN D COHN",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011617",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2000,
+     "market_value": 709280,
+     "shares_outstanding": 58337934,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "PANW",
+   "cik": "1327567",
+   "issuer": "PALO ALTO NETWORKS, INC.",
+   "name": "JAMES GOETZ",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011618",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 47500,
+     "market_value": 19335530.5,
+     "shares_outstanding": 821000000,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "GSBC",
+   "cik": "854560",
+   "issuer": "GREAT SOUTHERN BANCORP, INC.",
+   "name": "MARK MAPLES",
+   "relationships": [
+    "Vice President of Subsidiary"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011619",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1200,
+     "market_value": 93204,
+     "shares_outstanding": 10667515,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "NU",
+   "cik": "1691493",
+   "issuer": "NU HOLDINGS LTD.",
+   "name": "HENRIQUE CAMOSSA SALDANHA FRAGELLI& ROBERTA NARIKAWA",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011620",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 20000,
+     "market_value": 260066,
+     "shares_outstanding": 3833072934,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "AOSL",
+   "cik": "1387467",
+   "issuer": "ALPHA AND OMEGA SEMICONDUCTOR LIMITED",
+   "name": "MICHAEL J SALAMEH",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011621",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-17"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1002,
+     "market_value": 27054,
+     "shares_outstanding": 30314400,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "GDYN",
+   "cik": "1743725",
+   "issuer": "GRID DYNAMICS HOLDINGS, INC.",
+   "name": "BGV OPPORTUNITY FUND, L.P. ,LP C/OBGV OPPORTUNITY FUND PARTNERS LLCPARTNER",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011622",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 100000,
+     "market_value": 1435000,
+     "shares_outstanding": 80370132,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "COHR",
+   "cik": "820318",
+   "issuer": "COHERENT CORP.",
+   "name": "ROBERT P BEARD",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011623",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2000,
+     "market_value": 485990,
+     "shares_outstanding": 196958669,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "TVTX",
+   "cik": "1438533",
+   "issuer": "TRAVERE THERAPEUTICS, INC.",
+   "name": "ERIC DUBE",
+   "relationships": [
+    "Director",
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011624",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-06-16"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 56265,
+     "market_value": 3091761.75,
+     "shares_outstanding": 95992155,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "BDX",
+   "cik": "10795",
+   "issuer": "BECTON, DICKINSON AND COMPANY",
+   "name": "MICHAEL FELD",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011625",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-05-27"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 128,
+     "market_value": 28078.08,
+     "shares_outstanding": 271102845,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "PI",
+   "cik": "1114995",
+   "issuer": "IMPINJ, INC.",
+   "name": "CHRIS DIORIO",
+   "relationships": [
+    "Director",
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011626",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-02-23"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 10000,
+     "market_value": 1623200,
+     "shares_outstanding": 30859581,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "SOPH",
+   "cik": "1840706",
+   "issuer": "SOPHIA GENETICS SA",
+   "name": "Daan van Well",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011627",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-06-11"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1621,
+     "market_value": 10552.71,
+     "shares_outstanding": 85658321,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "FTNT",
+   "cik": "1262039",
+   "issuer": "FORTINET, INC.",
+   "name": "JANET NAPOLITANO",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011628",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 665,
+     "market_value": 92754.2,
+     "shares_outstanding": 734709741,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "CYTK",
+   "cik": "1061983",
+   "issuer": "CYTOKINETICS, INCORPORATED",
+   "name": "ROBERT HARRINGTON",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011629",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2000,
+     "market_value": 121020,
+     "shares_outstanding": 139303351,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "DBX",
+   "cik": "1467623",
+   "issuer": "DROPBOX INC",
+   "name": "SARAH SCHUBACH",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011630",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-06-04"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1276,
+     "market_value": 47390.64,
+     "shares_outstanding": 149273511,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "PLXS",
+   "cik": "785786",
+   "issuer": "PLEXUS CORP.",
+   "name": "KAREN M. RAPP",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011631",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-02-06"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 500,
+     "market_value": 97350,
+     "shares_outstanding": 26563872,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "RNG",
+   "cik": "1384905",
+   "issuer": "RingCentral, Inc.",
+   "name": "TARUN ARORA",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011632",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-05-22"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 3616,
+     "market_value": 258037.76,
+     "shares_outstanding": 74700813,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "WDAY",
+   "cik": "1327811",
+   "issuer": "WORKDAY, INC.",
+   "name": "GERRIT KAZMAIER",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011633",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-28"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 22758,
+     "market_value": 4140362.94,
+     "shares_outstanding": 194000000,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "CDNA",
+   "cik": "1217234",
+   "issuer": "CAREDX INC",
+   "name": "JESSICA MENG",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011634",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-28"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 5000,
+     "market_value": 385800,
+     "shares_outstanding": 525432786,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "CDNA",
+   "cik": "1217234",
+   "issuer": "CAREDX INC",
+   "name": "JEFFREY NOVACK",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011635",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-03"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 5468,
+     "market_value": 421910.88,
+     "shares_outstanding": 52542786,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "SYNA",
+   "cik": "817720",
+   "issuer": "SYNAPTICS INCORPORATED",
+   "name": "LISA BODENSTEINER",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011636",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 16808,
+     "market_value": 1971074.16,
+     "shares_outstanding": 39728516,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "RELY",
+   "cik": "1782170",
+   "issuer": "Remitly Global, Inc.",
+   "name": "PANKAJ SHARMA",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011637",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-11-18"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 16000,
+     "market_value": 349440,
+     "shares_outstanding": 214012570,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "WDAY",
+   "cik": "1327811",
+   "issuer": "WORKDAY, INC.",
+   "name": "RICHARD SAUER",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011638",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-29"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 9583,
+     "market_value": 1743435.19,
+     "shares_outstanding": 194000000,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "PHVS",
+   "cik": "1830487",
+   "issuer": "PHARVARIS N.V.",
+   "name": "JOHANNES GER. CHRIS. PE SCHIKAN",
+   "relationships": [
+    "Officer",
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011639",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 30000,
+     "market_value": 1036287,
+     "shares_outstanding": 65210590,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "SIBN",
+   "cik": "1459839",
+   "issuer": "SI-BONE, INC.",
+   "name": "ANSHUL MAHESHWARI",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011640",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-12-17"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2023,
+     "market_value": 50635.69,
+     "shares_outstanding": 45113087,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "BFH",
+   "cik": "1101215",
+   "issuer": "BREAD FINANCIAL HOLDINGS INC",
+   "name": "RALPH ANDRETTA",
+   "relationships": [
+    "Director",
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011641",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 75000,
+     "market_value": 7062750,
+     "shares_outstanding": 37961242,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "INTA",
+   "cik": "1565687",
+   "issuer": "Intapp, Inc.",
+   "name": "JOHN HALL",
+   "relationships": [
+    "Director",
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011642",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-12-15"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 15000,
+     "market_value": 691350,
+     "shares_outstanding": 76651377,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "NBIX",
+   "cik": "914475",
+   "issuer": "NEUROCRINE BIOSCIENCES, INC.",
+   "name": "JULIE COOKE",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011643",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 7557,
+     "market_value": 1248265.26,
+     "shares_outstanding": 101218643,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "ALRM",
+   "cik": "1459200",
+   "issuer": "ALARM.COM HOLDINGS, INC.",
+   "name": "DANIEL KERZNER",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011644",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 47500,
+     "market_value": 3161301.75,
+     "shares_outstanding": 49049132,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "MSI",
+   "cik": "68505",
+   "issuer": "MOTOROLA SOLUTIONS, INC.",
+   "name": "GREGORY Q BROWN",
+   "relationships": [
+    "Officer",
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011645",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 40000,
+     "market_value": 21732328,
+     "shares_outstanding": 165333940,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "PHVS",
+   "cik": "1830487",
+   "issuer": "PHARVARIS N.V.",
+   "name": "ROBERT 70,791,931",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011646",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 15000,
+     "market_value": 518154,
+     "shares_outstanding": 70791931,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "MSI",
+   "cik": "68505",
+   "issuer": "MOTOROLA SOLUTIONS, INC.",
+   "name": "JASON J WINKLER",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011647",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 17308,
+     "market_value": 9424206,
+     "shares_outstanding": 165333940,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "LUXE",
+   "cik": "1831907",
+   "issuer": "LUXEXPERIENCE B.V.",
+   "name": "MARTIN BEER",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001950047-26-011648",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-12-10"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1220874,
+     "market_value": 13637162.58,
+     "shares_outstanding": 139699831,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Morgan Stanley Smith Barney LLC Executive Financial Services"
+    }
+   ]
+  },
+  {
+   "ticker": "TLN",
+   "cik": "1622536",
+   "issuer": "TALEN ENERGY CORPORATION",
+   "name": "Andrew M. Wright",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001958244-26-000751",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-26"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 181,
+     "market_value": 67404.4,
+     "shares_outstanding": 43505312,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASD",
+     "broker": "Goldman Sachs & Co. LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "CWK",
+   "cik": "1628369",
+   "issuer": "Cushman & Wakefield Ltd.",
+   "name": "JOHNSTON NEIL O",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008373",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 10000,
+     "market_value": 143100,
+     "shares_outstanding": 234755504,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "ANF",
+   "cik": "1018840",
+   "issuer": "ABERCROMBIE & FITCH CO /DE/",
+   "name": "Nunez Arturo",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008374",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 500,
+     "market_value": 92195,
+     "shares_outstanding": 42434377,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "CARL",
+   "cik": "1794546",
+   "issuer": "CARLSMED, INC.",
+   "name": "Bertolini Jeffrey",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008375",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-03-12"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 242,
+     "market_value": 4808.54,
+     "shares_outstanding": 27404088,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "VREX",
+   "cik": "1681622",
+   "issuer": "Varex Imaging Corp",
+   "name": "Kunkel Jay K.",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008376",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 8500,
+     "market_value": 149770,
+     "shares_outstanding": 42500000,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "FSLY",
+   "cik": "1517413",
+   "issuer": "Fastly, Inc.",
+   "name": "PAISLEY CHRISTOPHER B",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008377",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-02-26"
+   ],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 1000,
+     "market_value": 16750,
+     "shares_outstanding": 161200000,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "PGR",
+   "cik": "80661",
+   "issuer": "PROGRESSIVE CORP/OH/",
+   "name": "Clawson William L. II",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008378",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-20"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2733,
+     "market_value": 645589.26,
+     "shares_outstanding": 579362175,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "RMD",
+   "cik": "943819",
+   "issuer": "RESMED INC",
+   "name": "Leong Justin",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008379",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2500,
+     "market_value": 604325,
+     "shares_outstanding": 140657071,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "JBLU",
+   "cik": "1158463",
+   "issuer": "JETBLUE AIRWAYS CORP",
+   "name": "Clements Carol Ann",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008380",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-04-30"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2000,
+     "market_value": 7560,
+     "shares_outstanding": 377351854,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "HIMS",
+   "cik": "1773751",
+   "issuer": "Hims & Hers Health, Inc.",
+   "name": "Boughton Soleil",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008381",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-05-21"
+   ],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 3458,
+     "market_value": 51870,
+     "shares_outstanding": 226034799,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "ENSG",
+   "cik": "1125376",
+   "issuer": "ENSIGN GROUP, INC",
+   "name": "Blouin Ann Scott",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008382",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-27"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 450,
+     "market_value": 83259,
+     "shares_outstanding": 58340666,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "KEYS",
+   "cik": "1601046",
+   "issuer": "Keysight Technologies, Inc.",
+   "name": "NARAYANAN KAILASH",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008383",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-03-30"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 7056,
+     "market_value": 2010960,
+     "shares_outstanding": 170244745,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "ESP",
+   "cik": "33533",
+   "issuer": "ESPEY MFG & ELECTRONICS CORP",
+   "name": "HELMETAG CARL",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008384",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1600,
+     "market_value": 59136,
+     "shares_outstanding": 2995922,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "PGNY",
+   "cik": "1551306",
+   "issuer": "Progyny, Inc.",
+   "name": "Swartz Allison",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008385",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-06-25"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1835,
+     "market_value": 67372.03,
+     "shares_outstanding": 73647334,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "TENB",
+   "cik": "1660280",
+   "issuer": "Tenable Holdings, Inc.",
+   "name": "Anschutz Barron",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008386",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 30000,
+     "market_value": 1475250,
+     "shares_outstanding": 104507623,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "SFM",
+   "cik": "1575515",
+   "issuer": "Sprouts Farmers Market, Inc.",
+   "name": "Bahrenburg James H",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008387",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 1250,
+     "market_value": 62881.25,
+     "shares_outstanding": 92232635,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "TTWO",
+   "cik": "946581",
+   "issuer": "TAKE TWO INTERACTIVE SOFTWARE INC",
+   "name": "Moses Jon J",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008388",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 500,
+     "market_value": 117949.95,
+     "shares_outstanding": 187213488,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "ARW",
+   "cik": "7536",
+   "issuer": "ARROW ELECTRONICS, INC.",
+   "name": "Kerin Andrew Charles",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008389",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 1694,
+     "market_value": 304200.05,
+     "shares_outstanding": 50557510,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "EHC",
+   "cik": "785161",
+   "issuer": "Encompass Health Corp",
+   "name": "COLTHARP DOUGLAS E",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008390",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 58136,
+     "market_value": 7957655.68,
+     "shares_outstanding": 98653384,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "WD",
+   "cik": "1497770",
+   "issuer": "Walker & Dunlop, Inc.",
+   "name": "THEOBALD STEPHEN P",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008391",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 8344,
+     "market_value": 363539.19,
+     "shares_outstanding": 34534009,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "HUN",
+   "cik": "1307954",
+   "issuer": "Huntsman CORP",
+   "name": "DULA SONIA",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008392",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 34019,
+     "market_value": 319482.04,
+     "shares_outstanding": 175334351,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "OKLO",
+   "cik": "1849056",
+   "issuer": "Oklo Inc.",
+   "name": "Petit de Mange Edward",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008393",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 305,
+     "market_value": 6409.21,
+     "shares_outstanding": 195289593,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "OKLO",
+   "cik": "1849056",
+   "issuer": "Oklo Inc.",
+   "name": "Hanson John",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008394",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 362,
+     "market_value": 7607,
+     "shares_outstanding": 195289593,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "OKLO",
+   "cik": "1849056",
+   "issuer": "Oklo Inc.",
+   "name": "Goodwin William Carroll Murphy",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008395",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 387,
+     "market_value": 8132.34,
+     "shares_outstanding": 195289593,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "TOST",
+   "cik": "1650164",
+   "issuer": "Toast, Inc.",
+   "name": "Bennett Richard Kent",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008396",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 5256,
+     "market_value": 179124.48,
+     "shares_outstanding": 519000000,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "OKLO",
+   "cik": "1849056",
+   "issuer": "Oklo Inc.",
+   "name": "Renner Alexandra",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008397",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 2172,
+     "market_value": 45641.98,
+     "shares_outstanding": 195289593,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "OKLO",
+   "cik": "1849056",
+   "issuer": "Oklo Inc.",
+   "name": "Webster Ryan",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008398",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 146,
+     "market_value": 3068.01,
+     "shares_outstanding": 195289593,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "CRCT",
+   "cik": "1828962",
+   "issuer": "Cricut, Inc.",
+   "name": "Tuttle Matt",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008399",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 52550,
+     "market_value": 456397.75,
+     "shares_outstanding": 55276866,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "TENB",
+   "cik": "1660280",
+   "issuer": "Tenable Holdings, Inc.",
+   "name": "Thurmond Mark C.",
+   "relationships": [
+    "Officer",
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008400",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-03"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 20841,
+     "market_value": 1042051.07,
+     "shares_outstanding": 104507623,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "BETA",
+   "cik": "1784570",
+   "issuer": "BETA Technologies, Inc.",
+   "name": "Clark Kyle",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008401",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-14"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 15000,
+     "market_value": 268130.78,
+     "shares_outstanding": 225439576,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "VYX",
+   "cik": "70866",
+   "issuer": "NCR Voyix Corp",
+   "name": "Sterrett Kelli",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008402",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 16386,
+     "market_value": 170509.71,
+     "shares_outstanding": 135860309,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "FSBW",
+   "cik": "1530249",
+   "issuer": "FS Bancorp, Inc.",
+   "name": "Allen Shana",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008403",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 2700,
+     "market_value": 110936.81,
+     "shares_outstanding": 7875734,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "RGS",
+   "cik": "716643",
+   "issuer": "REGIS CORP",
+   "name": "MERRIMAN MICHAEL J",
+   "relationships": [
+    "Former Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008404",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 12,
+     "market_value": 218.4,
+     "shares_outstanding": 2518901,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "CBLL",
+   "cik": "1861107",
+   "issuer": "Ceribell, Inc.",
+   "name": "Parvizi Josef",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008405",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-12"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 21151,
+     "market_value": 622911.69,
+     "shares_outstanding": 38835010,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "CVLT",
+   "cik": "1169561",
+   "issuer": "COMMVAULT SYSTEMS INC",
+   "name": "Abrahamsen Danielle Nicole",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008406",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 360,
+     "market_value": 60274.8,
+     "shares_outstanding": 40912591,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "TLN",
+   "cik": "1622536",
+   "issuer": "Talen Energy Corp",
+   "name": "Lebsack Dale E Jr.",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008407",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 12126,
+     "market_value": 4525948.01,
+     "shares_outstanding": 43505312,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "RGS",
+   "cik": "716643",
+   "issuer": "REGIS CORP",
+   "name": "Suarez James Raymon",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008408",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 636,
+     "market_value": 11131,
+     "shares_outstanding": 2518901,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "VVV",
+   "cik": "1674910",
+   "issuer": "VALVOLINE INC",
+   "name": "Caldwell Jonathan L.",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008409",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 6792,
+     "market_value": 256564.36,
+     "shares_outstanding": 127590073,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "CBLL",
+   "cik": "1861107",
+   "issuer": "Ceribell, Inc.",
+   "name": "Chao Xingjuan",
+   "relationships": [
+    "Officer",
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008410",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-09-12"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 100,
+     "market_value": 3000,
+     "shares_outstanding": 38835010,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "AMPL",
+   "cik": "1866692",
+   "issuer": "Amplitude, Inc.",
+   "name": "Liu Curtis",
+   "relationships": [
+    "Officer",
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008411",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-31"
+   ],
+   "securities": [
+    {
+     "security_title": "Class A",
+     "shares_to_sell": 190000,
+     "market_value": 3334667.93,
+     "shares_outstanding": 104103514,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "LOB",
+   "cik": "1462120",
+   "issuer": "Live Oak Bancshares, Inc.",
+   "name": "MAHAN JAMES S III",
+   "relationships": [
+    "Officer",
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001959173-26-008412",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-28"
+   ],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 10000,
+     "market_value": 327233.14,
+     "shares_outstanding": 46377874,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Fidelity Brokerage Services LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "TXG",
+   "cik": "1770787",
+   "issuer": "10X Genomics Inc",
+   "name": "Benjamin Hindson",
+   "relationships": [
+    "Affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-27",
+   "accession_number": "0001968582-26-001191",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-28"
+   ],
+   "securities": [
+    {
+     "security_title": "Class A Common",
+     "shares_to_sell": 16967,
+     "market_value": 944722.65,
+     "shares_outstanding": 121455317,
+     "approximate_sale_date": "2026-11-27",
+     "exchange": "Nasdaq",
+     "broker": "JP Morgan Securities LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "EHC",
+   "cik": "785161",
+   "issuer": "Encompass Health Corporation",
+   "name": "Mark Tarr",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001969223-26-001224",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 63394,
+     "market_value": 8684978,
+     "shares_outstanding": 98123613,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "UBS Financial Services Inc"
+    }
+   ]
+  },
+  {
+   "ticker": "EHC",
+   "cik": "785161",
+   "issuer": "Encompass Health Corporation",
+   "name": "Douglas Coltharp",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001969223-26-001225",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 29196,
+     "market_value": 3999285.6,
+     "shares_outstanding": 98123613,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "UBS Financial Services Inc"
+    }
+   ]
+  },
+  {
+   "ticker": "KIDS",
+   "cik": "1425450",
+   "issuer": "ORTHOPEDIATRICS CORP",
+   "name": "Gerritzen Daniel J",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001972481-26-000305",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-25"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 26000,
+     "market_value": 870108,
+     "shares_outstanding": 26110476,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "Nasdaq",
+     "broker": "Stifel Nicolaus & Company Inc"
+    }
+   ]
+  },
+  {
+   "ticker": "KIDS",
+   "cik": "1425450",
+   "issuer": "ORTHOPEDIATRICS CORP",
+   "name": "Bailey David R",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001972481-26-000306",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-25"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 15000,
+     "market_value": 502362,
+     "shares_outstanding": 26110476,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "Nasdaq",
+     "broker": "Stifel Nicolaus & Company Inc"
+    }
+   ]
+  },
+  {
+   "ticker": "KIDS",
+   "cik": "1425450",
+   "issuer": "ORTHOPEDIATRICS CORP",
+   "name": "Throdahl Mark C",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001972481-26-000307",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-27"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 15000,
+     "market_value": 502286,
+     "shares_outstanding": 26110476,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "Nasdaq",
+     "broker": "Stifel Nicolaus & Company Inc"
+    }
+   ]
+  },
+  {
+   "ticker": "TKR",
+   "cik": "98362",
+   "issuer": "TIMKEN CO",
+   "name": "Kyle Richard G",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001972490-26-000025",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 17453,
+     "market_value": 1855253.9,
+     "shares_outstanding": 68640329,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Vanguard Marketing Corporation"
+    }
+   ]
+  },
+  {
+   "ticker": "NBIS",
+   "cik": "1513845",
+   "issuer": "Nebius Group N.V.",
+   "name": "Alonso Sanchez Maria del Dado",
+   "relationships": [
+    "Officer",
+    "CFO"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001973379-26-000384",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "CLASS A ORDINARY SHARES",
+     "shares_to_sell": 442,
+     "market_value": 39541,
+     "shares_outstanding": 259597352,
+     "approximate_sale_date": "2026-12-01",
+     "exchange": "NASDAQ",
+     "broker": "CITIGROUP GLOBAL MARKETS"
+    }
+   ]
+  },
+  {
+   "ticker": "CCEP",
+   "cik": "1650107",
+   "issuer": "COCA-COLA EUROPACIFIC PARTNERS plc",
+   "name": "Faure Marie Francesca",
+   "relationships": [
+    "Officer",
+    "CHIEF INFORMATION OFFICER"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001973379-26-000385",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "ORDINARY SHARES",
+     "shares_to_sell": 1975,
+     "market_value": 231273.49,
+     "shares_outstanding": 438904904,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "CITIGROUP GLOBAL MARKETS"
+    }
+   ]
+  },
+  {
+   "ticker": "DGICB",
+   "cik": "800457",
+   "issuer": "DONEGAL GROUP INC",
+   "name": "Moore Sewell Trezevant Jr",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001973379-26-000386",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 4500,
+     "market_value": 83624.44,
+     "shares_outstanding": 31842786,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Citigroup Global Markets, Inc"
+    }
+   ]
+  },
+  {
+   "ticker": "CRTO",
+   "cik": "1576427",
+   "issuer": "Criteo S.A.",
+   "name": "Komasinski Michael",
+   "relationships": [
+    "Officer",
+    "CHIEF EXECUTIVE OFFICER"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001973379-26-000387",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "ORDINARY SHARES",
+     "shares_to_sell": 1655,
+     "market_value": 32272.5,
+     "shares_outstanding": 49214439,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "CITIGROUP GLOBAL MARKETS INC"
+    }
+   ]
+  },
+  {
+   "ticker": "CRTO",
+   "cik": "1576427",
+   "issuer": "Criteo S.A.",
+   "name": "Damon Ryan",
+   "relationships": [
+    "Officer",
+    "CHIEF LEGAL OFFICER"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001973379-26-000388",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "ORDINARY SHARES",
+     "shares_to_sell": 789,
+     "market_value": 15385.5,
+     "shares_outstanding": 49214439,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "CITIGROUP GLOBAL MARKETS INC"
+    }
+   ]
+  },
+  {
+   "ticker": "CRTO",
+   "cik": "1576427",
+   "issuer": "Criteo S.A.",
+   "name": "McGogney Connor",
+   "relationships": [
+    "Officer",
+    "CHIEF FINANCIAL OFFICER"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001973379-26-000389",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Ordinary Shares",
+     "shares_to_sell": 304,
+     "market_value": 5928,
+     "shares_outstanding": 49214439,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "CITIGROUP GLOBAL MARKETS"
+    }
+   ]
+  },
+  {
+   "ticker": "CRTO",
+   "cik": "1576427",
+   "issuer": "Criteo S.A.",
+   "name": "Glickman Sarah JS",
+   "relationships": [
+    "Officer",
+    "FORMER CHIEF FINANCIAL OFFICER"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001973379-26-000390",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "ORDINARY SHARES",
+     "shares_to_sell": 803,
+     "market_value": 15658.5,
+     "shares_outstanding": 49214439,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "CITIGROUP GLOBAL MARKETS INC"
+    }
+   ]
+  },
+  {
+   "ticker": "ONEW",
+   "cik": "1772921",
+   "issuer": "OneWater Marine Inc.",
+   "name": "Troiano John",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001974078-26-000431",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common",
+     "shares_to_sell": 50000,
+     "market_value": 475000,
+     "shares_outstanding": 16665619,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "Raymond James & Associates, Inc."
+    }
+   ]
+  },
+  {
+   "ticker": "BFLY",
+   "cik": "1804176",
+   "issuer": "Butterfly Network, Inc.",
+   "name": "ROTHBERG JONATHAN M",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001974158-26-000114",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2026-08-14"
+   ],
+   "securities": [
+    {
+     "security_title": "Class A Common",
+     "shares_to_sell": 71494,
+     "market_value": 431000,
+     "shares_outstanding": 246000000,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "Jefferies"
+    }
+   ]
+  },
+  {
+   "ticker": "MGA",
+   "cik": "749098",
+   "issuer": "Magna International Inc.",
+   "name": "Uwe Geissinger",
+   "relationships": [
+    "Affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001974494-26-000344",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 18219,
+     "market_value": 1142155.06,
+     "shares_outstanding": 265454346,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NYSE",
+     "broker": "J.P. Morgan Securities LLC"
+    }
+   ]
+  },
+  {
+   "ticker": "UMBF",
+   "cik": "101382",
+   "issuer": "UMB FINANCIAL CORP",
+   "name": "Bebe & Crosby Kemper Foundation for the Arts",
+   "relationships": [
+    "Affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001976363-26-000039",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-09-05"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 576,
+     "market_value": 74943.36,
+     "shares_outstanding": 75952650,
+     "approximate_sale_date": "2026-12-01",
+     "exchange": "NASDAQ",
+     "broker": "Capital Institutional Services"
+    }
+   ]
+  },
+  {
+   "ticker": "UMBF",
+   "cik": "101382",
+   "issuer": "UMB FINANCIAL CORP",
+   "name": "R C Kemper Charitable Trust & Foundation",
+   "relationships": [
+    "Affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001976363-26-000040",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-09-05"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 1250,
+     "market_value": 162637.5,
+     "shares_outstanding": 75952650,
+     "approximate_sale_date": "2026-12-01",
+     "exchange": "NASDAQ",
+     "broker": "Capital Institutional Services"
+    }
+   ]
+  },
+  {
+   "ticker": "UMBF",
+   "cik": "101382",
+   "issuer": "UMB FINANCIAL CORP",
+   "name": "R C Kemper Jr Charitable Trust & Foundation",
+   "relationships": [
+    "Affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0001976363-26-000041",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [
+    "2025-09-05"
+   ],
+   "securities": [
+    {
+     "security_title": "Common Stock",
+     "shares_to_sell": 2550,
+     "market_value": 331780.5,
+     "shares_outstanding": 75952650,
+     "approximate_sale_date": "2026-12-01",
+     "exchange": "NASDAQ",
+     "broker": "Capital Institutional Services"
+    }
+   ]
+  },
+  {
+   "ticker": "RDCM",
+   "cik": "1016838",
+   "issuer": "Radcom Ltd.",
+   "name": "Sami Totah",
+   "relationships": [
+    "Director"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-27",
+   "accession_number": "0001976408-26-000979",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Ordinary Shares",
+     "shares_to_sell": 1000,
+     "market_value": 10890,
+     "shares_outstanding": 16592725,
+     "approximate_sale_date": "2026-11-27",
+     "exchange": "Nasdaq",
+     "broker": "Oppenheimer & Co. Inc."
+    }
+   ]
+  },
+  {
+   "ticker": "NYAX",
+   "cik": "1901279",
+   "issuer": "Nayax Ltd.",
+   "name": "Gal Omer",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-27",
+   "accession_number": "0001976408-26-000980",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Ordinary Shares",
+     "shares_to_sell": 6687,
+     "market_value": 313085.34,
+     "shares_outstanding": 37301367,
+     "approximate_sale_date": "2026-11-27",
+     "exchange": "Nasdaq",
+     "broker": "Oppenheimer & Co. Inc."
+    }
+   ]
+  },
+  {
+   "ticker": "NYAX",
+   "cik": "1901279",
+   "issuer": "Nayax Ltd.",
+   "name": "Yaron Aharon",
+   "relationships": [
+    "Officer"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-27",
+   "accession_number": "0001976408-26-000981",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Ordinary Shares",
+     "shares_to_sell": 2000,
+     "market_value": 93640,
+     "shares_outstanding": 37301367,
+     "approximate_sale_date": "2026-11-27",
+     "exchange": "Nasdaq",
+     "broker": "Oppenheimer & Co. Inc."
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo Zeta Meridia Master Fundo de Investimento Multimercado",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002126744-26-000014",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Brazilian depositary receipts",
+     "shares_to_sell": 316,
+     "market_value": 7136.17,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "B3",
+     "broker": "Morgan Stanley | Institutional EquityDivision"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo Zeta Meridia Master Fundo de Investimento Multimercado",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002126744-26-000015",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Brazilian depositary receipts",
+     "shares_to_sell": 360,
+     "market_value": 8107.04,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "B3",
+     "broker": "Safra Corretora de Valores e Cambio"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo Sigma LLC",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002126748-26-000012",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Brazilian depositary receipts",
+     "shares_to_sell": 2,
+     "market_value": 45.17,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "B3",
+     "broker": "Morgan Stanley | Institutional EquityDivision"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo Sigma LLC",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002126748-26-000013",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Brazilian depositary receipts",
+     "shares_to_sell": 4,
+     "market_value": 90.08,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "B3",
+     "broker": "Safra Corretora de Valores e Cambio"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo Master V Fundo de Investimento Multimercado",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002126751-26-000014",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Brazilian depositary receipts",
+     "shares_to_sell": 48,
+     "market_value": 1083.98,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "B3",
+     "broker": "Morgan Stanley | Institutional EquityDivision"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo Master V Fundo de Investimento Multimercado",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002126751-26-000015",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Brazilian depositary receipts",
+     "shares_to_sell": 56,
+     "market_value": 1261.1,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "B3",
+     "broker": "Safra Corretora de Valores e Cambio"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo Master III Fundo de Investimento Multimercado",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002126752-26-000029",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Brazilian depositary receipts",
+     "shares_to_sell": 335,
+     "market_value": 7565.24,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "B3",
+     "broker": "Morgan Stanley | Institutional EquityDivision"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo Master III Fundo de Investimento Multimercado",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002126752-26-000030",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Brazilian depositary receipts",
+     "shares_to_sell": 380,
+     "market_value": 8557.44,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "B3",
+     "broker": "Safra Corretora de Valores e Cambio"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo International Fund SPC - Segregated Portfolio D",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002135135-26-000017",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Shares no par value",
+     "shares_to_sell": 47010,
+     "market_value": 3169841.99,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "BTG Pactual"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo International Fund SPC - Segregated Portfolio K",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002135137-26-000020",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Shares no par value",
+     "shares_to_sell": 7239,
+     "market_value": 488119.25,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "BTG Pactual"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo International Fund SPC - Segregated Portfolio A",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002135147-26-000016",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Shares no par value",
+     "shares_to_sell": 22396,
+     "market_value": 1510142.12,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "BTG Pactual"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo International Fund SPC - Segregated Portfolio Q",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002135151-26-000013",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Shares no par value",
+     "shares_to_sell": 2605,
+     "market_value": 175652.81,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "BTG Pactual"
+    }
+   ]
+  },
+  {
+   "ticker": "AUGO",
+   "cik": "1468642",
+   "issuer": "Aura Minerals Inc.",
+   "name": "Kapitalo International Fund SPC - Segregated Portfolio J",
+   "relationships": [
+    "May be deemed affiliate"
+   ],
+   "form_type": "144",
+   "filing_date": "2026-11-30",
+   "notice_date": "2026-11-30",
+   "accession_number": "0002137243-26-000002",
+   "replaces_accession_number": null,
+   "plan_adoption_dates": [],
+   "securities": [
+    {
+     "security_title": "Common Shares no par value",
+     "shares_to_sell": 750,
+     "market_value": 50571.83,
+     "shares_outstanding": 83789223,
+     "approximate_sale_date": "2026-11-30",
+     "exchange": "NASDAQ",
+     "broker": "BTG Pactual"
+    }
+   ]
+  }
+ ]
+}
