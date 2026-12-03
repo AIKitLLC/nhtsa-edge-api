@@ -78,3 +78,24 @@ describe("/docs and /llms.txt", () => {
     expect(text).toContain(`/api/v1/vin/${OPENAPI_EXAMPLE_VIN}`);
   });
 });
+
+describe("/sitemap.xml and /robots.txt", () => {
+  it("lists the public HTML pages on the real domain", async () => {
+    const res = await get("/sitemap.xml");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toMatch(/application\/xml/);
+    const xml = await res.text();
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] as string);
+    expect(locs).toEqual(["https://data.ai-kit.net/", "https://data.ai-kit.net/vpic", "https://data.ai-kit.net/batch", "https://data.ai-kit.net/docs"]);
+    for (const loc of locs) expect((await get(new URL(loc).pathname, { headers: { Accept: "text/html" } })).status).toBe(200);
+  });
+
+  it("points robots.txt at the sitemap", async () => {
+    const res = await get("/robots.txt");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toMatch(/text\/plain/);
+    const text = await res.text();
+    expect(text).toContain("Sitemap: https://data.ai-kit.net/sitemap.xml");
+    expect(text).not.toMatch(/Disallow:\s*\/\s*$/m);
+  });
+});

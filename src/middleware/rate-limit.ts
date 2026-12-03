@@ -2,7 +2,7 @@ import type { Context, MiddlewareHandler } from "hono";
 import type { Env } from "../types/env";
 
 /** Pages and health checks are cheap and cacheable: only API traffic is limited. */
-const UNLIMITED_PATHS = new Set(["/", "/health", "/vpic", "/batch", "/docs", "/openapi.json", "/llms.txt"]);
+const UNLIMITED_PATHS = new Set(["/", "/health", "/vpic", "/batch", "/docs", "/openapi.json", "/llms.txt", "/sitemap.xml", "/robots.txt"]);
 
 /**
  * `/rapid` is gated by the proxy secret. The connecting IP is the RapidAPI proxy,
