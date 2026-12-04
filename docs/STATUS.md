@@ -1,6 +1,10 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-10-31.
+Updated in the same pull request as every code or docs change. Last updated: 2026-12-04.
+
+## This pull request (2026-12-04)
+
+Vendors the red-team doctrine at `third_party/redteam-doctrine/` from source commit `005aa7207445cc98a2c29428a137629681d304b4` (doctrine 0.1.0-draft) and adds a pointer in `AGENTS.md`. Does not add a blocking doctrine workflow and does not change `.github/workflows/architecture.yml`. The issue, pull-request, and CI-run tables below are a snapshot from 2026-10-31 and are not refreshed here.
 
 Figures are from the GitHub API (application programming interface) for `AIKitLLC/nhtsa-edge-api` on that date. Default branch: `main`. `main` is `ec9b1e1` (merge of #26, the EPA fuel-economy dataset). The last vPIC data commit is `683b4f4` (`vPICList_lite_2026_10`, live parity 92.30%). The strict parity rate is the `exactRate` in the [vPIC data refresh job summary](https://github.com/AIKitLLC/nhtsa-edge-api/actions/workflows/vpic-data.yml).
 

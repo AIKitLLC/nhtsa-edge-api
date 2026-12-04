@@ -80,3 +80,7 @@ The parser writes `.arcade-cache/`. That directory is gitignored.
 - Reading or writing `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, or `.dev.vars`.
 - Creating paid Cloudflare resources, or moving the account to Workers Paid. The free-plan CPU limit is Tony's call; it is described in `README.md`.
 - Deleting the unbound D1 database `nhtsa-db` mentioned in `HANDOFF.md`. That is a cloud-account change.
+
+## Red-team doctrine
+
+Pull-request review follows the red-team doctrine vendored at `third_party/redteam-doctrine/` (source commit `005aa7207445cc98a2c29428a137629681d304b4`, doctrine 0.1.0-draft). The verdict is `pass`, `warn`, or `block`. Every claim must map to evidence: a test name, an artifact field, or a commit SHA. Agents may open pull requests; they never merge. The owner merges. This repository does not run a blocking doctrine workflow.
