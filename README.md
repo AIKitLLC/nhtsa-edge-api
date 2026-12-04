@@ -55,6 +55,41 @@ its data is served from this Worker.
 | `GET` | `/api/v1/makes` | All makes (`vpic.Make`) |
 | `GET` | `/api/v1/models?make=:make` | Models of a make (`vpic.Make_Model`) |
 
+List all makes:
+
+```sh
+curl -fsS 'https://data.ai-kit.net/api/v1/makes'
+```
+
+```json
+{
+  "success": true,
+  "data": [{"id": 474, "name": "Honda"}, {"id": 448, "name": "Toyota"}],
+  "source": "LOCAL_VPIC"
+}
+```
+
+List models for Honda:
+
+```sh
+curl -fsS 'https://data.ai-kit.net/api/v1/models?make=honda'
+```
+
+```json
+{
+  "success": true,
+  "data": [{
+    "makeId": 474,
+    "make": "Honda",
+    "count": 361,
+    "models": [{"id": 1861, "name": "Accord"}, {"id": 1863, "name": "Civic"}]
+  }],
+  "source": "LOCAL_VPIC"
+}
+```
+
+Both response samples omit metadata and show two list entries. The model count is for the full list in that data release.
+
 `/api/vehicles/...` works as well as `/vehicles/...`, and paths are case-insensitive like
 vPIC's. VINs may be partial (3–17 characters) and may contain `*` wildcards.
 `clean=true` (or `compact=true`) drops empty and `Not Applicable` values.
