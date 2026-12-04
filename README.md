@@ -60,7 +60,10 @@ vPIC's. VINs may be partial (3–17 characters) and may contain `*` wildcards.
 `clean=true` (or `compact=true`) drops empty and `Not Applicable` values.
 
 Offline responses carry `X-Decode-Source: LOCAL_VPIC` and `X-Vpic-Data-Version`
-(e.g. `vPICList_lite_2026_09`) and are cacheable (`Cache-Control: public, max-age=86400`).
+(e.g. `vPICList_lite_2026_11`). The Worker sends `Cache-Control: public, max-age=86400,
+stale-while-revalidate=604800` on offline decodes. Note: **data.ai-kit.net is currently served
+through the ai-kit.net edge proxy, which overrides this with `Cache-Control: no-store` and
+`CDN-Cache-Control: no-store`**, so responses from the public hostname are not cached today.
 
 <details>
 <summary>Sample <code>GET /api/v1/vin/1HGCM82633A004352</code></summary>
@@ -309,6 +312,12 @@ pnpm deploy          # nhtsa-edge-api (production)
   project is independent and not affiliated with or endorsed by NHTSA.
 - Leaked password data comes from [Have I Been Pwned](https://haveibeenpwned.com)'s Pwned Passwords.
   This project is not affiliated with Have I Been Pwned.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the
+[security policy](SECURITY.md). Good first issues are labelled
+[`good first issue`](https://github.com/AIKitLLC/nhtsa-edge-api/labels/good%20first%20issue).
 
 ## License
 
