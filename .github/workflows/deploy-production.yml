@@ -50,13 +50,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build assets
+        run: pnpm build:data
+
       - name: Typecheck and tests
         run: |
           pnpm typecheck
           pnpm test
-
-      - name: Build assets
-        run: pnpm build:data
 
       - name: Dry-run and confirm RATE_LIMITER is bound
         run: |
