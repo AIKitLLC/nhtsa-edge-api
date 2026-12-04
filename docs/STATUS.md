@@ -2,7 +2,16 @@
 
 Updated in the same pull request as every code or docs change. Last updated: 2026-12-04.
 
-The [catalog examples](../README.md#offline-decoding) for [#36](https://github.com/AIKitLLC/nhtsa-edge-api/issues/36) show how to list makes and look up models for a make. At the start of this update, GitHub listed 12 open issues and one open pull request ([#32](https://github.com/AIKitLLC/nhtsa-edge-api/pull/32)). There were no open milestones or issues labeled `status:blocked`.
+The [catalog examples](../README.md#offline-decoding) for [#36](https://github.com/AIKitLLC/nhtsa-edge-api/issues/36) show how to list makes and look up models for a make.
+
+## December 4 snapshot (UTC)
+
+- The default branch is [`main` at `70aaa85`](https://github.com/AIKitLLC/nhtsa-edge-api/commit/70aaa8545d3e22e3675358b963d6f6332e3abb72). The latest [vPIC data update](https://github.com/AIKitLLC/nhtsa-edge-api/commit/c299a3e9a1983a74fa91d27c1d75095e2ecb374a) records `vPICList_lite_2026_11` and 92.40% live parity.
+- GitHub lists [16 open issues](https://github.com/AIKitLLC/nhtsa-edge-api/issues?q=is%3Aissue+is%3Aopen), [no issues labeled blocked](https://github.com/AIKitLLC/nhtsa-edge-api/issues?q=is%3Aissue+is%3Aopen+label%3Astatus%3Ablocked) and [no milestones](https://github.com/AIKitLLC/nhtsa-edge-api/milestones).
+- Four pull requests are open: [SEC Form 144 notices](https://github.com/AIKitLLC/nhtsa-edge-api/pull/32), [catalog examples](https://github.com/AIKitLLC/nhtsa-edge-api/pull/40), [decoder quickstart](https://github.com/AIKitLLC/nhtsa-edge-api/pull/45) and [partial VIN tests (draft)](https://github.com/AIKitLLC/nhtsa-edge-api/pull/46).
+
+<details>
+<summary>October 31, 2026 snapshot, workflow results and plans</summary>
 
 Figures are from the GitHub API (application programming interface) for `AIKitLLC/nhtsa-edge-api` on 2026-10-31. Default branch: `main`. `main` is `ec9b1e1` (merge of #26, the EPA fuel-economy dataset). The last vPIC data commit is `683b4f4` (`vPICList_lite_2026_10`, live parity 92.30%). The strict parity rate is the `exactRate` in the [vPIC data refresh job summary](https://github.com/AIKitLLC/nhtsa-edge-api/actions/workflows/vpic-data.yml).
 
@@ -92,3 +101,5 @@ Deploy production and the Cloudflare check workflow do not run on this pull requ
 3. Create milestones M1, M2, and M3, then assign #8–#10 to M2 and #11–#13 to M3.
 4. Close #14 when Tony accepts the job-summary link in `HANDOFF.md` in place of a frozen parity percentage.
 5. Leave deploy and secrets alone.
+
+</details>
