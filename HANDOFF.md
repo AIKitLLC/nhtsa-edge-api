@@ -3,7 +3,7 @@
 > **Repository**: https://github.com/AIKitLLC/nhtsa-edge-api (AI Kit LLC)
 > **Production**: https://data.ai-kit.net; manual deploy: GitHub Actions *Deploy production* or `pnpm deploy`
 > **Dev**: `nhtsa-edge-api-dev` (deployed by `.github/workflows/vpic-data.yml`)
-> **Data**: `vPICList_lite_2026_09` (see `data/vpic/manifest.json`)
+> **Data**: `vPICList_lite_2026_11` as of 2026-12-04 (the source of truth is `dumpVersion` in `data/vpic/manifest.json`, updated by the weekly data workflow)
 
 ---
 
@@ -20,7 +20,7 @@ It is a drop-in replacement for the vPIC decode endpoints, adds a clean v1 API, 
 | :-- | :-- |
 | Decoder | Full `spVinDecode` port (`src/vpic/`), every public vPIC variable, partial VINs, error codes |
 | Correctness vs NHTSA's SQL | 0 unexplained differences on 11,000 VINs and ~4 M function inputs; re-checked weekly on the original dump ([docs/DATA.md](docs/DATA.md#verification-against-the-reference-sql-functions)) |
-| Parity vs live API | The strict `exactRate` is the figure in the [vPIC data refresh job summary](https://github.com/AIKitLLC/nhtsa-edge-api/actions/workflows/vpic-data.yml). The gate passes when that rate plus the known-renames allowlist meets `VPIC_PARITY_MIN` (default 85%) |
+| Parity vs live API | The strict `exactRate` is the figure in the [vPIC data refresh job summary](https://github.com/AIKitLLC/nhtsa-edge-api/actions/workflows/vpic-data.yml); the 2026-12-04 run reported 92.40% on the fixed 1,000-VIN sample (95.60% ignoring letter case). The gate passes when that rate plus the known-renames allowlist meets `VPIC_PARITY_MIN` (default 85%). Quote the latest job summary, not this line |
 | Data updates | Weekly workflow: ingest dump → verify → commit `data/vpic` to git → deploy dev |
 | Tests | `pnpm typecheck && pnpm test` (Vitest, real data assets) |
 
@@ -72,3 +72,10 @@ Branding: `X-Powered-By` / `X-Repository` headers, `_meta` in v1 responses, land
    (10 ms CPU limit on the free plan).
 4. Ideas: UK DVSA MOT history, Australian Green Vehicle Guide, Euro NCAP ratings — as
    further `src/enrichment/` modules.
+
+---
+
+## Community
+
+Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+Security reports go through [SECURITY.md](SECURITY.md) (GitHub private advisories), never public issues.
