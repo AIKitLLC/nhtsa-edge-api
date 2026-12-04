@@ -1,8 +1,10 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-10-31.
+Updated in the same pull request as every code or docs change. Last updated: 2026-12-04.
 
-Figures are from the GitHub API (application programming interface) for `AIKitLLC/nhtsa-edge-api` on that date. Default branch: `main`. `main` is `ec9b1e1` (merge of #26, the EPA fuel-economy dataset). The last vPIC data commit is `683b4f4` (`vPICList_lite_2026_10`, live parity 92.30%). The strict parity rate is the `exactRate` in the [vPIC data refresh job summary](https://github.com/AIKitLLC/nhtsa-edge-api/actions/workflows/vpic-data.yml).
+The [catalog examples](../README.md#offline-decoding) for [#36](https://github.com/AIKitLLC/nhtsa-edge-api/issues/36) show how to list makes and look up models for a make. At the start of this update, GitHub listed 12 open issues and one open pull request ([#32](https://github.com/AIKitLLC/nhtsa-edge-api/pull/32)). There were no open milestones or issues labeled `status:blocked`.
+
+Figures are from the GitHub API (application programming interface) for `AIKitLLC/nhtsa-edge-api` on 2026-10-31. Default branch: `main`. `main` is `ec9b1e1` (merge of #26, the EPA fuel-economy dataset). The last vPIC data commit is `683b4f4` (`vPICList_lite_2026_10`, live parity 92.30%). The strict parity rate is the `exactRate` in the [vPIC data refresh job summary](https://github.com/AIKitLLC/nhtsa-edge-api/actions/workflows/vpic-data.yml).
 
 [NHTSA](https://www.nhtsa.gov/) is the National Highway Traffic Safety Administration. [vPIC](https://vpic.nhtsa.dot.gov/) is NHTSA's Product Information Catalog and Vehicle Listing. A [VIN](https://www.nhtsa.gov/vin-decoder) is a vehicle identification number.
 
