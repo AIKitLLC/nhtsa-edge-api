@@ -1,11 +1,11 @@
 {
   "source": "SEC EDGAR daily form index (Form 144)",
-  "generatedAt": "2026-12-04T13:23:49.451Z",
+  "generatedAt": "2026-12-05T13:23:34.325Z",
   "coverage": {
     "from": "2026-10-20",
-    "to": "2026-12-03"
+    "to": "2026-12-04"
   },
-  "totalRecords": 4485,
+  "totalRecords": 4634,
   "days": [
     {
       "date": "2026-10-20",
@@ -192,6 +192,12 @@
       "count": 193,
       "indexCount": 194,
       "failed": 1
+    },
+    {
+      "date": "2026-12-04",
+      "count": 149,
+      "indexCount": 149,
+      "failed": 0
     }
   ]
 }
