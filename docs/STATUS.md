@@ -2,6 +2,8 @@
 
 Updated in the same pull request as every code or docs change. Last updated: 2026-12-04.
 
+The [Quickstart](../README.md#quickstart) in the README shows the single and batch VIN decode calls for [#38](https://github.com/AIKitLLC/nhtsa-edge-api/issues/38).
+
 ## This pull request (2026-12-04)
 
 Vendors the red-team doctrine at `third_party/redteam-doctrine/` from source commit `005aa7207445cc98a2c29428a137629681d304b4` (doctrine 0.1.0-draft) and adds a pointer in `AGENTS.md`. Does not add a blocking doctrine workflow and does not change `.github/workflows/architecture.yml`. The issue, pull-request, and CI-run tables below are a snapshot from 2026-10-31 and are not refreshed here.

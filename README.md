@@ -16,6 +16,29 @@ The site is a hub of datasets; the first one is NHTSA's vehicle database (vPIC),
 The status list of the site lives in `src/routes/landing/hub.ts`; a dataset is only "Live" when
 its data is served from this Worker.
 
+## Quickstart
+
+Switching a vPIC client over only changes the host. Each call below returns one object per VIN;
+the samples are trimmed to four fields with `jq` (the real rows carry about 150 fields).
+
+```sh
+# Decode one VIN against this Worker
+curl -s "https://data.ai-kit.net/vehicles/DecodeVinValues/1HGCM82633A004352?format=json" \
+  | jq -c '{Count,Results:[.Results[0]|{VIN,Make,Model,ModelYear}]}'
+# {"Count":1,"Results":[{"VIN":"1HGCM82633A004352","Make":"HONDA","Model":"Accord","ModelYear":"2003"}]}
+
+# The same call against NHTSA's vPIC: only the host and the /api prefix differ
+curl -s "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/1HGCM82633A004352?format=json"
+
+# Decode several VINs in one POST: VINs separated by ";", an optional ",<model year>" per entry
+curl -s -X POST "https://data.ai-kit.net/vehicles/DecodeVINValuesBatch/" \
+  -d "format=json" -d "data=1HGCM82633A004352;5YJ3E1EB1NF000001" \
+  | jq -c '{Count,Results:[.Results[]|{VIN,Make,Model,ModelYear}]}'
+# {"Count":2,"Results":[{"VIN":"1HGCM82633A004352","Make":"HONDA","Model":"Accord","ModelYear":"2003"},{"VIN":"5YJ3E1EB1NF000001","Make":"TESLA","Model":"Model 3","ModelYear":"2022"}]}
+```
+
+A batch takes up to 50 entries per request (the [batch page](https://data.ai-kit.net/batch) splits larger lists for you).
+
 ## VIN decoder (vPIC)
 
 - Decodes full and partial VINs **without calling NHTSA**: a TypeScript port of vPIC's
