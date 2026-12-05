@@ -92,4 +92,29 @@ describe("Offline decode endpoints (real vPIC data, no upstream calls)", () => {
 
     expect((await request("/api/v1/models?make=no-such-make")).status).toBe(404);
   });
+
+  it("decodes three-character prefixes and wildcards on the offline routes", async () => {
+    const paths = [
+      "/api/v1/vin/1HG",
+      "/vehicles/DecodeVinValues/1HG?format=json",
+      "/api/v1/vin/1HGCM82633A00435*",
+      "/vehicles/DecodeVinValues/1HGCM82633A00435*?format=json",
+    ];
+
+    for (const path of paths) {
+      const res = await request(path);
+      expect(res.status, path).toBe(200);
+      expect(res.headers.get("X-Decode-Source") ?? res.headers.get("X-Vpic-Data-Version"), path).toBeTruthy();
+    }
+  });
+
+  it("rejects a two-character VIN with the validation message", async () => {
+    const res = await request("/api/v1/vin/AB");
+    expect(res.status).toBe(400);
+    const json = (await res.json()) as { error: { code: string; message: string } };
+    expect(json.error).toMatchObject({
+      code: "INVALID_VIN_FORMAT",
+      message: "VIN must be at least 3 characters",
+    });
+  });
 });
