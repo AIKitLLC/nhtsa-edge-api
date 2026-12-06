@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a problem with the API or the data
+title: "[bug] "
+labels: ["type:bug"]
+body:
+  - type: input
+    id: endpoint
+    attributes:
+      label: Endpoint called
+      description: The API path you called, e.g. /api/v1/makes
+      placeholder: /api/v1/models
+    validations:
+      required: true
+  - type: input
+    id: query
+    attributes:
+      label: VIN or query used
+      description: The VIN or query parameters used. Do NOT include personal data — use a public test VIN (e.g. 1HGCM82633A004352) if possible.
+      placeholder: VIN or query string
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What you expected to get back
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      placeholder: What you actually got, including the response body and status code
+    validations:
+      required: true
+  - type: input
+    id: data_version
+    attributes:
+      label: X-Vpic-Data-Version
+      description: The value of the X-Vpic-Data-Version header from the response
+      placeholder: "2024.05"
+    validations:
+      required: false
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Public host (production)
+        - Local wrangler dev
+    validations:
+      required: true
