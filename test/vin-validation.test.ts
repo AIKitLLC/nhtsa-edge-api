@@ -29,7 +29,7 @@ describe("parseVin", () => {
   });
 
   it("rejects a 16-character VIN against FullVinSchema", () => {
-    expect(parseVin("1HGCM82633A0043", FullVinSchema)).toEqual({
+    expect(parseVin("1HGCM82633A00435", FullVinSchema)).toEqual({
       ok: false,
       message: "VIN must be exactly 17 characters (I, O and Q are not allowed)",
     });
