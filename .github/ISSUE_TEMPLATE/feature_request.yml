@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a dataset, endpoint or improvement
+title: "[feature] "
+labels: ["type:feature"]
+body:
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset or endpoint
+      description: Which dataset or endpoint does this concern?
+      placeholder: e.g. /api/v1/makes, vPIC vehicles, recalls...
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source and licence
+      description: Where does the data come from, and under what licence?
+      placeholder: e.g. NHTSA vPIC API, public domain / US government work
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What problem does this solve, and who is it for?
+    validations:
+      required: true
