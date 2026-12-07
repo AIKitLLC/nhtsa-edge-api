@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a new dataset, endpoint or capability
+title: "[feature] "
+labels: ["type:feature"]
+body:
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset or endpoint
+      description: Which dataset or endpoint does this concern?
+      placeholder: "e.g. airbag restraint data for /api/v1/recalls"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source and licence
+      description: Where the data comes from and under which licence it is published
+      placeholder: "e.g. NHTSA vPIC, public domain"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What problem does this solve, and who needs it?
+    validations:
+      required: true
