@@ -36,6 +36,7 @@ vinRouter.get("/vin/:vin", async (c) => {
 
   c.header("Cache-Control", DECODE_CACHE_CONTROL);
   c.header(CONFIG.HEADERS.DATA_VERSION, result.dumpVersion);
+  c.header(CONFIG.HEADERS.DECODE_SOURCE, "LOCAL_VPIC");
   return c.json({
     success: true,
     data: toV1Spec(result),
