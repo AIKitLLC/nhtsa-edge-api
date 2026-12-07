@@ -80,16 +80,54 @@ A batch takes up to 50 entries per request (the [batch page](https://data.ai-kit
 
 ### Listing makes and models
 
-```sh
-# Every make in the bundled dataset
-curl -s https://data.ai-kit.net/api/v1/makes | jq '{count, first: .data[0]}'
+List the makes in the bundled vPIC dataset:
 
-# Models of a make (case-insensitive); unknown makes return 404 MAKE_NOT_FOUND
-curl -s "https://data.ai-kit.net/api/v1/models?make=tesla" | jq '.data[0] | {make, count: (.models | length)}'
+```sh
+curl -fsS https://data.ai-kit.net/api/v1/makes
 ```
 
-Makes and models come from the same bundled dataset, also with X-Vpic-Data-Version
-and a 24-hour Cache-Control.
+Example response, trimmed to two makes:
+
+```json
+{
+  "success": true,
+  "count": 12426,
+  "data": [
+    { "id": 474, "name": "Honda" },
+    { "id": 448, "name": "Toyota" }
+  ]
+}
+```
+
+List the models for Honda (make names are case-insensitive):
+
+```sh
+curl -fsS "https://data.ai-kit.net/api/v1/models?make=honda"
+```
+
+Example response, trimmed to two models:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "makeId": 474,
+      "make": "Honda",
+      "count": 361,
+      "models": [
+        { "id": 1861, "name": "Accord" },
+        { "id": 1863, "name": "Civic" }
+      ]
+    }
+  ]
+}
+```
+
+The `count` values refer to the full lists and can change with the dataset. An
+unknown make returns HTTP 404 with `MAKE_NOT_FOUND`. Both endpoints return
+`X-Vpic-Data-Version`. The Worker sets a 24-hour `Cache-Control` max-age;
+the public `data.ai-kit.net` hostname currently returns `Cache-Control: no-store`.
 
 `/api/vehicles/...` works as well as `/vehicles/...`, and paths are case-insensitive like
 vPIC's. VINs may be partial (3–17 characters) and may contain `*` wildcards.
