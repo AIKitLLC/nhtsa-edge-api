@@ -41,6 +41,16 @@ describe("App: health, CORS, validation", () => {
     expect(preflight.headers.get("Strict-Transport-Security")).toBe("max-age=31536000");
   });
 
+  it("exposes response headers to browser clients", async () => {
+    const res = await request("/");
+    const exposed = res.headers.get("Access-Control-Expose-Headers");
+    expect(exposed).not.toBeNull();
+    expect(exposed).toContain("X-Vpic-Data-Version");
+    expect(exposed).toContain("X-Decode-Source");
+    const preflight = await request("/", { method: "OPTIONS" });
+    expect(preflight.headers.get("Access-Control-Expose-Headers")).toContain("X-Vpic-Data-Version");
+  });
+
   it("rejects malformed VINs and model years with 400", async () => {
     expect((await request("/api/v1/vin/invalid%20vin!")).status).toBe(400);
     expect((await request("/api/v1/vin/1HGCM82633A0043521")).status).toBe(400); // 18 chars
