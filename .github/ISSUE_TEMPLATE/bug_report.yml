@@ -1,0 +1,59 @@
+name: Bug report
+description: Report incorrect behaviour in the offline decoder or the REST API
+title: "[bug] "
+labels: ["type:bug"]
+body:
+  - type: input
+    id: endpoint
+    attributes:
+      label: Endpoint called
+      description: The route or path that returned the wrong result
+      placeholder: "/api/v1/vin/1HGCM82633A004352"
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: VIN or query used
+      description: The exact VIN or query string. Do not paste credentials or personal data.
+      placeholder: "vin=1HGCM82633A004352&modelyear=2003"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: input
+    id: dataversion
+    attributes:
+      label: X-Vpic-Data-Version
+      description: Value of the X-Vpic-Data-Version response header, if you have it
+      placeholder: "vPICList_lite_2026_11"
+    validations:
+      required: false
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did you see this?
+      options:
+        - public host (data.ai-kit.net)
+        - local wrangler dev
+        - self-hosted deployment
+        - unsure
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before submitting
+      options:
+        - label: I did not include secrets or personal data
+          required: true
