@@ -16,7 +16,11 @@ BASE_URL = "https://data.ai-kit.net"
 VINS = ["1HGCM82633A004352", "5YJ3E1EB1NF000001"]
 
 form = urllib.parse.urlencode({"format": "json", "data": ";".join(VINS)}).encode()
-request = urllib.request.Request(f"{BASE_URL}/vehicles/DecodeVINValuesBatch/", data=form)
+request = urllib.request.Request(
+    f"{BASE_URL}/vehicles/DecodeVINValuesBatch/",
+    data=form,
+    headers={"User-Agent": "nhtsa-edge-api-python-example/1.0"},
+)
 
 try:
     with urllib.request.urlopen(request, timeout=30) as response:

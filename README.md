@@ -67,7 +67,7 @@ A batch takes up to 50 entries per request (the [batch page](https://data.ai-kit
 
 ## Client examples
 
-Runnable TypeScript and Python examples live in ['examples/'](examples/). No API key is required; see [examples/README.md](examples/README.md).
+Runnable TypeScript and Python examples live in [`examples/`](examples/). No API key is required; see [examples/README.md](examples/README.md).
 
 ## Endpoints
 
