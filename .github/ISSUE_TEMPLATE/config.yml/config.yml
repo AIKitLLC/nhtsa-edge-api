@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security report (private)
+    url: https://github.com/AIKitLLC/nhtsa-edge-api/security/advisories/new
+    about: Report a vulnerability privately, never in a public issue
