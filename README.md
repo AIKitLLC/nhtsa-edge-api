@@ -78,6 +78,19 @@ A batch takes up to 50 entries per request (the [batch page](https://data.ai-kit
 | `GET` | `/api/v1/makes` | All makes (`vpic.Make`) |
 | `GET` | `/api/v1/models?make=:make` | Models of a make (`vpic.Make_Model`) |
 
+### Listing makes and models
+
+```sh
+# Every make in the bundled dataset
+curl -s https://data.ai-kit.net/api/v1/makes | jq '{count, first: .data[0]}'
+
+# Models of a make (case-insensitive); unknown makes return 404 MAKE_NOT_FOUND
+curl -s "https://data.ai-kit.net/api/v1/models?make=tesla" | jq '.data[0] | {make, count: (.models | length)}'
+```
+
+Makes and models come from the same bundled dataset, also with X-Vpic-Data-Version
+and a 24-hour Cache-Control.
+
 `/api/vehicles/...` works as well as `/vehicles/...`, and paths are case-insensitive like
 vPIC's. VINs may be partial (3–17 characters) and may contain `*` wildcards.
 `clean=true` (or `compact=true`) drops empty and `Not Applicable` values.
