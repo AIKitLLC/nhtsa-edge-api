@@ -1,8 +1,12 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-12-05.
+Updated in the same pull request as every code or docs change. Last updated: 2026-12-06.
 
 The [Quickstart](../README.md#quickstart) in the README shows the single and batch VIN decode calls for [#38](https://github.com/AIKitLLC/nhtsa-edge-api/issues/38).
+
+## vPIC conversion coverage (2026-12-06)
+
+[#51](https://github.com/AIKitLLC/nhtsa-edge-api/issues/51) is addressed by direct unit tests for conversion output, existing targets, invalid formulas, provenance truncation, and the single-call cursor boundary. This is test coverage only; decoder behavior, data assets, and milestones are unchanged. Review and merge are pending.
 
 ## This pull request (2026-12-05)
 
