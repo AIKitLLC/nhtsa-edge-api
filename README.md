@@ -220,6 +220,8 @@ moves when NHTSA edits data after the dump is published. Details: [docs/DATA.md]
 
 ## Development
 
+For your own Cloudflare account, see the [self-hosting guide](docs/SELF-HOSTING.md).
+
 Requirements: Node.js ≥ 18, pnpm, and [Bun](https://bun.sh) for the data scripts.
 
 ```bash
