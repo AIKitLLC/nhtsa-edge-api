@@ -1,8 +1,12 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-12-06.
+Updated in the same pull request as every code or docs change. Last updated: 2026-12-11.
 
 The [Quickstart](../README.md#quickstart) in the README shows the single and batch VIN decode calls for [#38](https://github.com/AIKitLLC/nhtsa-edge-api/issues/38).
+
+## rulite snapshot (2026-12-11)
+
+[#68](https://github.com/AIKitLLC/nhtsa-edge-api/issues/68) adds an experimental, additive native rulite (rul-sqlite) snapshot of the whole vPIC dataset under `rulite/`: a `build_snapshot` builder (JSON assets -> compressed-column snapshot, 31,630,023 live bytes vs 143,330,807 B of JSON assets, measured), a small CLI (`nhtsa-rulite`), and an agent catalog (`rulite/catalog.json` + `rulite/CATALOG.md`) describing every table's WHY/WHAT/HOW in the rulite-mcp catalog-entry shape. System doc: `docs/RULITE.md`. Parity is gated in `rulite/tests/parity.rs` (row counts and sampled lookup parity against the JSON assets) and run by a new path-scoped `rulite` workflow. Not a decode: pattern selection stays in `src/vpic/decode-core.ts`; MCP registration is manifest-only until rulite-mcp gains an external-snapshot loader; in-Worker use is blocked by rul-sqlite #111. Worker code and routes are unchanged. Review and merge are pending (never merge without Tony's approval).
 
 ## vPIC conversion coverage (2026-12-06)
 
@@ -18,11 +22,12 @@ Figures are from the GitHub API (application programming interface) for `AIKitLL
 
 ## Open issues
 
-Eight issues are open. None use `status:blocked`. Milestone fields are empty because no milestone exists on the repository yet. Issues #7, #9, #20, #27, and #29 are closed (#9 by #26, #20 by #21, #27 by #28, #29 by #30).
+Nine issues are open. None use `status:blocked`. Milestone fields are empty because no milestone exists on the repository yet. Issues #7, #9, #20, #27, and #29 are closed (#9 by #26, #20 by #21, #27 by #28, #29 by #30).
 
 | Issue | Labels | Proposed milestone |
 | :-- | :-- | :-- |
 | [#24](https://github.com/AIKitLLC/nhtsa-edge-api/issues/24) Mandatory CI/CD deploy; no deploys from a local machine | `priority:p0` | none |
+| [#68](https://github.com/AIKitLLC/nhtsa-edge-api/issues/68) Native rulite snapshot of the vPIC dataset (build + CLI + agent catalog) | `type:feature`, `area:data` | none |
 | [#22](https://github.com/AIKitLLC/nhtsa-edge-api/issues/22) Follow-ups from Security review of #21 (non-blocking) | none | none |
 | [#8](https://github.com/AIKitLLC/nhtsa-edge-api/issues/8) Bundle an offline copy of NHTSA safety recalls | `type:feature`, `area:pipeline`, `area:routes`, `status:ready`, `priority:p2` | M2 Dataset completeness |
 | [#10](https://github.com/AIKitLLC/nhtsa-edge-api/issues/10) Add NHTSA complaints and [NCAP](https://www.nhtsa.gov/ratings) (New Car Assessment Program) crash-test ratings | `type:feature`, `area:enrichment`, `status:ready`, `priority:p2` | M2 Dataset completeness |
