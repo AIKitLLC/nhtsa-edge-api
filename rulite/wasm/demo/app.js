@@ -73,25 +73,51 @@ async function boot() {
   decoder.add_file("MANIFEST", manifest);
   const list = JSON.parse(new TextDecoder().decode(await assetBytes("./snapshot/files.json")));
   const coreFiles = list.coreFiles ?? list.files; // web snapshot v2 (v1 fallback)
-  let done = 0, bytes = 0;
-  for (const name of coreFiles) {
-    const buf = await assetBytes("./snapshot/core/" + name);
-    decoder.add_file(name, buf);
-    bytes += buf.length;
-    prog.value = Math.round((++done / coreFiles.length) * 100);
-    status.textContent = `Loading snapshot files… ${done}/${coreFiles.length}`;
+  let done = 0, bytes = 0, assetUrls, fileCount;
+  if (list.coreBin && list.coreIndex) {
+    // Packed core: ONE fetch for the whole core plus its index, then
+    // slice each bucket out of the in-memory buffer before add_file —
+    // the WASM API is unchanged. Selected purely by files.json, so the
+    // bucketed layout below stays available as the fallback / A-B path.
+    const idxBuf = await assetBytes("./snapshot/" + list.coreIndex);
+    const binBuf = await assetBytes("./snapshot/" + list.coreBin);
+    let p = 0;
+    while (p < idxBuf.length) {
+      const nl = idxBuf[p]; p += 1;
+      const name = new TextDecoder().decode(idxBuf.subarray(p, p + nl)); p += nl;
+      const dv = new DataView(idxBuf.buffer, idxBuf.byteOffset + p);
+      const off = Number(dv.getBigUint64(0, true));
+      const len = dv.getUint32(8, true);
+      p += 12;
+      bytes += len;
+      if (name !== "MANIFEST") decoder.add_file(name, binBuf.subarray(off, off + len));
+      prog.value = Math.round((++done / coreFiles.length) * 100);
+      status.textContent = "Loading snapshot (packed core)…";
+    }
+    assetUrls = ["./pkg/nhtsa_rulite_wasm_bg.wasm", "./snapshot/files.json",
+      "./snapshot/core/MANIFEST", "./snapshot/" + list.coreIndex, "./snapshot/" + list.coreBin];
+    fileCount = assetUrls.length;
+  } else {
+    for (const name of coreFiles) {
+      const buf = await assetBytes("./snapshot/core/" + name);
+      decoder.add_file(name, buf);
+      bytes += buf.length;
+      prog.value = Math.round((++done / coreFiles.length) * 100);
+      status.textContent = `Loading snapshot files… ${done}/${coreFiles.length}`;
+    }
+    assetUrls = ["./pkg/nhtsa_rulite_wasm_bg.wasm", "./snapshot/files.json",
+      ...coreFiles.map((f) => "./snapshot/core/" + f)];
+    fileCount = coreFiles.length + 1;
   }
   const counts = JSON.parse(decoder.open());
   initAI();
-  const assetUrls = ["./pkg/nhtsa_rulite_wasm_bg.wasm", "./snapshot/files.json",
-    ...coreFiles.map((f) => "./snapshot/core/" + f)];
   initPersistUI(assetUrls, manifest);
   if (staleSave) refreshSavedCopy(assetUrls, manifest);
   const total = Object.values(counts.rows_by_table_id).reduce((a, b) => a + b, 0);
   const bootMs = Math.round(performance.now() - bootT0);
   status.textContent = "Snapshot loaded — lookups and the full decode now run 100% locally in this page.";
   loaded.textContent =
-    `${coreFiles.length + 1} static files, ${(bytes + manifest.length).toLocaleString()} bytes, ` +
+    `${fileCount} static files, ${(bytes + manifest.length).toLocaleString()} bytes, ` +
     `${total.toLocaleString()} rows across ${Object.keys(counts.rows_by_table_id).length} tables. ` +
     `Loaded in ${bootMs.toLocaleString()} ms` +
     (assetFromCache ? ` — ${assetFromCache}/${assetTotal} files served from the copy saved on this device` : "") +
@@ -502,12 +528,14 @@ function renderCompare(result) {
     }
     const sum = s.summary;
     html += `<p><b>${sum.matched}/${sum.comparable} comparable fields MATCH</b> · ` +
-      `${sum.mismatched} DIFFERS · ${sum.notComparable} NOT COMPARABLE (reason at each field) · live response ${s.ms.toFixed(0)} ms</p>`;
+      `${sum.mismatched} DIFFERS · ${sum.notComparable} NOT COMPARABLE (reason at each field) · ` +
+      `${sum.notReturnedBySource ?? 0} NOT RETURNED BY SOURCE (subset record, not counted above) · live response ${s.ms.toFixed(0)} ms</p>`;
     html += `<table><tr><th>Field</th><th>Offline (rulite)</th><th>Live</th><th>Status</th></tr>` +
       s.fields.map((f) => {
         const cls = f.status === "match" ? "ok" : f.status === "mismatch" ? "bad" : "";
         const label = f.status === "match" ? (f.bothEmpty ? "MATCH (both empty)" : "MATCH")
-          : f.status === "mismatch" ? "DIFFERS" : "NOT COMPARABLE";
+          : f.status === "mismatch" ? "DIFFERS"
+          : f.status === "not_returned_by_source" ? "NOT RETURNED BY SOURCE" : "NOT COMPARABLE";
         return `<tr><td>${esc(f.field)}</td><td>${esc(f.offline ?? "—")}</td><td>${esc(f.live ?? "—")}</td>` +
           `<td class="${cls}"><b>${label}</b>${f.note ? `<br><span class="sub">${esc(f.note)}</span>` : ""}</td></tr>`;
       }).join("") + `</table>`;

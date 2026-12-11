@@ -632,7 +632,32 @@ mod tests {
             .map(|v| v.as_str().unwrap().to_string())
             .collect();
         let mut d = VinDecoder::new();
-        stage_dir(&mut d, &web.join("core"), &core_names);
+        if let (Some(bin_name), Some(idx_name)) =
+            (files["coreBin"].as_str(), files["coreIndex"].as_str())
+        {
+            // Web snapshot v3: stage the core by slicing core.bin
+            // per core_index.bin ([nameLen u8][name][offset u64 LE]
+            // [len u32 LE] records), exactly as the demo loader does.
+            let idx = std::fs::read(web.join(idx_name)).unwrap();
+            let bin = std::fs::read(web.join(bin_name)).unwrap();
+            let mut p = 0usize;
+            let mut staged = 0usize;
+            while p < idx.len() {
+                let nl = idx[p] as usize;
+                p += 1;
+                let name = String::from_utf8(idx[p..p + nl].to_vec()).unwrap();
+                p += nl;
+                let off = u64::from_le_bytes(idx[p..p + 8].try_into().unwrap()) as usize;
+                let len = u32::from_le_bytes(idx[p + 8..p + 12].try_into().unwrap()) as usize;
+                p += 12;
+                assert!(core_names.contains(&name), "index names a non-core file");
+                d.add_file(&name, &bin[off..off + len]);
+                staged += 1;
+            }
+            assert_eq!(staged, core_names.len(), "index must cover every core file");
+        } else {
+            stage_dir(&mut d, &web.join("core"), &core_names);
+        }
         d.open().expect("open web core");
         d.add_patterns_index(&std::fs::read(web.join("patterns_index.bin")).unwrap())
             .expect("index");

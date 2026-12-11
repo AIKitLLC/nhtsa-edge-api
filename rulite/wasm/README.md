@@ -18,9 +18,20 @@ Layout (measured on dump `vPICList_lite_2026_11`):
 
 | Piece | Bytes | When fetched |
 | :-- | --: | :-- |
-| `core/` — all tables except `patterns` (132 files) | 8,851,794 | up front |
+| `core.bin` + `core_index.bin` — all tables except `patterns`, packed (v3; index 3,638 B) | 8,851,794 | up front (2 fetches) |
+| `core/MANIFEST` — standalone copy for the no-store version peek | 8,890 | up front |
 | `patterns_index.bin` — 60-byte record per schema | 1,522,449 | first full decode |
 | `patterns.bin` — 25,374 per-schema shards, concatenated | 44,534,995 | per VIN, Range requests only |
+
+Web snapshot v3 packs the core: v2 shipped the core as 132
+separate files under `core/` (135 files / 135 boot fetches for the
+whole `snapshot/` tree); v3 concatenates them into `core.bin` with
+a compact `core_index.bin`, so the tree is 6 files and boot is 5
+fetches, and the loader slices each file out of the in-memory
+buffer before `add_file` (WASM API unchanged). `export-web` only
+emits the v2 bucket files under
+`NHTSA_RULITE_EXPORT_WEB_KEEP_BUCKETS=1` (A/B fallback; the loader
+selects packed purely from `files.json`).
 
 A decode fetches exactly the shards of the VIN's candidate
 schemas — the decoder's own plan (`planned_schema_ids` in

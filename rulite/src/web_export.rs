@@ -30,7 +30,22 @@
 //!     bytes — not the 44.5 MB whole. If Range is unavailable,
 //!     the fallback is fetching `patterns.bin` once and slicing
 //!     locally (the persist layer caches it either way).
-//!   - `files.json` — the loader manifest (version 2).
+//!   - `core.bin` + `core_index.bin` (web snapshot v3) — the core
+//!     files concatenated into ONE file, with a compact binary
+//!     index (`[nameLen u8][name][offset u64 LE][len u32 LE]` per
+//!     file, in `coreFiles` order). The v2 layout made the browser
+//!     fetch 132 separate core files at boot (135 fetches, 135
+//!     files in `snapshot/` overall); v3 fetches the index and the
+//!     bin (2 fetches, 6 files overall) and slices each file out
+//!     of the in-memory buffer before `add_file` — the WASM API
+//!     is unchanged and `core/MANIFEST` still ships standalone for
+//!     the no-store version peek. Set
+//!     `NHTSA_RULITE_EXPORT_WEB_KEEP_BUCKETS=1` to also emit the
+//!     v2 bucket files under `core/` (A/B fallback during the
+//!     transition; the demo loader selects packed purely from
+//!     `files.json`, so buckets alone still load).
+//!   - `files.json` — the loader manifest (version 3; `coreBin` /
+//!     `coreIndex` name the packed core, all v2 fields retained).
 //!
 //! Honest cost: sharding inflates the patterns payload from
 //! 24,111,621 bytes (monolithic, global dictionaries) to
@@ -60,6 +75,10 @@ pub struct WebExportReport {
     pub dump_version: String,
     pub core_files: usize,
     pub core_bytes: u64,
+    /// Packed core (v3): `core.bin` total bytes (== `core_bytes`)
+    /// and `core_index.bin` bytes.
+    pub core_bin_bytes: u64,
+    pub core_index_bytes: u64,
     pub shard_count: usize,
     pub shard_bytes_total: u64,
     /// (schema_id, rows, bytes) per shard, sorted by schema_id.
@@ -129,10 +148,12 @@ pub fn export_web_snapshot(snapshot_dir: &Path, out: &Path) -> Result<WebExportR
     let core_dir = out.join("core");
     std::fs::create_dir_all(&core_dir).map_err(|e| format!("mkdir core: {e}"))?;
 
-    // ---- core: every table except patterns (6), files copied
-    // byte-identically, MANIFEST filtered to the same subset.
+    // ---- core: every table except patterns (6), files held
+    // byte-identically in memory (written out packed below),
+    // MANIFEST filtered to the same subset.
     let mut core_manifest = String::new();
     let mut core_files: Vec<String> = Vec::new();
+    let mut core_data: Vec<Vec<u8>> = Vec::new(); // parallel to core_files
     let mut core_bytes: u64 = 0;
     for line in manifest_text.lines() {
         let p: Vec<&str> = line.split_whitespace().collect();
@@ -158,8 +179,7 @@ pub fn export_web_snapshot(snapshot_dir: &Path, out: &Path) -> Result<WebExportR
                     let bytes = std::fs::read(snapshot_dir.join(f))
                         .map_err(|e| format!("read {f}: {e}"))?;
                     core_bytes += bytes.len() as u64;
-                    std::fs::write(core_dir.join(f), &bytes)
-                        .map_err(|e| format!("write core/{f}: {e}"))?;
+                    core_data.push(bytes);
                     core_files.push(f.to_string());
                 }
             }
@@ -172,7 +192,37 @@ pub fn export_web_snapshot(snapshot_dir: &Path, out: &Path) -> Result<WebExportR
     std::fs::write(core_dir.join("MANIFEST"), &core_manifest)
         .map_err(|e| format!("write core/MANIFEST: {e}"))?;
     core_files.push("MANIFEST".to_string());
+    core_data.push(core_manifest.clone().into_bytes());
     core_bytes += core_manifest.len() as u64;
+
+    // ---- packed core (v3): concatenate the core files in
+    // coreFiles order into core.bin, with core_index.bin records
+    // [nameLen u8][name][offset u64 LE][len u32 LE]. The bucket
+    // files themselves are only written under
+    // NHTSA_RULITE_EXPORT_WEB_KEEP_BUCKETS=1 (v2 A/B fallback).
+    if std::env::var_os("NHTSA_RULITE_EXPORT_WEB_KEEP_BUCKETS").is_some() {
+        for (name, bytes) in core_files.iter().zip(&core_data) {
+            if name != "MANIFEST" {
+                std::fs::write(core_dir.join(name), bytes)
+                    .map_err(|e| format!("write core/{name}: {e}"))?;
+            }
+        }
+    }
+    let mut core_bin: Vec<u8> = Vec::with_capacity(core_bytes as usize);
+    let mut core_index: Vec<u8> = Vec::new();
+    for (name, bytes) in core_files.iter().zip(&core_data) {
+        let offset = core_bin.len() as u64;
+        core_index.push(name.len() as u8);
+        core_index.extend_from_slice(name.as_bytes());
+        core_index.extend_from_slice(&offset.to_le_bytes());
+        core_index.extend_from_slice(&(bytes.len() as u32).to_le_bytes());
+        core_bin.extend_from_slice(bytes);
+    }
+    let core_bin_bytes = core_bin.len() as u64;
+    let core_index_bytes = core_index.len() as u64;
+    std::fs::write(out.join("core.bin"), &core_bin).map_err(|e| format!("write core.bin: {e}"))?;
+    std::fs::write(out.join("core_index.bin"), &core_index)
+        .map_err(|e| format!("write core_index.bin: {e}"))?;
 
     // ---- patterns: one self-contained shard per schema.
     let patterns = snap.table(6).ok_or("snapshot has no patterns table")?;
@@ -246,11 +296,15 @@ pub fn export_web_snapshot(snapshot_dir: &Path, out: &Path) -> Result<WebExportR
         .map_err(|e| format!("write patterns_index.bin: {e}"))?;
 
     let files = json!({
-        "version": 2,
+        "version": 3,
         "dumpVersion": dump_version,
         "coreManifest": "core/MANIFEST",
         "coreFiles": core_files,
         "coreBytes": core_bytes,
+        "coreBin": "core.bin",
+        "coreIndex": "core_index.bin",
+        "coreBinBytes": core_bin_bytes,
+        "coreIndexBytes": core_index_bytes,
         "patternsBin": "patterns.bin",
         "patternsIndex": "patterns_index.bin",
         "patternShardCount": shards.len(),
@@ -267,6 +321,8 @@ pub fn export_web_snapshot(snapshot_dir: &Path, out: &Path) -> Result<WebExportR
         dump_version,
         core_files: core_files.len(),
         core_bytes,
+        core_bin_bytes,
+        core_index_bytes,
         shard_count: shards.len(),
         shard_bytes_total,
         shards,
