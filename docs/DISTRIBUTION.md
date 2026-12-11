@@ -248,6 +248,25 @@ release (including the monthly vPIC upgrades) should also:
 - [ ] Update the status column of the channels table above in
       the same PR that ships the release.
 
+
+## Browser AI channel — Chrome Prompt API tools
+
+The Pages demo is also a distribution surface for Chrome's built-in
+Prompt API (Gemini Nano, on-device): `rulite/wasm/demo/prompt-ai.js`
+hands the browser's LLM four tools backed by the WASM engine
+(`decode_lookups`, `lookup_wmi`, `models_for_make`, `get_benchmarks`),
+plus a `compare_with_live` tool that diffs the offline snapshot against
+the live vPIC API / this API field-by-field. The model answers only from
+tool results and may quote only the measured benchmark numbers — the
+"LLM as a client of the engine" pattern, with no API key and no server.
+
+- Dev-facing example: `examples/prompt-api-tools/` (PR #78) — a
+  single-file copy-paste version with WHY/WHAT/HOW.
+- The same demo panel offers humans the realtime comparison directly:
+  one click fetches the live sources and shows matched / differing /
+  not-comparable fields next to the offline result, labelled with the
+  caveat that the live source may be newer than the snapshot's dump.
+
 ## What is not distributed yet, honestly
 
 - Full `spVinDecode` outside the Worker: pattern selection is
