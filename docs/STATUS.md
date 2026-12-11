@@ -6,7 +6,7 @@ The [Quickstart](../README.md#quickstart) in the README shows the single and bat
 
 ## This pull request (2026-12-11)
 
-Documents the distribution channels for the rulite VIN decoder ([#70](https://github.com/AIKitLLC/nhtsa-edge-api/issues/70)): adds `docs/DISTRIBUTION.md` (channel table with live URLs and honest statuses), the prepared MCP Registry listing `mcp/server.json` (schema-valid), and a README section pointing at the demo, the release, and the MCP channel. Docs only: no Worker code, workflow, or permission change; nothing is deployed by this pull request — the GitHub Pages demo (branch `gh-pages`) and release `v0.1.0-rulite` were published under #70 and are verified live as of 2026-12-11. npm publish and the MCP Registry submission remain blocked as recorded in `docs/DISTRIBUTION.md` (npm auth; the rulite-mcp external-snapshot loader in AIKitLLC/rul-sqlite).
+Documents the distribution channels for the rulite VIN decoder ([#70](https://github.com/AIKitLLC/nhtsa-edge-api/issues/70)): adds `docs/DISTRIBUTION.md` (channel table with live URLs and honest statuses), the prepared MCP Registry listing `mcp/server.json` (schema-valid), and a README section pointing at the demo, the release, and the MCP channel. Docs only: no Worker code, workflow, or permission change; nothing is deployed by this pull request — the GitHub Pages demo (branch `gh-pages`) and release `v0.1.0-rulite` were published under #70 and are verified live as of 2026-12-11. npm publish and the MCP Registry submission remain blocked as recorded in `docs/DISTRIBUTION.md` (npm auth; the rulite-mcp external-snapshot loader in AIKitLLC/rul-sqlite). A second commit on this branch extends the channel table: jsDelivr/githack/statically CDNs over the `gh-pages` files and the Homebrew tap (AIKitLLC/homebrew-tap) verified live 2026-12-11; GHCR/Docker and the automated release pipeline are in #77; Hugging Face dataset/Space files are prepared and wait on an HF token.
 
 ## vPIC conversion coverage (2026-12-06)
 
@@ -97,7 +97,7 @@ Deploy production and the Cloudflare check workflow do not run on this pull requ
 ## Known blockers
 
 - No issue is `status:blocked`.
-- Rulite distribution follow-ups (#70): npm publish waits on npm auth for the `@aikitstudio` scope; the MCP Registry submission waits on that plus the rulite-mcp external-snapshot loader in AIKitLLC/rul-sqlite; crates.io waits on publishing the rul-sqlite crates there first. Details and the prepared artifacts are in `docs/DISTRIBUTION.md`.
+- Rulite distribution follow-ups (#70): npm publish waits on npm auth for the `@aikitstudio` scope; the MCP Registry submission waits on that plus the rulite-mcp external-snapshot loader in AIKitLLC/rul-sqlite; crates.io waits on publishing the rul-sqlite crates there first; Hugging Face waits on an HF token; GHCR's first push runs in CI via #77. Live since 2026-12-11: the Pages demo, release `v0.1.0-rulite`, jsDelivr/githack/statically CDNs, and the Homebrew tap. Details and the prepared artifacts are in `docs/DISTRIBUTION.md`.
 - Milestones are not created, so #8 through #13 are not on a milestone yet.
 - Production deploy stays manual. Agents do not deploy, do not run `wrangler login`, and do not read or write Cloudflare secrets, including `DATA_GOV_API_KEY`, `RAPIDAPI_PROXY_SECRET`, `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_ACCOUNT_ID`.
 - `HANDOFF.md` says the unbound [D1](https://developers.cloudflare.com/d1/) database `nhtsa-db` can be deleted. D1 is Cloudflare's relational database. That is a Cloudflare account change. Agents do not do it.

@@ -15,6 +15,12 @@ snapshot/CLI/catalog code itself is
 | HTTP API (existing) | **Live** | https://data.ai-kit.net | Worker's bundled JSON assets (143,330,807 B), full `spVinDecode` |
 | Web WASM demo (GitHub Pages) | **Live** (verified 2026-12-11) | https://aikitllc.github.io/nhtsa-edge-api/ | Web snapshot subset (8 tables, 4,461,804 B), decode *lookups* in the browser, zero API calls |
 | GitHub Release | **Live** (pre-release) | [`v0.1.0-rulite`](https://github.com/AIKitLLC/nhtsa-edge-api/releases/tag/v0.1.0-rulite) | Full snapshot (17 tables, 31,630,023 live bytes) + web snapshot + native CLI + WASM package + `catalog.json`, with `SHA256SUMS` |
+| CDN — jsDelivr | **Live** (verified 2026-12-11) | https://cdn.jsdelivr.net/gh/AIKitLLC/nhtsa-edge-api@gh-pages/pkg/nhtsa_rulite_wasm_bg.wasm | The web subset served from the `gh-pages` branch: embed the WASM module + snapshot files directly, no npm |
+| CDN — githack / statically | **Live** (verified 2026-12-11) | https://raw.githack.com/AIKitLLC/nhtsa-edge-api/gh-pages/snapshot/MANIFEST | Mirrors of the same `gh-pages` files (statically is slower on first fetch) |
+| Homebrew tap | **Live** | `brew tap aikitllc/tap && brew install nhtsa-rulite` — [AIKitLLC/homebrew-tap](https://github.com/AIKitLLC/homebrew-tap) | The release CLI binary (Linux x86_64; pre-release, `depends_on :linux`) |
+| Docker / GHCR | **Ready — first push runs in CI** | `ghcr.io/aikitllc/nhtsa-rulite` | CLI + full snapshot in one image; `rulite/Dockerfile` + publish workflow in [#77](https://github.com/AIKitLLC/nhtsa-edge-api/pull/77) |
+| Hugging Face | **Ready — one step left** | dataset card + static Space prepared (see below) | Release tarballs + `catalog.json`; the Space embeds the Pages demo |
+| Awesome lists | **Listed / PR open** | [awesome-cloudflare](https://github.com/zhuima/awesome-cloudflare) (already listed) · [awesome-wasm PR](https://github.com/mbasso/awesome-wasm/pull/420) | Pointers only, no data |
 | npm | **Ready — one step left** | `@aikitstudio/nhtsa-vin-decoder` (package built, `npm pack`-tested) | WASM client library; snapshot fetched once from Pages or self-hosted |
 | MCP Registry | **Ready — blocked** | `io.github.AIKitLLC/nhtsa-rulite` ([`mcp/server.json`](../mcp/server.json), schema-valid) | The rulite snapshot through rulite-mcp search/execute, `nhtsa` catalog channel |
 | crates.io | **Blocked** | `nhtsa-rulite` (name free, checked 2026-12-11) | The native crate |
@@ -67,6 +73,88 @@ Assets (verify with `sha256sum -c SHA256SUMS`):
 | `nhtsa-rulite-wasm-pkg.tar.gz` | 96,062 | The wasm-bindgen package the demo and the npm package ship |
 | `catalog.json` | 25,140 | Agent catalog (WHY/WHAT/HOW per table + operations), rulite-mcp catalog-entry shape |
 | `SHA256SUMS` | 482 | Checksums for all assets |
+
+## CDNs — embed without npm
+
+The `gh-pages` branch is plain static files, so the public
+GitHub CDNs serve it directly — a developer can embed the decoder
+without npm or this repo's Pages hostname:
+
+- jsDelivr: `https://cdn.jsdelivr.net/gh/AIKitLLC/nhtsa-edge-api@gh-pages/pkg/nhtsa_rulite_wasm_bg.wasm`
+  (verified 2026-12-11: HTTP 200, `application/wasm`, exactly
+  292,914 B; `snapshot/MANIFEST` byte-identical to the Pages
+  origin; snapshot `.ccol` files and `app.js` also 200).
+- githack: `https://raw.githack.com/AIKitLLC/nhtsa-edge-api/gh-pages/…`
+  (verified: MANIFEST and the full WASM binary, 200).
+- statically: `https://cdn.statically.io/gh/AIKitLLC/nhtsa-edge-api/gh-pages/…`
+  (MANIFEST verified 200; the WASM binary's first fetch was slow
+  in testing — treat statically as a fallback mirror).
+
+Point the demo's `pkg/` and `snapshot/` paths at any of these
+base URLs; the file layout is identical.
+
+## Homebrew — live
+
+[AIKitLLC/homebrew-tap](https://github.com/AIKitLLC/homebrew-tap)
+carries `Formula/nhtsa-rulite.rb`: the release binary URL with
+the sha256 from the release's own `SHA256SUMS`
+(`7e4473c8…c8e2`, re-verified against the downloaded asset).
+`brew tap aikitllc/tap && brew install nhtsa-rulite` — Linux
+x86_64 only, and the formula is marked as the pre-release build
+it installs; it becomes a stable install when #69 merges and
+the release is promoted.
+
+## Docker / GHCR — ready, first push runs in CI
+
+`rulite/Dockerfile` (in
+[#77](https://github.com/AIKitLLC/nhtsa-edge-api/pull/77))
+builds the CLI and unpacks the release snapshot into
+`/data/snapshot`. The local build environment has no Docker and
+the available GitHub token lacks the `write:packages` scope, so
+nothing was pushed by hand: the `rulite-release` workflow in
+#77 pushes `ghcr.io/aikitllc/nhtsa-rulite` with the Actions
+`GITHUB_TOKEN` (`packages: write`) on each release, and also
+rebuilds/uploads the release assets and refreshes this demo —
+the hand-built steps behind `v0.1.0-rulite` become one
+`release: published` event.
+
+## Hugging Face — prepared, one step left
+
+Prepared and ready to upload (dataset card with NHTSA
+attribution and the public-domain license note, plus a static
+Space whose page embeds the Pages demo):
+
+- Dataset: the two snapshot tarballs + `catalog.json` +
+  `SHA256SUMS` from the release, with the prepared card
+  (`license: other` — vPIC is public-domain U.S. government
+  work; tooling is MIT).
+- Space: `sdk: static`, embeds
+  https://aikitllc.github.io/nhtsa-edge-api/.
+
+The one missing step is a Hugging Face account token
+(`HF_TOKEN` with write access) — none is present in the build
+environment. With one: `hf upload <user-or-org>/nhtsa-vpic-rulite <files>`
+for the dataset and create the Space from the prepared files.
+
+## Listings & directories
+
+- **awesome-cloudflare** — the repo was already listed there
+  (Workers/API entry); no change needed or made.
+- **awesome-wasm** — the demo was submitted to the Demos
+  section: [mbasso/awesome-wasm#420](https://github.com/mbasso/awesome-wasm/pull/420),
+  following their one-suggestion-per-PR rule.
+- **awesome-mcp-servers** — *not* submitted yet, on purpose:
+  their CONTRIBUTING requires a Glama listing backlink in the
+  server repo's README first, and the server itself is still
+  blocked on the loader below. Prepared in order: Glama
+  `glama.json` → backlink in AIKitLLC/rul-sqlite → list PR.
+- **Smithery / mcp.so** — listing metadata prepared
+  (`smithery.yaml` start-command for the stdio server, listing
+  copy); both need an account submission once
+  `@aikitstudio/rulite-mcp` exists on npm.
+- **awesome-rust** — not submitted: its notability bar
+  (established, widely used crates) is not met yet; revisit
+  after crates.io.
 
 ## npm — ready, one step left
 
@@ -141,5 +229,9 @@ environment.
   128 MB limit — rul-sqlite
   [#111](https://github.com/AIKitLLC/rul-sqlite/issues/111)
   (streaming / mmap-backed columns) is the gate.
+- MCP directories beyond the official registry (Smithery,
+  Glama, mcp.so, awesome-mcp-servers): metadata prepared, all
+  gated on the same loader + npm blockers — see *Listings &
+  directories* above.
 - Community posts (dev.to, Hacker News, social): drafts are kept
   with the marketing track, not published from this track.
