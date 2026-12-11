@@ -12,7 +12,3 @@ build
 
 # NHTSA dumps downloaded by scripts/vpic/ingest-dump.ts
 vPICList_*.zip
-
-# rulite snapshot build artifacts (see docs/RULITE.md)
-rulite/snapshot/
-rulite/target/

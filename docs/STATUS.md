@@ -20,6 +20,10 @@ The [Quickstart](../README.md#quickstart) in the README shows the single and bat
 
 [#68](https://github.com/AIKitLLC/nhtsa-edge-api/issues/68) adds an experimental, additive native rulite (rul-sqlite) snapshot of the whole vPIC dataset under `rulite/`: a `build_snapshot` builder (JSON assets -> compressed-column snapshot, 31,630,023 live bytes vs 143,330,807 B of JSON assets, measured), a small CLI (`nhtsa-rulite`), and an agent catalog (`rulite/catalog.json` + `rulite/CATALOG.md`) describing every table's WHY/WHAT/HOW in the rulite-mcp catalog-entry shape. System doc: `docs/RULITE.md`. Parity is gated in `rulite/tests/parity.rs` (row counts and sampled lookup parity against the JSON assets) and run by a new path-scoped `rulite` workflow. Not a decode: pattern selection stays in `src/vpic/decode-core.ts`; MCP registration is manifest-only until rulite-mcp gains an external-snapshot loader; in-Worker use is blocked by rul-sqlite #111. Worker code and routes are unchanged. Review and merge are pending (never merge without Tony's approval).
 
+## This pull request (2026-12-11)
+
+Documents the distribution channels for the rulite VIN decoder ([#70](https://github.com/AIKitLLC/nhtsa-edge-api/issues/70)): adds `docs/DISTRIBUTION.md` (channel table with live URLs and honest statuses), the prepared MCP Registry listing `mcp/server.json` (schema-valid), and a README section pointing at the demo, the release, and the MCP channel. Docs only: no Worker code, workflow, or permission change; nothing is deployed by this pull request — the GitHub Pages demo (branch `gh-pages`) and release `v0.1.0-rulite` were published under #70 and are verified live as of 2026-12-11. npm publish and the MCP Registry submission remain blocked as recorded in `docs/DISTRIBUTION.md` (npm auth; the rulite-mcp external-snapshot loader in AIKitLLC/rul-sqlite). A second commit on this branch extends the channel table: jsDelivr/githack/statically CDNs over the `gh-pages` files and the Homebrew tap (AIKitLLC/homebrew-tap) verified live 2026-12-11; GHCR/Docker and the automated release pipeline are in #77; Hugging Face dataset/Space files are prepared and wait on an HF token.
+
 ## vPIC conversion coverage (2026-12-06)
 
 [#51](https://github.com/AIKitLLC/nhtsa-edge-api/issues/51) is addressed by direct unit tests for conversion output, existing targets, invalid formulas, provenance truncation, and the single-call cursor boundary. This is test coverage only; decoder behavior, data assets, and milestones are unchanged. Review and merge are pending.
@@ -38,6 +42,8 @@ Nine issues are open. None use `status:blocked`. Milestone fields are empty beca
 
 | Issue | Labels | Proposed milestone |
 | :-- | :-- | :-- |
+| [#70](https://github.com/AIKitLLC/nhtsa-edge-api/issues/70) Distribute the rulite VIN decoder: WASM web demo, release, npm, MCP registry | `type:docs` | none |
+| [#68](https://github.com/AIKitLLC/nhtsa-edge-api/issues/68) Add native rulite snapshot of the vPIC dataset (build + CLI + agent catalog) | none | none |
 | [#24](https://github.com/AIKitLLC/nhtsa-edge-api/issues/24) Mandatory CI/CD deploy; no deploys from a local machine | `priority:p0` | none |
 | [#68](https://github.com/AIKitLLC/nhtsa-edge-api/issues/68) Native rulite snapshot of the vPIC dataset (build + CLI + agent catalog) | `type:feature`, `area:data` | none |
 | [#72](https://github.com/AIKitLLC/nhtsa-edge-api/issues/72) Port spVinDecode to the rulite snapshot: ranges index, offline Rust decoder, differential proof | `type:feature`, `area:data` | none |
@@ -59,6 +65,8 @@ No open issue tracks `POST /rapid/v1/batch`. Three ready-to-file issues (secret 
 
 | Pull request | Branch | Linked issue |
 | :-- | :-- | :-- |
+| [#69](https://github.com/AIKitLLC/nhtsa-edge-api/pull/69) Native rulite snapshot of the vPIC dataset — build, CLI, agent catalog | `feat/rulite-native-snapshot` | #68 |
+| This pull request: distribution docs + MCP Registry listing | `feat/rulite-distribution` | #70 |
 | [#23](https://github.com/AIKitLLC/nhtsa-edge-api/pull/23) Add a RapidAPI proxy batch route | `cursor/rapidapi-proxy-route-d053` | none (no matching open issue; draft) |
 
 Merged, not open: [#30](https://github.com/AIKitLLC/nhtsa-edge-api/pull/30) (STATUS and README layout after the EPA dataset; closes #29), [#26](https://github.com/AIKitLLC/nhtsa-edge-api/pull/26) (full EPA / DOE fuel-economy dataset at `/api/v1/fuel-economy`; closes #9; not on production yet: the last production deploy was `d3d1c28`, 2026-10-29), [#28](https://github.com/AIKitLLC/nhtsa-edge-api/pull/28) (leak check on the hub and in README; #27), [#25](https://github.com/AIKitLLC/nhtsa-edge-api/pull/25) (Pwned Passwords range at `/api/v1/leak/password/range/{prefix}`; email lookup written but not mounted; deployed to production 2026-10-29), [#17](https://github.com/AIKitLLC/nhtsa-edge-api/pull/17) (STATUS refresh), [#21](https://github.com/AIKitLLC/nhtsa-edge-api/pull/21) (data.gov key stays on its hosts, proxy cache bypass closed; closes #20), #19 (drop personal workers.dev hostname), #18 (known-renames allowlist for the parity gate), [#6](https://github.com/AIKitLLC/nhtsa-edge-api/pull/6) (agent standards, closes #7), #16, #5, #4, #3, #2, #1.
@@ -109,6 +117,7 @@ Deploy production and the Cloudflare check workflow do not run on this pull requ
 ## Known blockers
 
 - No issue is `status:blocked`.
+- Rulite distribution follow-ups (#70): npm publish waits on npm auth for the `@aikitstudio` scope; the MCP Registry submission waits on that plus the rulite-mcp external-snapshot loader in AIKitLLC/rul-sqlite; crates.io waits on publishing the rul-sqlite crates there first; Hugging Face waits on an HF token; GHCR's first push runs in CI via #77. Live since 2026-12-11: the Pages demo, release `v0.1.0-rulite`, jsDelivr/githack/statically CDNs, and the Homebrew tap. Details and the prepared artifacts are in `docs/DISTRIBUTION.md`.
 - Milestones are not created, so #8 through #13 are not on a milestone yet.
 - Production deploy stays manual. Agents do not deploy, do not run `wrangler login`, and do not read or write Cloudflare secrets, including `DATA_GOV_API_KEY`, `RAPIDAPI_PROXY_SECRET`, `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_ACCOUNT_ID`.
 - `HANDOFF.md` says the unbound [D1](https://developers.cloudflare.com/d1/) database `nhtsa-db` can be deleted. D1 is Cloudflare's relational database. That is a Cloudflare account change. Agents do not do it.

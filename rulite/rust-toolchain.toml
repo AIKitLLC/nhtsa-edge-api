@@ -1,6 +1,0 @@
-# Same pin as rul-sqlite (the snapshot format's owner): the workspace
-# is developed and verified with rustc 1.100.1. Bump deliberately.
-[toolchain]
-channel = "1.100.1"
-components = ["rustfmt", "clippy"]
-profile = "minimal"
