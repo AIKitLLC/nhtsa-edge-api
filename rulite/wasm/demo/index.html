@@ -41,6 +41,11 @@ it fetches live source data, only when clicked.)</p>
   <div id="status">Loading WASM + snapshot…</div>
   <progress id="prog" max="100" value="0"></progress>
   <div id="loaded" class="sub"></div>
+  <div style="margin-top:.7rem">
+    <label><input type="checkbox" id="persist-toggle"> Save the snapshot on this device, so it does not download again on the next visit</label>
+    <div id="persist-status" class="sub">On-device saving is off: every visit downloads the ~4.5 MB snapshot + WASM again.</div>
+    <p style="margin:.4rem 0 0"><button class="ghost" id="persist-clear" hidden>Delete the saved copy</button></p>
+  </div>
 </div>
 
 <div class="card">
