@@ -761,36 +761,40 @@ fn schemas_of_wmi_in_year(wmi: Option<&WmiRecord>, year: i64) -> usize {
 
 /// Decode one VIN offline. Mirror of `decodeVin` in
 /// src/vpic/decode.ts; output shape is the TS `DecodeResult`.
-pub fn decode_vin(
+/// The year plan `decode_vin` computes before loading any
+/// schema: descriptor year, rule year (+ its 30-year-older twin
+/// when inconclusive), the candidate years, and the WMI schema
+/// ids whose year range covers a candidate year. Extracted from
+/// `decode_vin` so other front-ends (the WASM build) can know
+/// exactly which pattern shards a decode will consult — the
+/// decoder itself loads precisely `schema_ids`, no more.
+pub struct YearPlan {
+    pub dmy: Option<i64>,
+    pub rmy: Option<i64>,
+    pub omy: Option<i64>,
+    pub conclusive: bool,
+    pub candidate_years: Vec<Option<i64>>,
+    pub schema_ids: Vec<i64>,
+}
+
+pub fn plan_years(
     snap: &Snapshot,
-    raw_vin: &str,
-    options: &DecodeOptions,
-) -> Result<DecodeResult, String> {
-    let core = snap.core_data()?;
-    let now_ms = options.now_ms;
-    let now_year: i64 = fmt_ts(now_ms)[..4].parse().unwrap_or(1970);
-    let year = options.model_year;
-    let vin = raw_vin.trim().to_uppercase();
-    if vin.chars().count() > 17 {
-        return Err("VIN longer than 17 characters".to_string());
-    }
-
-    let var_wmi = vin_wmi(&vin);
-    let wmi = snap.wmi_record(&var_wmi);
+    vin: &str,
+    wmi: Option<&WmiRecord>,
+    year: Option<i64>,
+    now_year: i64,
+) -> YearPlan {
     let v_limit = now_year + 2;
-
-    // Plan the passes first (only needs the WMI record).
-    let descriptor = vin_descriptor(&vin);
+    let descriptor = vin_descriptor(vin);
     let dmy = snap.descriptor_year(&descriptor);
     let mut rmy: Option<i64> = None;
     let mut omy: Option<i64> = None;
     let mut conclusive = true;
     if !(dmy.map(|d| d >= 1980 && d <= v_limit).unwrap_or(false)) {
         let wmi_info = wmi
-            .as_deref()
-            .filter(|w| w.wmi == var_wmi)
+            .filter(|w| w.wmi == vin_wmi(vin))
             .map(|w| (w.vehicle_type_id, w.truck_type_id));
-        rmy = vin_model_year2(&vin, wmi_info, now_year);
+        rmy = vin_model_year2(vin, wmi_info, now_year);
         if let Some(r) = rmy {
             if r < 0 {
                 omy = Some(-r - 30);
@@ -808,8 +812,8 @@ pub fn decode_vin(
                 }
                 if let Some(alt) = alt_my {
                     if alt != r {
-                        let cnt1 = schemas_of_wmi_in_year(wmi.as_deref(), r);
-                        let cnt2 = schemas_of_wmi_in_year(wmi.as_deref(), alt);
+                        let cnt1 = schemas_of_wmi_in_year(wmi, r);
+                        let cnt2 = schemas_of_wmi_in_year(wmi, alt);
                         if cnt1 == 0 && cnt2 > 0 {
                             rmy = Some(alt);
                         }
@@ -832,18 +836,66 @@ pub fn decode_vin(
             }
         }
     }
-
-    let mut schemas: HashMap<i64, Arc<SchemaRecord>> = HashMap::new();
-    if let Some(w) = &wmi {
+    let mut schema_ids: Vec<i64> = Vec::new();
+    if let Some(w) = wmi {
         for (id, from, to) in &w.schemas {
             let in_range = candidate_years
                 .iter()
                 .any(|y| y.is_none() || (y.unwrap() >= *from && y.unwrap() <= to.unwrap_or(2999)));
             if in_range {
-                if let Some(rec) = snap.schema_record(*id) {
-                    schemas.insert(*id, rec);
-                }
+                schema_ids.push(*id);
             }
+        }
+    }
+    YearPlan {
+        dmy,
+        rmy,
+        omy,
+        conclusive,
+        candidate_years,
+        schema_ids,
+    }
+}
+
+/// The schema ids `decode_vin` will consult for this VIN — the
+/// fetch plan for lazily loaded pattern shards (WASM build).
+pub fn planned_schema_ids(snap: &Snapshot, raw_vin: &str, options: &DecodeOptions) -> Vec<i64> {
+    let vin = raw_vin.trim().to_uppercase();
+    let now_year: i64 = fmt_ts(options.now_ms)[..4].parse().unwrap_or(1970);
+    let wmi = snap.wmi_record(&vin_wmi(&vin));
+    plan_years(snap, &vin, wmi.as_deref(), options.model_year, now_year).schema_ids
+}
+
+pub fn decode_vin(
+    snap: &Snapshot,
+    raw_vin: &str,
+    options: &DecodeOptions,
+) -> Result<DecodeResult, String> {
+    let core = snap.core_data()?;
+    let now_ms = options.now_ms;
+    let now_year: i64 = fmt_ts(now_ms)[..4].parse().unwrap_or(1970);
+    let year = options.model_year;
+    let vin = raw_vin.trim().to_uppercase();
+    if vin.chars().count() > 17 {
+        return Err("VIN longer than 17 characters".to_string());
+    }
+
+    let var_wmi = vin_wmi(&vin);
+    let wmi = snap.wmi_record(&var_wmi);
+    let v_limit = now_year + 2;
+
+    // Plan the passes first (only needs the WMI record).
+    let descriptor = vin_descriptor(&vin);
+    let plan = plan_years(snap, &vin, wmi.as_deref(), year, now_year);
+    let dmy = plan.dmy;
+    let rmy = plan.rmy;
+    let omy = plan.omy;
+    let conclusive = plan.conclusive;
+
+    let mut schemas: HashMap<i64, Arc<SchemaRecord>> = HashMap::new();
+    for id in &plan.schema_ids {
+        if let Some(rec) = snap.schema_record(*id) {
+            schemas.insert(*id, rec);
         }
     }
 

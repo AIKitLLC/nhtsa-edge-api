@@ -6,6 +6,7 @@
 //!   nhtsa-rulite models <make name|id> [--snapshot <dir>]
 //!   nhtsa-rulite decode-lookups <VIN> [--snapshot <dir>]
 //!   nhtsa-rulite decode <VIN> [--year <YYYY>] [--now <ISO8601>] [--snapshot <dir>]
+//!   nhtsa-rulite export-web <snapshot dir> <out dir>
 //!   nhtsa-rulite catalog [--search <query>]
 //!
 //! Every command prints one JSON object to stdout. The snapshot
@@ -203,6 +204,40 @@ fn main() {
                     "{}",
                     serde_json::to_string(&result).unwrap_or_else(|e| fail(&e.to_string()))
                 ),
+                Err(e) => fail(&e),
+            }
+        }
+        "export-web" => {
+            let pos = positional(&args, 1);
+            let (snap_dir, out_dir) = match (pos.first(), pos.get(1)) {
+                (Some(s), Some(o)) => (PathBuf::from(s), PathBuf::from(o)),
+                _ => fail("export-web needs <snapshot dir> and <out dir>"),
+            };
+            match nhtsa_rulite::web_export::export_web_snapshot(&snap_dir, &out_dir) {
+                Ok(rep) => {
+                    let mut sizes: Vec<u64> = rep.shards.iter().map(|(_, _, b)| *b).collect();
+                    sizes.sort_unstable();
+                    let pct = |p: f64| nhtsa_rulite::web_export::percentile(&sizes, p);
+                    println!(
+                        "{}",
+                        json!({
+                            "dump_version": rep.dump_version,
+                            "core_files": rep.core_files,
+                            "core_bytes": rep.core_bytes,
+                            "pattern_shards": rep.shard_count,
+                            "pattern_shard_bytes_total": rep.shard_bytes_total,
+                            "pattern_index_bytes": rep.index_bytes,
+                            "shard_bytes": {
+                                "min": sizes.first().copied().unwrap_or(0),
+                                "median": pct(0.5),
+                                "p95": pct(0.95),
+                                "p99": pct(0.99),
+                                "max": sizes.last().copied().unwrap_or(0),
+                            },
+                            "out": out_dir.display().to_string(),
+                        })
+                    );
+                }
                 Err(e) => fail(&e),
             }
         }
