@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.github.AIKitLLC/nhtsa-rulite/status": {
+      "prepared": "2026-12-11",
+      "submission_blockers": [
+        "npm package @aikitstudio/rulite-mcp is not published yet (needs npm auth for the @aikitstudio scope)",
+        "rulite-mcp cannot load an external rulite-store snapshot yet (loader pending in AIKitLLC/rul-sqlite); the NHTSA catalog (nhtsa channel, catalog.json in nhtsa-edge-api PR #69 / release v0.1.0-rulite) is ready to register once it can"
+      ]
+    }
+  },
+  "description": "Offline NHTSA vPIC queries over MCP via rulite-mcp: WMI, makes/models, VIN decode lookups.",
+  "name": "io.github.AIKitLLC/nhtsa-rulite",
+  "packages": [
+    {
+      "identifier": "@aikitstudio/rulite-mcp",
+      "packageArguments": [],
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/AIKitLLC/nhtsa-edge-api"
+  },
+  "title": "NHTSA vPIC via rulite-mcp",
+  "version": "0.1.0",
+  "websiteUrl": "https://aikitllc.github.io/nhtsa-edge-api/"
+}

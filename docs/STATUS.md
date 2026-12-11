@@ -1,8 +1,12 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-12-06.
+Updated in the same pull request as every code or docs change. Last updated: 2026-12-11.
 
 The [Quickstart](../README.md#quickstart) in the README shows the single and batch VIN decode calls for [#38](https://github.com/AIKitLLC/nhtsa-edge-api/issues/38).
+
+## This pull request (2026-12-11)
+
+Documents the distribution channels for the rulite VIN decoder ([#70](https://github.com/AIKitLLC/nhtsa-edge-api/issues/70)): adds `docs/DISTRIBUTION.md` (channel table with live URLs and honest statuses), the prepared MCP Registry listing `mcp/server.json` (schema-valid), and a README section pointing at the demo, the release, and the MCP channel. Docs only: no Worker code, workflow, or permission change; nothing is deployed by this pull request — the GitHub Pages demo (branch `gh-pages`) and release `v0.1.0-rulite` were published under #70 and are verified live as of 2026-12-11. npm publish and the MCP Registry submission remain blocked as recorded in `docs/DISTRIBUTION.md` (npm auth; the rulite-mcp external-snapshot loader in AIKitLLC/rul-sqlite).
 
 ## vPIC conversion coverage (2026-12-06)
 
@@ -18,10 +22,12 @@ Figures are from the GitHub API (application programming interface) for `AIKitLL
 
 ## Open issues
 
-Eight issues are open. None use `status:blocked`. Milestone fields are empty because no milestone exists on the repository yet. Issues #7, #9, #20, #27, and #29 are closed (#9 by #26, #20 by #21, #27 by #28, #29 by #30).
+Eleven issues are open. None use `status:blocked`. Milestone fields are empty because no milestone exists on the repository yet. Issues #7, #9, #14, #20, #27, and #29 are closed (#9 by #26, #20 by #21, #27 by #28, #29 by #30).
 
 | Issue | Labels | Proposed milestone |
 | :-- | :-- | :-- |
+| [#70](https://github.com/AIKitLLC/nhtsa-edge-api/issues/70) Distribute the rulite VIN decoder: WASM web demo, release, npm, MCP registry | `type:docs` | none |
+| [#68](https://github.com/AIKitLLC/nhtsa-edge-api/issues/68) Add native rulite snapshot of the vPIC dataset (build + CLI + agent catalog) | none | none |
 | [#24](https://github.com/AIKitLLC/nhtsa-edge-api/issues/24) Mandatory CI/CD deploy; no deploys from a local machine | `priority:p0` | none |
 | [#22](https://github.com/AIKitLLC/nhtsa-edge-api/issues/22) Follow-ups from Security review of #21 (non-blocking) | none | none |
 | [#8](https://github.com/AIKitLLC/nhtsa-edge-api/issues/8) Bundle an offline copy of NHTSA safety recalls | `type:feature`, `area:pipeline`, `area:routes`, `status:ready`, `priority:p2` | M2 Dataset completeness |
@@ -39,6 +45,8 @@ No open issue tracks `POST /rapid/v1/batch`. Three ready-to-file issues (secret 
 
 | Pull request | Branch | Linked issue |
 | :-- | :-- | :-- |
+| [#69](https://github.com/AIKitLLC/nhtsa-edge-api/pull/69) Native rulite snapshot of the vPIC dataset — build, CLI, agent catalog | `feat/rulite-native-snapshot` | #68 |
+| This pull request: distribution docs + MCP Registry listing | `feat/rulite-distribution` | #70 |
 | [#23](https://github.com/AIKitLLC/nhtsa-edge-api/pull/23) Add a RapidAPI proxy batch route | `cursor/rapidapi-proxy-route-d053` | none (no matching open issue; draft) |
 
 Merged, not open: [#30](https://github.com/AIKitLLC/nhtsa-edge-api/pull/30) (STATUS and README layout after the EPA dataset; closes #29), [#26](https://github.com/AIKitLLC/nhtsa-edge-api/pull/26) (full EPA / DOE fuel-economy dataset at `/api/v1/fuel-economy`; closes #9; not on production yet: the last production deploy was `d3d1c28`, 2026-10-29), [#28](https://github.com/AIKitLLC/nhtsa-edge-api/pull/28) (leak check on the hub and in README; #27), [#25](https://github.com/AIKitLLC/nhtsa-edge-api/pull/25) (Pwned Passwords range at `/api/v1/leak/password/range/{prefix}`; email lookup written but not mounted; deployed to production 2026-10-29), [#17](https://github.com/AIKitLLC/nhtsa-edge-api/pull/17) (STATUS refresh), [#21](https://github.com/AIKitLLC/nhtsa-edge-api/pull/21) (data.gov key stays on its hosts, proxy cache bypass closed; closes #20), #19 (drop personal workers.dev hostname), #18 (known-renames allowlist for the parity gate), [#6](https://github.com/AIKitLLC/nhtsa-edge-api/pull/6) (agent standards, closes #7), #16, #5, #4, #3, #2, #1.
@@ -89,6 +97,7 @@ Deploy production and the Cloudflare check workflow do not run on this pull requ
 ## Known blockers
 
 - No issue is `status:blocked`.
+- Rulite distribution follow-ups (#70): npm publish waits on npm auth for the `@aikitstudio` scope; the MCP Registry submission waits on that plus the rulite-mcp external-snapshot loader in AIKitLLC/rul-sqlite; crates.io waits on publishing the rul-sqlite crates there first. Details and the prepared artifacts are in `docs/DISTRIBUTION.md`.
 - Milestones are not created, so #8 through #13 are not on a milestone yet.
 - Production deploy stays manual. Agents do not deploy, do not run `wrangler login`, and do not read or write Cloudflare secrets, including `DATA_GOV_API_KEY`, `RAPIDAPI_PROXY_SECRET`, `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_ACCOUNT_ID`.
 - `HANDOFF.md` says the unbound [D1](https://developers.cloudflare.com/d1/) database `nhtsa-db` can be deleted. D1 is Cloudflare's relational database. That is a Cloudflare account change. Agents do not do it.
