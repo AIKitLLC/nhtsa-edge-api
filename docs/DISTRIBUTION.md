@@ -263,9 +263,10 @@ release (including the monthly vPIC upgrades) should also:
 
 The Pages demo is also a distribution surface for Chrome's built-in
 Prompt API (Gemini Nano, on-device): `rulite/wasm/demo/prompt-ai.js`
-hands the browser's LLM four tools backed by the WASM engine
-(`decode_lookups`, `lookup_wmi`, `models_for_make`, `get_benchmarks`),
-plus a `compare_with_live` tool that diffs the offline snapshot against
+hands the browser's LLM the WASM engine's tools
+(`decode_lookups`, `lookup_wmi`, `models_for_make`, `get_benchmarks`,
+`decode_vin_full`), plus a `compare_with_live` tool that diffs the
+offline snapshot against
 the live vPIC API / this API field-by-field. The model answers only from
 tool results and may quote only the measured benchmark numbers — the
 "LLM as a client of the engine" pattern, with no API key and no server.
@@ -276,6 +277,47 @@ tool results and may quote only the measured benchmark numbers — the
   one click fetches the live sources and shows matched / differing /
   not-comparable fields next to the offline result, labelled with the
   caveat that the live source may be newer than the snapshot's dump.
+
+## Agent surfaces of the demo page — MCP-friendliness in three layers
+
+The demo page is usable by agents at three depths, all over the
+same tool set and the same WASM engine:
+
+1. **Chrome Prompt API tools (in-page, on-device).** The layer
+   above: Gemini Nano receives the tools and must answer from
+   tool results. Live today wherever Chrome ships the Prompt API.
+2. **WebMCP (in-page, browser-mediated).**
+   `rulite/wasm/demo/webmcp.js` registers the *same* tool objects
+   — identical `execute()` handlers, built by the same
+   `createTools()`; the page passes the Prompt API's own tool
+   array — with the browser's WebMCP surface, feature-detecting
+   both `document.modelContext.registerTool` (the current spec
+   surface) and `navigator.modelContext.registerTool` (earlier
+   Chrome builds). An agent browsing in that browser can then
+   call the page's tools directly. Pure progressive enhancement:
+   browsers with neither surface (Chrome 158 included, verified
+   2026-12-11) register nothing and the human experience is
+   unchanged. The page renders the WebMCP status next to the
+   Prompt API card.
+3. **MCP channel via rulite-mcp (server-side, pending).** The
+   same dataset through rulite-mcp's `search` / `execute` for
+   MCP clients proper — catalog ready, loader pending
+   ([rul-sqlite#141](https://github.com/AIKitLLC/rul-sqlite/issues/141));
+   see *MCP — the API's sibling channel* above.
+
+Discovery ties the three together: the page publishes a
+machine-readable manifest,
+[`tools.json`](https://aikitllc.github.io/nhtsa-edge-api/tools.json),
+linked from the page `<head>` (`rel="alternate"`) and from the
+footer ("For agents: tools.json"). It names the server
+(`io.github.AIKitLLC/nhtsa-rulite`, the same name as
+`mcp/server.json`), lists every tool with its input schema and
+a short WHY/WHAT/HOW, states the status of each layer above,
+and links the table catalog (`catalog.json`) and this document.
+A Node test shipped with the demo (`test-webmcp.mjs`) pins the
+manifest's tool descriptions and schemas to the shipped
+`createTools()` definitions, so the manifest cannot silently
+drift from the code.
 
 ## What is not distributed yet, honestly
 
