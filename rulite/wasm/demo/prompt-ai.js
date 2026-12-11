@@ -215,9 +215,10 @@ export function createTools(engine) {
       description:
         "Compare the offline snapshot's FULL decode for a VIN against the LIVE source data " +
         "(NHTSA vPIC API and/or the production API), across EVERY field of the decode. " +
-        "Returns per-field status: match, mismatch (both values shown), or not_comparable " +
-        "with the specific reason for that field (e.g. private NCSA data that is not in the " +
-        "public dump), plus timings. Requires network. When reporting a " +
+        "Returns per-field status: match, mismatch (both values shown), not_comparable " +
+        "(only the 7 private NCSA fields + PlantAddress, each with its specific reason), or " +
+        "not_returned_by_source (the live source returned a subset record without that field — " +
+        "do not report those as not comparable), plus timings. Requires network. When reporting a " +
         "mismatch, state that the live source may have been updated after the snapshot's 2026_11 " +
         "dump — never conclude the engine is wrong from a mismatch alone.",
       inputSchema: {
@@ -345,8 +346,9 @@ export const FALLBACK_SUGGESTIONS = [
 // data. A mismatch is NOT automatically an engine bug: NHTSA may have
 // updated the source after the dump was taken. Statuses are therefore
 // match / mismatch (cause undecided, labelled as such) / not_comparable
-// (with the specific per-field reason — see docs/FIELD_TRUTH.md for the
-// full per-field truth table).
+// (only the 8 named keys, with the specific per-field reason — see
+// docs/FIELD_TRUTH.md for the full per-field truth table) /
+// not_returned_by_source (subset live record, field absent).
 // ---------------------------------------------------------------------------
 export function normalizeCompareValue(v) {
   if (v === null || v === undefined) return "";
@@ -383,9 +385,20 @@ export const NCSA_NOTE =
   "Not comparable: private NCSA mapping data — not in the public vPIC dump, so no offline " +
   "decoder can produce it. The plain DecodeVinValues endpoint returns this field empty, " +
   "exactly like the offline decoder.";
-const NO_LIVE_KEY_NOTE =
-  "Not comparable: the live Values endpoints do not return this field at all; the offline " +
+const PLANT_ADDRESS_NOTE =
+  "Not comparable: the live Values endpoints never return a PlantAddress key at all; the offline " +
   "decoder does produce it when a pattern sets it, so there is no live counterpart to diff.";
+// The ONLY fields that may ever be labelled not_comparable when the live
+// record lacks the key: the 7 NCSA fields (handled above with NCSA_NOTE)
+// plus PlantAddress. Any other live-missing key means the live SOURCE
+// returned a subset record (e.g. the production API returns ~60 of 155
+// keys) — that is a property of the source, not of the field, so it gets
+// its own status and is never counted as NOT COMPARABLE.
+export const NOT_COMPARABLE_LIVE_MISSING = { PlantAddress: PLANT_ADDRESS_NOTE };
+const NOT_RETURNED_BY_SOURCE_NOTE =
+  "Not returned by source: this live source's record does not include this field (subset " +
+  "response), so there is nothing to diff against here. The full vPIC Values record does " +
+  "return it — this is not a not-comparable field.";
 const NO_OFFLINE_KEY_NOTE =
   "Not comparable: the offline decoder does not produce this field.";
 const PATTERNLESS_NOTE =
@@ -395,9 +408,11 @@ const PATTERNLESS_NOTE =
 
 // Full-field diff: offline decode_values (flat DecodeVinValues
 // shape) vs a live flat record. EVERY key of either side appears,
-// with one of three statuses — match / mismatch (labelled DIFFERS
-// in the UI, both values shown) / not_comparable (with the specific
-// reason for that field, never a generic label).
+// with one of these statuses — match / mismatch (labelled DIFFERS
+// in the UI, both values shown) / not_comparable (ONLY the 8 named
+// keys: the 7 NCSA fields + PlantAddress, each with its specific
+// reason) / not_returned_by_source (the live source returned a
+// subset record without this key — not counted as not comparable).
 export function diffFullFields(offline, live) {
   const keys = [...new Set([...Object.keys(offline ?? {}), ...Object.keys(live ?? {})])].sort();
   const patternless = String(offline?.ErrorCode ?? "").split(",").map((s) => s.trim()).includes("8");
@@ -408,7 +423,10 @@ export function diffFullFields(offline, live) {
       return { field, offline: off ?? null, live: lv ?? null, status: "not_comparable", note: NCSA_NOTE };
     }
     if (lv === undefined) {
-      return { field, offline: off ?? null, live: null, status: "not_comparable", note: NO_LIVE_KEY_NOTE };
+      if (field in NOT_COMPARABLE_LIVE_MISSING) {
+        return { field, offline: off ?? null, live: null, status: "not_comparable", note: NOT_COMPARABLE_LIVE_MISSING[field] };
+      }
+      return { field, offline: off ?? null, live: null, status: "not_returned_by_source", note: NOT_RETURNED_BY_SOURCE_NOTE };
     }
     if (off === undefined) {
       return { field, offline: null, live: lv, status: "not_comparable", note: NO_OFFLINE_KEY_NOTE };
@@ -428,48 +446,17 @@ export function diffFullFields(offline, live) {
   });
 }
 
-// Legacy 5-field diff over decode_lookups output (kept for the
-// examples/tests that use it; the demo's compare panel uses
-// diffFullFields over the full decode).
-export function diffVinFields(offline, live) {
-  const wmi = offline?.wmi ?? {};
-  const fields = [];
-  const cmp = (field, offlineVal, liveVal, note) => {
-    if (offlineVal === null || offlineVal === undefined || offlineVal === "") {
-      fields.push({ field, offline: offlineVal ?? null, live: liveVal ?? null, status: "not_comparable", note });
-    } else if (liveVal === null || liveVal === undefined || liveVal === "") {
-      fields.push({ field, offline: offlineVal, live: null, status: "not_comparable", note: "Live source returned no value for this field." });
-    } else {
-      const match = normalizeCompareValue(offlineVal) === normalizeCompareValue(liveVal);
-      fields.push({ field, offline: offlineVal, live: liveVal, status: match ? "match" : "mismatch", note: match ? "" : MISMATCH_NOTE });
-    }
-  };
-  cmp("manufacturer", wmi.manufacturer_name ?? null, live.Manufacturer ?? live.manufacturer);
-  const liveMake = live.Make ?? live.make;
-  const liveMakeNorm = normalizeCompareValue(liveMake);
-  const makeHit = (wmi.makes ?? []).some((m) => normalizeCompareValue(m.name) === liveMakeNorm);
-  fields.push({
-    field: "make",
-    offline: (wmi.makes ?? []).map((m) => m.name).join(", ") || null,
-    live: liveMake ?? null,
-    status: liveMake ? (makeHit ? "match" : "mismatch") : "not_comparable",
-    note: liveMake && !makeHit ? MISMATCH_NOTE : "",
-  });
-  cmp("vehicle_type", wmi.vehicle_type_name ?? null, live.VehicleType ?? live.vehicleType);
-  cmp("model_year", offline?.model_year_from_descriptor ?? null, live.ModelYear ?? live.modelYear,
-    "Not comparable in the lookups-only view: use the full decode (decode_vin_full) for the model year.");
-  fields.push({
-    field: "model", offline: null, live: live.Model ?? live.model ?? null, status: "not_comparable",
-    note: "Not comparable in the lookups-only view: model selection is part of the full decode (decode_vin_full).",
-  });
-  return fields;
-}
+// NOTE: the legacy lookups-era 5-field diff (diffVinFields) was
+// removed 2026-12-11: it hardcoded model_year/model as
+// not_comparable, which is false for the full decode. All compare
+// surfaces use diffFullFields over decode_values.
 
 export function summarizeDiff(fields) {
-  const s = { matched: 0, mismatched: 0, notComparable: 0, comparable: 0 };
+  const s = { matched: 0, mismatched: 0, notComparable: 0, notReturnedBySource: 0, comparable: 0 };
   for (const f of fields) {
     if (f.status === "match") s.matched++;
     else if (f.status === "mismatch") s.mismatched++;
+    else if (f.status === "not_returned_by_source") s.notReturnedBySource++;
     else s.notComparable++;
   }
   s.comparable = s.matched + s.mismatched;
