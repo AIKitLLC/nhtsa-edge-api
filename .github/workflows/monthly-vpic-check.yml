@@ -1,0 +1,102 @@
+name: Monthly vPIC dump check (rulite chain)
+
+# Polls the NHTSA Downloads page for a new vPICList_lite dump and opens ONE
+# issue when a dump newer than data/vpic/manifest.json appears. It never
+# downloads a dump, builds anything, or publishes anything — the upgrade
+# itself runs through docs/UPGRADE_MONTHLY.md as a reviewed PR.
+#
+# Why poll on the 12th and 19th: NHTSA has no fixed release day. The
+# Release Notes show the standalone DB updated on Saturdays, day-of-month
+# 13-19 (2024-12-14 .. 2025-11-15, and vPICList_lite_2026_11 posted
+# 2026-11-14). Two cheap polls bracket that window; workflow_dispatch
+# covers any other moment.
+
+on:
+  schedule:
+    - cron: '23 7 12,19 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: monthly-vpic-check
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Compare Downloads page with data/vpic/manifest.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the dump this repo currently runs
+        id: current
+        run: |
+          CURRENT=$(node -p 'require("./data/vpic/manifest.json").dumpVersion')
+          echo "version=${CURRENT}" >> "$GITHUB_OUTPUT"
+          echo "Repo currently runs: ${CURRENT}"
+
+      - name: Read the newest dump on the NHTSA Downloads page
+        id: latest
+        run: |
+          curl -fsSL --retry 3 -A "nhtsa-edge-api-monthly-check/1.0" \
+            "https://vpic.nhtsa.dot.gov/Downloads" -o downloads.html
+          # The page lists each file as: "vPICList_lite_YYYY_MM.<fmt>.zip" updated on M/D/YYYY
+          NAME=$(grep -oE 'vPICList_lite_[0-9]{4}_[0-9]{2}' downloads.html | sort -u | tail -n 1)
+          if [[ -z "${NAME}" ]]; then
+            echo "::error::No vPICList_lite_YYYY_MM name found on the Downloads page; page format may have changed."
+            exit 1
+          fi
+          UPDATED=$(grep -oE "${NAME}\.plain\.zip\" updated on [0-9]{1,2}/[0-9]{1,2}/[0-9]{4}" downloads.html | grep -oE '[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}' | head -n 1)
+          SIZE=$(grep -oE "${NAME}\.plain\.zip\" updated on [^,]*, file size: [0-9.]+ MB" downloads.html | grep -oE '[0-9.]+ MB' | head -n 1)
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+          echo "updated=${UPDATED}" >> "$GITHUB_OUTPUT"
+          echo "size=${SIZE}" >> "$GITHUB_OUTPUT"
+          echo "Newest on NHTSA: ${NAME} (updated on ${UPDATED}, plain.zip ${SIZE})"
+
+      - name: Open an upgrade issue if the dump is new
+        if: steps.latest.outputs.name != steps.current.outputs.version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW: ${{ steps.latest.outputs.name }}
+          UPDATED: ${{ steps.latest.outputs.updated }}
+          SIZE: ${{ steps.latest.outputs.size }}
+          CURRENT: ${{ steps.current.outputs.version }}
+        run: |
+          TITLE="vPIC upgrade: ${NEW} available"
+          EXISTING=$(gh issue list --state open --search "in:title \"${TITLE}\"" --json number --jq 'length')
+          if [[ "${EXISTING}" != "0" ]]; then
+            echo "An open issue for ${NEW} already exists; not duplicating."
+            exit 0
+          fi
+          {
+            echo "NHTSA published a new standalone vPIC dump."
+            echo ""
+            echo "| | |"
+            echo "| :-- | :-- |"
+            echo "| New dump | \`${NEW}\` |"
+            echo "| Posted on the Downloads page | ${UPDATED} |"
+            echo "| PostgreSQL plain.zip size | ${SIZE} |"
+            echo "| This repo currently runs | \`${CURRENT}\` (\`data/vpic/manifest.json\`) |"
+            echo "| Source | https://vpic.nhtsa.dot.gov/Downloads |"
+            echo "| Download | https://vpic.nhtsa.dot.gov/downloads/${NEW}.plain.zip |"
+            echo ""
+            echo "Run the upgrade through the runbook: \`docs/UPGRADE_MONTHLY.md\`"
+            echo "(schema diff first — it is a stop gate — then data gates, snapshot"
+            echo "rebuild + proof gates, reviewed PR, then Release + demo publish)."
+            echo ""
+            echo "This issue was opened by the monthly-vpic-check workflow."
+            echo "It never publishes anything by itself."
+          } > issue-body.md
+          gh issue create --title "${TITLE}" --body-file issue-body.md \
+            --label "area:pipeline" --label "type:chore"
+          echo "## New vPIC dump detected" >> "$GITHUB_STEP_SUMMARY"
+          echo "- ${NEW} (posted ${UPDATED}) — upgrade issue opened." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report no change
+        if: steps.latest.outputs.name == steps.current.outputs.version
+        run: |
+          echo "## No new vPIC dump" >> "$GITHUB_STEP_SUMMARY"
+          echo "- NHTSA's newest is still ${{ steps.current.outputs.version }}." >> "$GITHUB_STEP_SUMMARY"
