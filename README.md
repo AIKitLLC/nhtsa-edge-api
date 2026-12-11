@@ -63,6 +63,22 @@ A batch takes up to 50 entries per request (the [batch page](https://data.ai-kit
 - **Honest comparison** with vPIC and with bundled-library approaches such as Corgi:
   [docs/COMPARISON.md](docs/COMPARISON.md).
 
+## The same dataset, offline: rulite snapshot & clients
+
+The vPIC dataset also ships as a [rulite](https://github.com/AIKitLLC/rul-sqlite)
+compressed snapshot (31,630,023 bytes for all 17 tables, vs 143 MB of JSON assets),
+with channels that need no API at all — see
+[docs/DISTRIBUTION.md](docs/DISTRIBUTION.md) for the full channel map and statuses:
+
+- **In the browser, zero API calls**: the
+  [live WASM demo](https://aikitllc.github.io/nhtsa-edge-api/) loads a 4.46 MB
+  web snapshot once and answers VIN lookups locally.
+- **Native**: CLI + snapshots in
+  [release `v0.1.0-rulite`](https://github.com/AIKitLLC/nhtsa-edge-api/releases/tag/v0.1.0-rulite)
+  (pre-release; the code is [#69](https://github.com/AIKitLLC/nhtsa-edge-api/pull/69)).
+- **For agents**: an MCP channel over the same snapshot (catalog ready,
+  registry listing prepared in [`mcp/server.json`](mcp/server.json)).
+
 ---
 
 ## Client examples
