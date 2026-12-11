@@ -1,0 +1,62 @@
+name: rulite snapshot
+
+# Additive workflow for the rulite/ crate: builds the vPIC JSON
+# assets (same step as CI), builds the rulite snapshot from them
+# and runs the parity gates in rulite/tests/parity.rs.
+# Report-only for the Worker itself: nothing here deploys.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rulite/**"
+      - ".github/workflows/rulite.yml"
+  pull_request:
+    paths:
+      - "rulite/**"
+      - ".github/workflows/rulite.yml"
+
+concurrency:
+  group: rulite-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rulite:
+    name: Build snapshot and run parity gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build vPIC assets from data/vpic
+        run: pnpm build:data
+
+      - name: Rust (pinned by rulite/rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+        working-directory: rulite
+
+      - name: Generate the TS decode reference (differential gate input)
+        # The Rust decoder is compared field-by-field against the
+        # repo's own TS decoder over the 300-VIN golden fixture;
+        # without this file the decode parity test skips.
+        run: bun rulite/scripts/decode-golden.ts --out=build/ts-decode.json
+
+      - name: Parity tests (row counts + lookup parity + CLI smoke)
+        run: cargo test --release
+        working-directory: rulite
+        env:
+          VPIC_ASSETS_DIR: ${{ github.workspace }}/build/assets/vpic

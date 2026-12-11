@@ -4,9 +4,10 @@
 import init, { VinDecoder } from "./pkg/nhtsa_rulite_wasm.js";
 import {
   createPromptAI, FALLBACK_SUGGESTIONS,
-  extractLiveFields, diffVinFields, summarizeDiff,
+  extractLiveFields, diffFullFields, summarizeDiff,
 } from "./prompt-ai.js";
 import { createPersistence, manifestVersion } from "./persist.js";
+import { registerWebMCPTools } from "./webmcp.js";
 
 const $ = (id) => document.getElementById(id);
 const status = $("status"), prog = $("prog"), loaded = $("loaded");
@@ -19,6 +20,7 @@ function esc(s) {
 
 let decoder = null;
 let lastDecode = null; // parsed result of the most recent VIN decode (for the AI layer)
+let lastFullDecode = null; // flat decode_values of the most recent VIN (full decode)
 
 // ---------------------------------------------------------------------------
 // Optional on-device persistence (opt-in, OFF by default). When the user
@@ -54,7 +56,7 @@ async function boot() {
   if (persist.isEnabled() && flag) {
     let fresh = null;
     try {
-      const r = await fetch("./snapshot/MANIFEST", { cache: "no-store" });
+      const r = await fetch("./snapshot/core/MANIFEST", { cache: "no-store" });
       if (r.ok) fresh = new Uint8Array(await r.arrayBuffer());
     } catch { /* offline: fall back to the saved copy below */ }
     if (fresh && manifestVersion(fresh) !== flag.version) {
@@ -68,32 +70,61 @@ async function boot() {
   const wasmBytes = await assetBytes("./pkg/nhtsa_rulite_wasm_bg.wasm");
   await init({ module_or_path: wasmBytes });
   decoder = new VinDecoder();
-  if (!manifest) manifest = await assetBytes("./snapshot/MANIFEST");
+  if (!manifest) manifest = await assetBytes("./snapshot/core/MANIFEST");
   decoder.add_file("MANIFEST", manifest);
   const list = JSON.parse(new TextDecoder().decode(await assetBytes("./snapshot/files.json")));
-  let done = 0, bytes = 0;
-  for (const name of list.files) {
-    const buf = await assetBytes("./snapshot/" + name);
-    decoder.add_file(name, buf);
-    bytes += buf.length;
-    prog.value = Math.round((++done / list.files.length) * 100);
-    status.textContent = `Loading snapshot files… ${done}/${list.files.length}`;
+  const coreFiles = list.coreFiles ?? list.files; // web snapshot v2 (v1 fallback)
+  let done = 0, bytes = 0, assetUrls, fileCount;
+  if (list.coreBin && list.coreIndex) {
+    // Packed core: ONE fetch for the whole core plus its index, then
+    // slice each bucket out of the in-memory buffer before add_file —
+    // the WASM API is unchanged. Selected purely by files.json, so the
+    // bucketed layout below stays available as the fallback / A-B path.
+    const idxBuf = await assetBytes("./snapshot/" + list.coreIndex);
+    const binBuf = await assetBytes("./snapshot/" + list.coreBin);
+    let p = 0;
+    while (p < idxBuf.length) {
+      const nl = idxBuf[p]; p += 1;
+      const name = new TextDecoder().decode(idxBuf.subarray(p, p + nl)); p += nl;
+      const dv = new DataView(idxBuf.buffer, idxBuf.byteOffset + p);
+      const off = Number(dv.getBigUint64(0, true));
+      const len = dv.getUint32(8, true);
+      p += 12;
+      bytes += len;
+      if (name !== "MANIFEST") decoder.add_file(name, binBuf.subarray(off, off + len));
+      prog.value = Math.round((++done / coreFiles.length) * 100);
+      status.textContent = "Loading snapshot (packed core)…";
+    }
+    assetUrls = ["./pkg/nhtsa_rulite_wasm_bg.wasm", "./snapshot/files.json",
+      "./snapshot/core/MANIFEST", "./snapshot/" + list.coreIndex, "./snapshot/" + list.coreBin];
+    fileCount = assetUrls.length;
+  } else {
+    for (const name of coreFiles) {
+      const buf = await assetBytes("./snapshot/core/" + name);
+      decoder.add_file(name, buf);
+      bytes += buf.length;
+      prog.value = Math.round((++done / coreFiles.length) * 100);
+      status.textContent = `Loading snapshot files… ${done}/${coreFiles.length}`;
+    }
+    assetUrls = ["./pkg/nhtsa_rulite_wasm_bg.wasm", "./snapshot/files.json",
+      ...coreFiles.map((f) => "./snapshot/core/" + f)];
+    fileCount = coreFiles.length + 1;
   }
   const counts = JSON.parse(decoder.open());
   initAI();
-  const assetUrls = ["./pkg/nhtsa_rulite_wasm_bg.wasm", "./snapshot/files.json",
-    ...list.files.map((f) => "./snapshot/" + f)];
   initPersistUI(assetUrls, manifest);
   if (staleSave) refreshSavedCopy(assetUrls, manifest);
   const total = Object.values(counts.rows_by_table_id).reduce((a, b) => a + b, 0);
   const bootMs = Math.round(performance.now() - bootT0);
-  status.textContent = "Snapshot loaded — all lookups now run 100% locally in this page.";
+  status.textContent = "Snapshot loaded — lookups and the full decode now run 100% locally in this page.";
   loaded.textContent =
-    `${list.files.length + 1} static files, ${(bytes + manifest.length).toLocaleString()} bytes, ` +
+    `${fileCount} static files, ${(bytes + manifest.length).toLocaleString()} bytes, ` +
     `${total.toLocaleString()} rows across ${Object.keys(counts.rows_by_table_id).length} tables. ` +
     `Loaded in ${bootMs.toLocaleString()} ms` +
     (assetFromCache ? ` — ${assetFromCache}/${assetTotal} files served from the copy saved on this device` : "") +
-    `. No API was called: every response below is computed by the WASM module in your browser.`;
+    `. No API was called: every response below is computed by the WASM module in your browser. ` +
+    `The pattern table (44.5 MB across 25,374 per-schema shards) is NOT loaded: a full decode ` +
+    `fetches only the shards of the VIN's own schemas (kilobytes) over HTTP Range.`;
   runVin();
 }
 
@@ -101,7 +132,7 @@ async function boot() {
 async function refreshSavedCopy(assetUrls, manifest) {
   try {
     const info = await persist.save({
-      manifestBytes: manifest, manifestUrl: "./snapshot/MANIFEST", urls: assetUrls,
+      manifestBytes: manifest, manifestUrl: "./snapshot/core/MANIFEST", urls: assetUrls,
     });
     const el = $("persist-status");
     if (el) el.innerHTML = `<span class="ok">Saved copy updated</span> to the newly published snapshot ` +
@@ -139,7 +170,8 @@ async function initPersistUI(assetUrls, manifest) {
         `cache <code>${esc(info.cacheName)}</code>) — ${info.fileCount} files, saved ${new Date(info.savedAt).toLocaleDateString()}${usage}. ` +
         `Next visits load from the saved copy first; if a new monthly snapshot is published, the saved copy is replaced automatically.`;
     } else {
-      stat.textContent = "On-device saving is off: every visit downloads the ~4.5 MB snapshot + WASM again. " +
+      stat.textContent = "On-device saving is off: every visit downloads the ~8.9 MB core snapshot + WASM again " +
+        "(pattern shards are fetched per VIN, in kilobytes, and are not part of the saved copy). " +
         "Tick the box to keep a copy in this browser (Cache Storage; localStorage stores only this choice, never data).";
     }
   }
@@ -149,7 +181,7 @@ async function initPersistUI(assetUrls, manifest) {
       toggle.disabled = true;
       try {
         const info = await persist.save({
-          manifestBytes: manifest, manifestUrl: "./snapshot/MANIFEST", urls: assetUrls,
+          manifestBytes: manifest, manifestUrl: "./snapshot/core/MANIFEST", urls: assetUrls,
           onProgress: (d, t) => { stat.textContent = `Saving the snapshot on this device… ${d}/${t} files`; },
         });
         await render(`<span class="ok">Saved on this device</span> — ${info.fileCount} files, ${fmtBytes(info.totalBytes)} ` +
@@ -179,6 +211,63 @@ function timed(fn) {
   return [out, (performance.now() - t0).toFixed(2)];
 }
 
+// ---------------------------------------------------------------------------
+// Full decode (the complete spVinDecode port in WASM). The pattern
+// table is sharded per decode schema in snapshot/patterns.bin
+// (44.5 MB total, 25,374 shards); the browser fetches ONLY the
+// shards of the VIN's own candidate schemas — the decoder's own
+// plan, median shard 1,173 bytes — via HTTP Range requests, and
+// the WASM merges them in memory. The 1.5 MB shard index loads
+// lazily on the first full decode. Shards stay staged for the
+// session, so a second VIN of the same WMI fetches nothing.
+// ---------------------------------------------------------------------------
+let patternsIndexReady = false;
+
+async function ensurePatternsIndex() {
+  if (patternsIndexReady) return;
+  const buf = await assetBytes("./snapshot/patterns_index.bin");
+  decoder.add_patterns_index(buf);
+  patternsIndexReady = true;
+}
+
+async function fetchShardRange(start, len) {
+  const url = "./snapshot/patterns.bin";
+  const r = await fetch(url, { headers: { Range: `bytes=${start}-${start + len - 1}` } });
+  if (r.status === 206) return new Uint8Array(await r.arrayBuffer());
+  if (r.ok) {
+    // Server ignored the Range header: slice the shard out locally.
+    const all = new Uint8Array(await r.arrayBuffer());
+    return all.subarray(start, start + len);
+  }
+  throw new Error(`shard fetch failed (${r.status})`);
+}
+
+async function ensureFullDecode(vin) {
+  await ensurePatternsIndex();
+  const plan = JSON.parse(decoder.plan_shards(vin, Date.now()));
+  const missing = (plan.needed ?? []).filter((n) => !n.staged);
+  let bytes = 0;
+  for (const need of missing) {
+    const buf = await fetchShardRange(need.start, need.len);
+    decoder.add_shard(need.schema_id, buf);
+    bytes += need.len;
+  }
+  return {
+    planned: (plan.needed ?? []).length,
+    fetched: missing.length,
+    fetchedBytes: bytes,
+    wmiSchemaCount: plan.wmi_schema_count ?? 0,
+  };
+}
+
+async function fullDecodeValues(vin) {
+  const info = await ensureFullDecode(vin);
+  const [raw, ms] = timed(() => decoder.decode_values(vin, Date.now()));
+  const values = JSON.parse(raw);
+  if (values.error) throw new Error(values.error);
+  return { values, ms: Number(ms), ...info };
+}
+
 function runVin(vinValue) {
   if (!decoder) return;
   if (vinValue !== undefined) $("vin").value = vinValue;
@@ -196,7 +285,7 @@ function runVin(vinValue) {
       <tr><th>Manufacturer</th><td>${esc(w.manufacturer_name)}</td></tr>
       <tr><th>Vehicle type</th><td>${esc(w.vehicle_type_name)}</td></tr>
       <tr><th>Makes</th><td>${w.makes.map((m) => esc(m.name)).join(", ")}</td></tr>
-      <tr><th>Model year (descriptor exception table)</th><td>${d.model_year_from_descriptor ?? "— (not an exception case; year comes from pattern decode, not ported yet)"}</td></tr>
+      <tr><th>Model year (descriptor exception table)</th><td>${d.model_year_from_descriptor ?? "— (not an exception case; the year comes from the full pattern decode below)"}</td></tr>
     </table>`;
   } else {
     html += `<p class="bad">WMI not found in snapshot.</p>`;
@@ -209,8 +298,40 @@ function runVin(vinValue) {
         `<td class="${v.ok ? "ok" : "bad"}">${v.ok ? "yes" : "no"}</td></tr>`).join("") +
       `</table>`;
   }
-  html += `<details><summary>Raw JSON</summary><pre>${esc(JSON.stringify(d, null, 1))}</pre></details>`;
+  html += `<details><summary>Raw JSON (lookups)</summary><pre>${esc(JSON.stringify(d, null, 1))}</pre></details>`;
+  html += `<div id="full-out"><p class="sub">Running the full decode (fetching this VIN's pattern shards)…</p></div>`;
   $("vin-out").innerHTML = html;
+  renderFullDecode(vin);
+}
+
+// The full decode panel: every non-empty field of the flat
+// DecodeVinValues shape, produced by the same Rust decoder as the
+// CLI — including Model and Model Year, which the lookups layer
+// cannot select. Fields the public dataset cannot produce (the
+// private NCSA fields) stay empty by construction; the compare
+// panel below names that reason per field, and docs/FIELD_TRUTH.md
+// carries the per-field truth table.
+async function renderFullDecode(vin) {
+  const box = $("full-out");
+  if (!box) return;
+  try {
+    const { values, ms, fetched, fetchedBytes } = await fullDecodeValues(vin);
+    lastFullDecode = values;
+    const rows = Object.entries(values)
+      .filter(([k, v]) => v !== "" && k !== "VIN")
+      .map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`)
+      .join("");
+    box.innerHTML =
+      `<h3>Full decode — offline, in this page</h3>` +
+      `<p class="sub">decoded locally in ${ms} ms · pattern shards fetched for this VIN: ` +
+      `${fetched} (${fetchedBytes.toLocaleString()} bytes, HTTP Range) · ` +
+      `make <b>${esc(values.Make || "—")}</b> · model <b>${esc(values.Model || "—")}</b> · ` +
+      `model year <b>${esc(values.ModelYear || "—")}</b></p>` +
+      `<table>${rows}</table>` +
+      `<details><summary>Raw JSON (full decode, DecodeVinValues shape)</summary><pre>${esc(JSON.stringify(values, null, 1))}</pre></details>`;
+  } catch (e) {
+    box.innerHTML = `<p class="bad">Full decode failed: ${esc(e.message || e)}</p>`;
+  }
 }
 
 function runWmi(wmiValue) {
@@ -277,15 +398,36 @@ async function initAI() {
   try {
     const engine = {
       decodeLookups: (vin) => JSON.parse(decoder.decode_lookups(vin)),
+      decodeVinFull: async (vin) => (await fullDecodeValues(vin)).values,
       lookupWmi: (wmi) => JSON.parse(decoder.lookup_wmi(wmi)),
       modelsForMake: (make) => JSON.parse(decoder.models_for_make(make)),
       compareWithLive, // adds the compare_with_live tool (needs network)
     };
     ai = createPromptAI(engine);
+    // WebMCP: register the SAME tools the Prompt API uses — ai.tools
+    // is the array createPromptAI built, so the registered handlers
+    // are the identical objects — with the browser's agent surface:
+    // document.modelContext on current builds, navigator.modelContext
+    // on older ones. An AI agent in this browser can then call this
+    // page's tools directly. Pure progressive enhancement: no
+    // modelContext, no registration, nothing else changes.
+    const webmcp = await registerWebMCPTools(engine, { tools: ai.tools });
     const report = await ai.detect();
     const card = $("ai-card");
-    if (!report.prompt.present) return; // no Prompt API: card stays hidden
+    if (!report.prompt.present && !webmcp.available) return; // no agent surface at all: card stays hidden
     card.hidden = false;
+    $("ai-webmcp").textContent = webmcp.available
+      ? `WebMCP: available — ${webmcp.toolNames.length} tools registered ` +
+        `(${webmcp.surfaces.map((s) => `${s.surface}.modelContext: ${s.registered.length}/${webmcp.toolNames.length}`).join(" · ")}), ` +
+        `so an AI agent browsing in this browser can call this page's tools directly.`
+      : `WebMCP: not available in this browser (no document.modelContext / navigator.modelContext). ` +
+        `Agents can still use the Prompt API tools on this page, or the machine-readable manifest (footer: "For agents: tools.json").`;
+    if (!report.prompt.present) {
+      $("ai-status").textContent =
+        "The Chrome Prompt API is not present in this browser, so the on-device chat is off — " +
+        "but this page's tools are registered via WebMCP (above), and the decoder is unaffected.";
+      return;
+    }
     const fmt = (r) => !r.present ? "not present" : (r.availability ?? "present (availability unknown)");
     $("ai-apis").textContent =
       `Prompt API: ${fmt(report.prompt)} · Summarizer: ${fmt(report.summarizer)} · ` +
@@ -382,20 +524,23 @@ async function fetchLiveSource(src, vin) {
 }
 
 async function compareWithLive(vin) {
-  const [raw, offlineMs] = timed(() => decoder.decode_lookups(vin));
-  const offline = JSON.parse(raw);
-  lastDecode = offline;
+  const { values, ms, fetched, fetchedBytes } = await fullDecodeValues(vin);
+  lastFullDecode = values;
   const sources = [];
   for (const s of await Promise.all(LIVE_SOURCES.map((src) => fetchLiveSource(src, vin)))) {
     if (!s.ok) { sources.push(s); continue; }
-    const fields = diffVinFields(offline, s.fields);
+    const fields = diffFullFields(values, s.fields);
     sources.push({ ...s, fields, summary: summarizeDiff(fields) });
   }
-  return { vin, offline_ms: Number(offlineMs), snapshot_dump: "vPICList_lite_2026_11", sources };
+  return {
+    vin, offline_ms: ms, offline_shards: { fetched, fetchedBytes },
+    snapshot_dump: "vPICList_lite_2026_11", sources,
+  };
 }
 
 function renderCompare(result) {
-  let html = `<p class="sub">offline lookup: <b>${result.offline_ms} ms</b> (local WASM, snapshot dump ${esc(result.snapshot_dump)})</p>`;
+  let html = `<p class="sub">offline FULL decode: <b>${result.offline_ms} ms</b> (local WASM, snapshot dump ${esc(result.snapshot_dump)}; ` +
+    `pattern shards fetched for this VIN: ${result.offline_shards.fetched} / ${result.offline_shards.fetchedBytes.toLocaleString()} bytes)</p>`;
   for (const s of result.sources) {
     html += `<h3>${esc(s.name)} <span class="sub">(${esc(s.role)})</span></h3>`;
     if (!s.ok) {
@@ -403,12 +548,15 @@ function renderCompare(result) {
       continue;
     }
     const sum = s.summary;
-    html += `<p><b>${sum.matched}/${sum.comparable} comparable fields match</b> · ` +
-      `${sum.mismatched} differ · ${sum.notComparable} not comparable · live response ${s.ms.toFixed(0)} ms</p>`;
+    html += `<p><b>${sum.matched}/${sum.comparable} comparable fields MATCH</b> · ` +
+      `${sum.mismatched} DIFFERS · ${sum.notComparable} NOT COMPARABLE (reason at each field) · ` +
+      `${sum.notReturnedBySource ?? 0} NOT RETURNED BY SOURCE (subset record, not counted above) · live response ${s.ms.toFixed(0)} ms</p>`;
     html += `<table><tr><th>Field</th><th>Offline (rulite)</th><th>Live</th><th>Status</th></tr>` +
       s.fields.map((f) => {
         const cls = f.status === "match" ? "ok" : f.status === "mismatch" ? "bad" : "";
-        const label = f.status === "match" ? "match" : f.status === "mismatch" ? "DIFFERS" : "not comparable";
+        const label = f.status === "match" ? (f.bothEmpty ? "MATCH (both empty)" : "MATCH")
+          : f.status === "mismatch" ? "DIFFERS"
+          : f.status === "not_returned_by_source" ? "NOT RETURNED BY SOURCE" : "NOT COMPARABLE";
         return `<tr><td>${esc(f.field)}</td><td>${esc(f.offline ?? "—")}</td><td>${esc(f.live ?? "—")}</td>` +
           `<td class="${cls}"><b>${label}</b>${f.note ? `<br><span class="sub">${esc(f.note)}</span>` : ""}</td></tr>`;
       }).join("") + `</table>`;
