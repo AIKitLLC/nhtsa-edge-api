@@ -1,5 +1,7 @@
 {
-  "coreBytes": 8851794,
+  "version": 3,
+  "dumpVersion": "vPICList_lite_2026_11",
+  "coreManifest": "core/MANIFEST",
   "coreFiles": [
     "t1_c0_e24.ccol",
     "t1_c1_e24.ccol",
@@ -134,12 +136,14 @@
     "t30_c4_e52.ccol",
     "MANIFEST"
   ],
-  "coreManifest": "core/MANIFEST",
-  "dumpVersion": "vPICList_lite_2026_11",
-  "patternBytesTotal": 44534995,
-  "patternIndexBytes": 1522449,
-  "patternShardCount": 25374,
+  "coreBytes": 8851794,
+  "coreBin": "core.bin",
+  "coreIndex": "core_index.bin",
+  "coreBinBytes": 8851794,
+  "coreIndexBytes": 3638,
   "patternsBin": "patterns.bin",
   "patternsIndex": "patterns_index.bin",
-  "version": 2
+  "patternShardCount": 25374,
+  "patternBytesTotal": 44534995,
+  "patternIndexBytes": 1522449
 }
