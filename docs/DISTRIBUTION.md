@@ -21,6 +21,7 @@ snapshot/CLI/catalog code itself is
 | Docker / GHCR | **Ready — first push runs in CI** | `ghcr.io/aikitllc/nhtsa-rulite` | CLI + full snapshot in one image; `rulite/Dockerfile` + publish workflow in [#77](https://github.com/AIKitLLC/nhtsa-edge-api/pull/77) |
 | Hugging Face | **Ready — one step left** | dataset card + static Space prepared (see below) | Release tarballs + `catalog.json`; the Space embeds the Pages demo |
 | Awesome lists | **Listed / PR open** | [awesome-cloudflare](https://github.com/zhuima/awesome-cloudflare) (already listed) · [awesome-wasm PR](https://github.com/mbasso/awesome-wasm/pull/420) | Pointers only, no data |
+| Showcase — Made With WebAssembly | **Submitted** (PR open 2026-12-11) | [torch2424/made-with-webassembly#151](https://github.com/torch2424/made-with-webassembly/pull/151) | Pointers only, no data |
 | npm | **Ready — one step left** | `@aikitstudio/nhtsa-vin-decoder` (package built, `npm pack`-tested) | WASM client library; snapshot fetched once from Pages or self-hosted |
 | MCP Registry | **Ready — blocked** | `io.github.AIKitLLC/nhtsa-rulite` ([`mcp/server.json`](../mcp/server.json), schema-valid) | The rulite snapshot through rulite-mcp search/execute, `nhtsa` catalog channel |
 | crates.io | **Blocked** | `nhtsa-rulite` (name free, checked 2026-12-11) | The native crate |
@@ -142,7 +143,17 @@ for the dataset and create the Space from the prepared files.
   (Workers/API entry); no change needed or made.
 - **awesome-wasm** — the demo was submitted to the Demos
   section: [mbasso/awesome-wasm#420](https://github.com/mbasso/awesome-wasm/pull/420),
-  following their one-suggestion-per-PR rule.
+  following their one-suggestion-per-PR rule. A second,
+  separate PR submits the engine itself to Projects → Data
+  processing (a section that previously held only jq-web):
+  [mbasso/awesome-wasm#421](https://github.com/mbasso/awesome-wasm/pull/421).
+  A Benchmarks entry is drafted and held until both PRs have
+  outcomes, to avoid flooding the list.
+- **Made With WebAssembly** — the showcase site
+  (madewithwebassembly.com) takes projects as markdown files
+  in `showcase/` via PR; both the VIN Decoder and rul-sqlite
+  were submitted in
+  [torch2424/made-with-webassembly#151](https://github.com/torch2424/made-with-webassembly/pull/151).
 - **awesome-mcp-servers** — *not* submitted yet, on purpose:
   their CONTRIBUTING requires a Glama listing backlink in the
   server repo's README first, and the server itself is still
@@ -217,6 +228,25 @@ use path dependencies inside that repo), then switch
 `nhtsa-rulite` to version dependencies and publish. A crates.io
 API token is also required and is not present in the build
 environment.
+
+## When a new release ships — announcement checklist
+
+Distribution is not done when the release uploads; each new
+release (including the monthly vPIC upgrades) should also:
+
+- [ ] Send a news tip to **WasmWeekly** (https://wasmweekly.news)
+      with the release link and one measured number (snapshot
+      size, a benchmark delta, or a parity result) — the
+      newsletter is the WASM ecosystem's main community channel.
+- [ ] Check the awesome-wasm PRs (#420 Demos, #421 Data
+      processing) and the Made With WebAssembly showcase PR
+      for maintainer feedback; refresh entry text if the
+      measured numbers changed.
+- [ ] If the release changes the demo, confirm the Pages demo
+      and the CDN mirrors serve the new build (see *CDNs*
+      above) before announcing anything.
+- [ ] Update the status column of the channels table above in
+      the same PR that ships the release.
 
 ## What is not distributed yet, honestly
 
