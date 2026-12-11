@@ -1,8 +1,12 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-12-06.
+Updated in the same pull request as every code or docs change. Last updated: 2026-12-11.
 
 The [Quickstart](../README.md#quickstart) in the README shows the single and batch VIN decode calls for [#38](https://github.com/AIKitLLC/nhtsa-edge-api/issues/38).
+
+## This pull request (2026-12-11)
+
+Adds the monthly vPIC upgrade process for the rulite chain, for [#74](https://github.com/AIKitLLC/nhtsa-edge-api/issues/74): `docs/UPGRADE_MONTHLY.md` (runbook: NHTSA release-cadence evidence, pipeline, stop gates, rollback, reviewer checklist, time estimates) and `.github/workflows/monthly-vpic-check.yml` (polls the NHTSA Downloads page on the 12th and 19th of each month; opens one issue when a dump newer than `data/vpic/manifest.json` appears; never publishes). No decoder, data, or deploy change. The rulite issues [#68](https://github.com/AIKitLLC/nhtsa-edge-api/issues/68), [#70](https://github.com/AIKitLLC/nhtsa-edge-api/issues/70), and [#72](https://github.com/AIKitLLC/nhtsa-edge-api/issues/72) are tracked by their own pull requests (#69, #71, #73), which update this file on their branches.
 
 ## vPIC conversion coverage (2026-12-06)
 
@@ -23,6 +27,7 @@ Eight issues are open. None use `status:blocked`. Milestone fields are empty bec
 | Issue | Labels | Proposed milestone |
 | :-- | :-- | :-- |
 | [#24](https://github.com/AIKitLLC/nhtsa-edge-api/issues/24) Mandatory CI/CD deploy; no deploys from a local machine | `priority:p0` | none |
+| [#74](https://github.com/AIKitLLC/nhtsa-edge-api/issues/74) Monthly vPIC upgrade process for the rulite chain: runbook + new-dump check workflow | `type:docs`, `area:pipeline` | none |
 | [#22](https://github.com/AIKitLLC/nhtsa-edge-api/issues/22) Follow-ups from Security review of #21 (non-blocking) | none | none |
 | [#8](https://github.com/AIKitLLC/nhtsa-edge-api/issues/8) Bundle an offline copy of NHTSA safety recalls | `type:feature`, `area:pipeline`, `area:routes`, `status:ready`, `priority:p2` | M2 Dataset completeness |
 | [#10](https://github.com/AIKitLLC/nhtsa-edge-api/issues/10) Add NHTSA complaints and [NCAP](https://www.nhtsa.gov/ratings) (New Car Assessment Program) crash-test ratings | `type:feature`, `area:enrichment`, `status:ready`, `priority:p2` | M2 Dataset completeness |
