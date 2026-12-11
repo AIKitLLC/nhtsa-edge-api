@@ -2,7 +2,10 @@
 // same origin) into a Rust WASM module and answers lookups locally.
 // No API calls anywhere in this file — fetches are static assets only.
 import init, { VinDecoder } from "./pkg/nhtsa_rulite_wasm.js";
-import { createPromptAI, FALLBACK_SUGGESTIONS } from "./prompt-ai.js";
+import {
+  createPromptAI, FALLBACK_SUGGESTIONS,
+  extractLiveFields, diffVinFields, summarizeDiff,
+} from "./prompt-ai.js";
 
 const $ = (id) => document.getElementById(id);
 const status = $("status"), prog = $("prog"), loaded = $("loaded");
@@ -151,6 +154,7 @@ async function initAI() {
       decodeLookups: (vin) => JSON.parse(decoder.decode_lookups(vin)),
       lookupWmi: (wmi) => JSON.parse(decoder.lookup_wmi(wmi)),
       modelsForMake: (make) => JSON.parse(decoder.models_for_make(make)),
+      compareWithLive, // adds the compare_with_live tool (needs network)
     };
     ai = createPromptAI(engine);
     const report = await ai.detect();
@@ -220,6 +224,87 @@ async function initAI() {
     });
   } catch { /* AI layer failed to initialize: demo continues without it */ }
 }
+
+// ---------------------------------------------------------------------------
+// Realtime comparison with the live source data. This is the ONE feature
+// that needs the network, and only when the user clicks the button: it
+// fetches the same VIN from NHTSA's live vPIC API (primary reference) and
+// from the production API, then diffs field-by-field against the offline
+// snapshot result. A mismatch is labelled honestly: the live source may
+// have been updated after the snapshot's 2026_11 dump.
+// ---------------------------------------------------------------------------
+const LIVE_SOURCES = [
+  {
+    id: "vpic", name: "NHTSA vPIC API (official)", role: "primary reference",
+    url: (vin) => `https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/${encodeURIComponent(vin)}?format=json`,
+  },
+  {
+    id: "aikit", name: "data.ai-kit.net (production API)", role: "secondary reference",
+    url: (vin) => `https://data.ai-kit.net/api/v1/vin/${encodeURIComponent(vin)}`,
+  },
+];
+
+async function fetchLiveSource(src, vin) {
+  const t0 = performance.now();
+  try {
+    const r = await fetch(src.url(vin));
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const payload = await r.json();
+    return { name: src.name, role: src.role, ok: true, ms: performance.now() - t0, fields: extractLiveFields(src.id, payload) };
+  } catch (e) {
+    return { name: src.name, role: src.role, ok: false, ms: performance.now() - t0, error: String(e.message || e) };
+  }
+}
+
+async function compareWithLive(vin) {
+  const [raw, offlineMs] = timed(() => decoder.decode_lookups(vin));
+  const offline = JSON.parse(raw);
+  lastDecode = offline;
+  const sources = [];
+  for (const s of await Promise.all(LIVE_SOURCES.map((src) => fetchLiveSource(src, vin)))) {
+    if (!s.ok) { sources.push(s); continue; }
+    const fields = diffVinFields(offline, s.fields);
+    sources.push({ ...s, fields, summary: summarizeDiff(fields) });
+  }
+  return { vin, offline_ms: Number(offlineMs), snapshot_dump: "vPICList_lite_2026_11", sources };
+}
+
+function renderCompare(result) {
+  let html = `<p class="sub">offline lookup: <b>${result.offline_ms} ms</b> (local WASM, snapshot dump ${esc(result.snapshot_dump)})</p>`;
+  for (const s of result.sources) {
+    html += `<h3>${esc(s.name)} <span class="sub">(${esc(s.role)})</span></h3>`;
+    if (!s.ok) {
+      html += `<p class="bad">Live fetch failed after ${s.ms.toFixed(0)} ms: ${esc(s.error)}</p>`;
+      continue;
+    }
+    const sum = s.summary;
+    html += `<p><b>${sum.matched}/${sum.comparable} comparable fields match</b> · ` +
+      `${sum.mismatched} differ · ${sum.notComparable} not comparable · live response ${s.ms.toFixed(0)} ms</p>`;
+    html += `<table><tr><th>Field</th><th>Offline (rulite)</th><th>Live</th><th>Status</th></tr>` +
+      s.fields.map((f) => {
+        const cls = f.status === "match" ? "ok" : f.status === "mismatch" ? "bad" : "";
+        const label = f.status === "match" ? "match" : f.status === "mismatch" ? "DIFFERS" : "not comparable";
+        return `<tr><td>${esc(f.field)}</td><td>${esc(f.offline ?? "—")}</td><td>${esc(f.live ?? "—")}</td>` +
+          `<td class="${cls}"><b>${label}</b>${f.note ? `<br><span class="sub">${esc(f.note)}</span>` : ""}</td></tr>`;
+      }).join("") + `</table>`;
+  }
+  $("compare-out").innerHTML = html;
+}
+
+$("go-compare").addEventListener("click", async () => {
+  if (!decoder) return;
+  const vin = $("vin").value.trim().toUpperCase();
+  const btn = $("go-compare");
+  btn.disabled = true;
+  $("compare-out").innerHTML = `<p class="sub">Fetching live data for ${esc(vin)}…</p>`;
+  try {
+    renderCompare(await compareWithLive(vin));
+  } catch (e) {
+    $("compare-out").innerHTML = `<p class="bad">Comparison failed: ${esc(e.message || e)}</p>`;
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 $("go-vin").addEventListener("click", () => runVin());
 $("go-wmi").addEventListener("click", () => runWmi());
