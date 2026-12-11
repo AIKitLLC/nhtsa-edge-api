@@ -2,6 +2,7 @@
 // same origin) into a Rust WASM module and answers lookups locally.
 // No API calls anywhere in this file — fetches are static assets only.
 import init, { VinDecoder } from "./pkg/nhtsa_rulite_wasm.js";
+import { createPromptAI, FALLBACK_SUGGESTIONS } from "./prompt-ai.js";
 
 const $ = (id) => document.getElementById(id);
 const status = $("status"), prog = $("prog"), loaded = $("loaded");
@@ -13,6 +14,7 @@ function esc(s) {
 }
 
 let decoder = null;
+let lastDecode = null; // parsed result of the most recent VIN decode (for the AI layer)
 
 async function boot() {
   await init({ module_or_path: "./pkg/nhtsa_rulite_wasm_bg.wasm" });
@@ -33,6 +35,7 @@ async function boot() {
     status.textContent = `Loading snapshot files… ${done}/${list.files.length}`;
   }
   const counts = JSON.parse(decoder.open());
+  initAI();
   const total = Object.values(counts.rows_by_table_id).reduce((a, b) => a + b, 0);
   status.textContent = "Snapshot loaded — all lookups now run 100% locally in this page.";
   loaded.textContent =
@@ -48,11 +51,14 @@ function timed(fn) {
   return [out, (performance.now() - t0).toFixed(2)];
 }
 
-function runVin() {
+function runVin(vinValue) {
   if (!decoder) return;
+  if (vinValue !== undefined) $("vin").value = vinValue;
   const vin = $("vin").value.trim().toUpperCase();
   const [raw, ms] = timed(() => decoder.decode_lookups(vin));
   const d = JSON.parse(raw);
+  lastDecode = d;
+  refreshSuggestions();
   const w = d.wmi || {};
   let html = `<p class="sub">computed locally in ${ms} ms · descriptor <code>${esc(d.descriptor)}</code> · ` +
     `check-digit exception: <b>${d.check_digit_exception}</b> · candidate schemas: <b>${d.candidate_schema_ids.length}</b></p>`;
@@ -79,8 +85,9 @@ function runVin() {
   $("vin-out").innerHTML = html;
 }
 
-function runWmi() {
+function runWmi(wmiValue) {
   if (!decoder) return;
+  if (wmiValue !== undefined) $("wmi").value = wmiValue;
   const [raw, ms] = timed(() => decoder.lookup_wmi($("wmi").value.trim()));
   const d = JSON.parse(raw);
   $("lookup-out").innerHTML = d.error
@@ -91,8 +98,9 @@ function runWmi() {
        <details><summary>Raw JSON</summary><pre>${esc(JSON.stringify(d, null, 1))}</pre></details>`;
 }
 
-function runMake() {
+function runMake(makeValue) {
   if (!decoder) return;
+  if (makeValue !== undefined) $("make").value = makeValue;
   const [raw, ms] = timed(() => decoder.models_for_make($("make").value.trim()));
   const d = JSON.parse(raw);
   $("lookup-out").innerHTML = d.error
@@ -102,9 +110,120 @@ function runMake() {
        <p>${d.models.map((m) => esc(m.name)).join(" · ")}</p>`;
 }
 
-$("go-vin").addEventListener("click", runVin);
-$("go-wmi").addEventListener("click", runWmi);
-$("go-make").addEventListener("click", runMake);
+// ---------------------------------------------------------------------------
+// On-device AI layer (Chrome Prompt API). Fully optional: any failure here
+// must never affect the decoder above, so everything is wrapped defensively.
+// ---------------------------------------------------------------------------
+let ai = null;
+
+function runSuggestion(s) {
+  if (s.action === "decode_vin") runVin(s.argument);
+  else if (s.action === "lookup_wmi") runWmi(s.argument);
+  else if (s.action === "list_models") runMake(s.argument);
+}
+
+function renderChips(list) {
+  const box = $("ai-chips");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const s of list) {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = s.label;
+    b.addEventListener("click", () => runSuggestion(s));
+    box.appendChild(b);
+  }
+}
+
+async function refreshSuggestions() {
+  // Called after every decode. With a live AI session the model proposes
+  // the chips; otherwise the static fallback chips stay in place.
+  if (!ai || !ai.sessionReady || !lastDecode) return;
+  try {
+    const list = await ai.suggest(lastDecode);
+    if (list.length) renderChips(list);
+  } catch { /* keep whatever chips are already shown */ }
+}
+
+async function initAI() {
+  try {
+    const engine = {
+      decodeLookups: (vin) => JSON.parse(decoder.decode_lookups(vin)),
+      lookupWmi: (wmi) => JSON.parse(decoder.lookup_wmi(wmi)),
+      modelsForMake: (make) => JSON.parse(decoder.models_for_make(make)),
+    };
+    ai = createPromptAI(engine);
+    const report = await ai.detect();
+    const card = $("ai-card");
+    if (!report.prompt.present) return; // no Prompt API: card stays hidden
+    card.hidden = false;
+    const fmt = (r) => !r.present ? "not present" : (r.availability ?? "present (availability unknown)");
+    $("ai-apis").textContent =
+      `Prompt API: ${fmt(report.prompt)} · Summarizer: ${fmt(report.summarizer)} · ` +
+      `Language Detector: ${fmt(report.languageDetector)}`;
+    renderChips(FALLBACK_SUGGESTIONS);
+    if (report.prompt.availability === "unavailable") {
+      $("ai-status").innerHTML =
+        `<span class="bad">On-device AI is unavailable on this machine</span> ` +
+        `(hardware or browser policy). The suggestion chips below still work — they are plain demo shortcuts.`;
+      return; // AI controls stay hidden/disabled; decoder unaffected
+    }
+    const enableBtn = $("ai-enable");
+    enableBtn.hidden = false;
+    $("ai-status").textContent = report.prompt.availability === "available"
+      ? "On-device model is ready. Enable it to explain decodes and answer questions using the tools."
+      : "On-device model is not downloaded yet. Enabling starts the one-time download (a few GB), then everything runs offline.";
+    enableBtn.addEventListener("click", async () => {
+      enableBtn.disabled = true;
+      const prog = $("ai-prog");
+      try {
+        const { toolsMode } = await ai.enable((loaded) => {
+          if (typeof loaded === "number" && loaded >= 0 && loaded <= 1) {
+            prog.hidden = false;
+            prog.value = Math.round(loaded * 100);
+          }
+        });
+        prog.hidden = true;
+        enableBtn.hidden = true;
+        $("ai-status").innerHTML = `<span class="ok">On-device AI enabled</span>` +
+          (toolsMode ? " — with tool calling into the WASM engine." : " — tool calling unsupported in this build, so questions are grounded by pre-running the engine locally.");
+        $("ai-explain").disabled = false;
+        $("ai-ask").disabled = false;
+        refreshSuggestions();
+      } catch (e) {
+        prog.hidden = true;
+        enableBtn.disabled = false;
+        $("ai-status").innerHTML = `<span class="bad">Could not enable on-device AI: ${esc(e.message || e)}</span>`;
+      }
+    });
+    $("ai-explain").addEventListener("click", async () => {
+      if (!lastDecode) return;
+      const out = $("ai-out");
+      out.textContent = "Thinking on-device…";
+      try {
+        out.textContent = await ai.explain(lastDecode);
+        refreshSuggestions();
+      } catch (e) {
+        out.innerHTML = `<span class="bad">${esc(e.message || e)}</span>`;
+      }
+    });
+    $("ai-ask").addEventListener("click", async () => {
+      const q = $("ai-q").value.trim();
+      if (!q) return;
+      const out = $("ai-answer");
+      out.textContent = "Asking the on-device model (it must call the tools)…";
+      try {
+        out.textContent = await ai.ask(q);
+      } catch (e) {
+        out.innerHTML = `<span class="bad">${esc(e.message || e)}</span>`;
+      }
+    });
+  } catch { /* AI layer failed to initialize: demo continues without it */ }
+}
+
+$("go-vin").addEventListener("click", () => runVin());
+$("go-wmi").addEventListener("click", () => runWmi());
+$("go-make").addEventListener("click", () => runMake());
 $("ex-volvo").addEventListener("click", () => { $("vin").value = "YV4BR00KXL1234567"; runVin(); });
 $("ex-tesla").addEventListener("click", () => { $("vin").value = "5YJ3E1EA7KF317000"; runVin(); });
 
