@@ -6,6 +6,7 @@ import {
   createPromptAI, FALLBACK_SUGGESTIONS,
   extractLiveFields, diffVinFields, summarizeDiff,
 } from "./prompt-ai.js";
+import { createPersistence, manifestVersion } from "./persist.js";
 
 const $ = (id) => document.getElementById(id);
 const status = $("status"), prog = $("prog"), loaded = $("loaded");
@@ -19,19 +20,60 @@ function esc(s) {
 let decoder = null;
 let lastDecode = null; // parsed result of the most recent VIN decode (for the AI layer)
 
+// ---------------------------------------------------------------------------
+// Optional on-device persistence (opt-in, OFF by default). When the user
+// ticks the checkbox, the snapshot + WASM are saved in Cache Storage
+// (IndexedDB fallback) under a MANIFEST-versioned cache name; later
+// visits read cache-first. localStorage holds only the opt-in flag.
+// See persist.js for the mechanism and its versioning rules.
+// ---------------------------------------------------------------------------
+const persist = createPersistence();
+let assetTotal = 0, assetFromCache = 0;
+let forceNetwork = false; // true for one boot when the saved copy is stale
+
+async function assetBytes(url) {
+  assetTotal++;
+  if (forceNetwork) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`fetch failed (${r.status}): ${url}`);
+    return new Uint8Array(await r.arrayBuffer());
+  }
+  const { bytes, fromCache } = await persist.fetchBytes(url);
+  if (fromCache) assetFromCache++;
+  return bytes;
+}
+
 async function boot() {
-  await init({ module_or_path: "./pkg/nhtsa_rulite_wasm_bg.wasm" });
+  const bootT0 = performance.now();
+  // If a saved copy exists, peek at the live MANIFEST first (2.5 KB): a
+  // different version means a new monthly snapshot was published, so this
+  // one load goes to the network and the saved copy is replaced after.
+  let manifest = null;
+  let staleSave = false;
+  const flag = persist.readFlag();
+  if (persist.isEnabled() && flag) {
+    let fresh = null;
+    try {
+      const r = await fetch("./snapshot/MANIFEST", { cache: "no-store" });
+      if (r.ok) fresh = new Uint8Array(await r.arrayBuffer());
+    } catch { /* offline: fall back to the saved copy below */ }
+    if (fresh && manifestVersion(fresh) !== flag.version) {
+      staleSave = true;
+      forceNetwork = true;
+      manifest = fresh;
+    } else if (fresh) {
+      manifest = fresh;
+    }
+  }
+  const wasmBytes = await assetBytes("./pkg/nhtsa_rulite_wasm_bg.wasm");
+  await init({ module_or_path: wasmBytes });
   decoder = new VinDecoder();
-  const manResp = await fetch("./snapshot/MANIFEST");
-  if (!manResp.ok) throw new Error("MANIFEST fetch failed");
-  const manifest = new Uint8Array(await manResp.arrayBuffer());
+  if (!manifest) manifest = await assetBytes("./snapshot/MANIFEST");
   decoder.add_file("MANIFEST", manifest);
-  const list = await (await fetch("./snapshot/files.json")).json();
+  const list = JSON.parse(new TextDecoder().decode(await assetBytes("./snapshot/files.json")));
   let done = 0, bytes = 0;
   for (const name of list.files) {
-    const r = await fetch("./snapshot/" + name);
-    if (!r.ok) throw new Error("fetch failed: " + name);
-    const buf = new Uint8Array(await r.arrayBuffer());
+    const buf = await assetBytes("./snapshot/" + name);
     decoder.add_file(name, buf);
     bytes += buf.length;
     prog.value = Math.round((++done / list.files.length) * 100);
@@ -39,13 +81,96 @@ async function boot() {
   }
   const counts = JSON.parse(decoder.open());
   initAI();
+  const assetUrls = ["./pkg/nhtsa_rulite_wasm_bg.wasm", "./snapshot/files.json",
+    ...list.files.map((f) => "./snapshot/" + f)];
+  initPersistUI(assetUrls, manifest);
+  if (staleSave) refreshSavedCopy(assetUrls, manifest);
   const total = Object.values(counts.rows_by_table_id).reduce((a, b) => a + b, 0);
+  const bootMs = Math.round(performance.now() - bootT0);
   status.textContent = "Snapshot loaded — all lookups now run 100% locally in this page.";
   loaded.textContent =
     `${list.files.length + 1} static files, ${(bytes + manifest.length).toLocaleString()} bytes, ` +
     `${total.toLocaleString()} rows across ${Object.keys(counts.rows_by_table_id).length} tables. ` +
-    `No API was called: every response below is computed by the WASM module in your browser.`;
+    `Loaded in ${bootMs.toLocaleString()} ms` +
+    (assetFromCache ? ` — ${assetFromCache}/${assetTotal} files served from the copy saved on this device` : "") +
+    `. No API was called: every response below is computed by the WASM module in your browser.`;
   runVin();
+}
+
+// Replace a stale saved copy with the snapshot that was just loaded.
+async function refreshSavedCopy(assetUrls, manifest) {
+  try {
+    const info = await persist.save({
+      manifestBytes: manifest, manifestUrl: "./snapshot/MANIFEST", urls: assetUrls,
+    });
+    const el = $("persist-status");
+    if (el) el.innerHTML = `<span class="ok">Saved copy updated</span> to the newly published snapshot ` +
+      `(version ${esc(info.version)}, ${info.fileCount} files, saved ${new Date().toLocaleDateString()}).`;
+    const clearBtn = $("persist-clear");
+    if (clearBtn) clearBtn.hidden = false;
+  } catch { /* keep the old state text; the toggle handler reports errors too */ }
+}
+
+async function initPersistUI(assetUrls, manifest) {
+  const toggle = $("persist-toggle"), stat = $("persist-status"), clearBtn = $("persist-clear");
+  if (!toggle || !stat) return;
+  const fmtBytes = (n) => n == null ? "" : `${Number(n).toLocaleString()} bytes`;
+  async function render(note) {
+    if (!persist.backend) {
+      toggle.disabled = true;
+      toggle.checked = false;
+      stat.innerHTML = `<span class="bad">On-device saving is not available in this browser</span> ` +
+        `(no Cache Storage or IndexedDB — e.g. some private-browsing modes). The option is disabled; ` +
+        `the demo still works, it just downloads on every visit.`;
+      clearBtn.hidden = true;
+      return;
+    }
+    const info = await persist.savedInfo();
+    toggle.checked = persist.isEnabled();
+    clearBtn.hidden = !info;
+    if (note) { stat.innerHTML = note; return; }
+    if (info && persist.isEnabled()) {
+      let usage = "";
+      try {
+        const est = await navigator.storage.estimate();
+        if (est && typeof est.usage === "number") usage = ` · this origin uses ~${fmtBytes(est.usage)} of storage`;
+      } catch { /* estimate is optional */ }
+      stat.innerHTML = `<span class="ok">Saved on this device</span> (${esc(info.backend === "idb" ? "IndexedDB" : "Cache Storage")}, ` +
+        `cache <code>${esc(info.cacheName)}</code>) — ${info.fileCount} files, saved ${new Date(info.savedAt).toLocaleDateString()}${usage}. ` +
+        `Next visits load from the saved copy first; if a new monthly snapshot is published, the saved copy is replaced automatically.`;
+    } else {
+      stat.textContent = "On-device saving is off: every visit downloads the ~4.5 MB snapshot + WASM again. " +
+        "Tick the box to keep a copy in this browser (Cache Storage; localStorage stores only this choice, never data).";
+    }
+  }
+  await render();
+  toggle.addEventListener("change", async () => {
+    if (toggle.checked) {
+      toggle.disabled = true;
+      try {
+        const info = await persist.save({
+          manifestBytes: manifest, manifestUrl: "./snapshot/MANIFEST", urls: assetUrls,
+          onProgress: (d, t) => { stat.textContent = `Saving the snapshot on this device… ${d}/${t} files`; },
+        });
+        await render(`<span class="ok">Saved on this device</span> — ${info.fileCount} files, ${fmtBytes(info.totalBytes)} ` +
+          `(cache <code>${esc(info.cacheName)}</code>). Future visits will load from this copy first.`);
+      } catch (e) {
+        toggle.checked = false;
+        await render(`<span class="bad">Could not save on this device: ${esc(e.message || e)}</span> ` +
+          `The demo is unaffected — it just downloads on every visit.`);
+      } finally {
+        toggle.disabled = false;
+      }
+    } else {
+      await persist.removeSaved();
+      await render();
+    }
+  });
+  clearBtn.addEventListener("click", async () => {
+    await persist.removeSaved();
+    toggle.checked = false;
+    await render();
+  });
 }
 
 function timed(fn) {
