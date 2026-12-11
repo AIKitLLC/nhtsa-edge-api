@@ -1,0 +1,461 @@
+// prompt-ai.js — Chrome Prompt API (on-device Gemini Nano) layer for the
+// rulite × NHTSA VIN decoder demo.
+//
+// Design rules:
+//  1. Progressive enhancement only. The demo decodes VINs with WebAssembly
+//     and works 100% without this module. If the Prompt API is missing or
+//     reports "unavailable", the AI UI stays hidden/disabled and nothing
+//     else changes.
+//  2. The model never answers vehicle questions from memory. It gets four
+//     tools whose execute() handlers call the same WASM engine the page
+//     uses, and it is instructed to say "not in the snapshot" when a tool
+//     result lacks the fact.
+//  3. The model may only quote the numbers in BENCHMARKS below. They are
+//     measured values (see docs/TUTORIAL_VIN_DECODER.md and PR #69/#73),
+//     passed to the model as data — it is told never to invent others.
+//
+// The pure parts (BENCHMARKS, createTools, prompt builders, suggestion
+// parsing) have no DOM/browser dependencies and are unit-tested in Node
+// against the real WASM engine (test-prompt-tools.mjs). Session handling
+// is isolated in createPromptAI() and feature-detects everything.
+
+"use strict";
+
+// ---------------------------------------------------------------------------
+// The only numbers the model is allowed to quote. Measured, not marketing.
+// ---------------------------------------------------------------------------
+export const BENCHMARKS = {
+  snapshot_full_bytes: 31630023, // full rulite snapshot, 17 tables
+  snapshot_full_bytes_with_index: 32964129, // after the ranges index (PR #73)
+  json_assets_bytes: 143330807, // the vPIC JSON assets the snapshot replaces
+  snapshot_size_vs_json: "4.5x smaller",
+  web_snapshot_bytes: 4461804, // the reduced snapshot this page loads
+  wasm_module_bytes: 292914, // nhtsa_rulite_wasm_bg.wasm
+  rows_verified_cell_by_cell: 2421618,
+  cell_diffs_found: 0,
+  json_assets_regenerated_byte_identical: "5345 of 5345",
+  decode_p50_ms_rust_wasm: 0.53,
+  decode_p50_ms_typescript: 2.06,
+  lookup_wmi_microseconds_after_index: "3-4",
+  lookup_wmi_microseconds_before_index: 60.3,
+  differential_test_vins: 300,
+  differential_field_diffs: 0,
+};
+
+export const SYSTEM_PROMPT = [
+  "You are the assistant inside a VIN decoder demo. All vehicle data comes",
+  "from the NHTSA vPIC dataset, stored as a compressed rulite snapshot and",
+  "queried by a Rust WebAssembly module running locally in this browser tab.",
+  "No server is involved in any lookup.",
+  "",
+  "Rules you must follow:",
+  "1. Only state vehicle facts that appear in tool results or in data the",
+  "   user pasted into this conversation. Never use your own knowledge",
+  "   about cars, manufacturers, or VINs.",
+  "2. Only quote performance or size numbers returned by the get_benchmarks",
+  "   tool or given to you as measured facts. Never invent, round, or",
+  "   estimate numbers.",
+  "3. If a tool result does not contain the fact the user asked about, say",
+  "   plainly that the local snapshot does not contain it.",
+  "4. Be concise and concrete.",
+].join("\n");
+
+// ---------------------------------------------------------------------------
+// Tools. Shape follows the Prompt API LanguageModelTool dictionary:
+// { name, description, inputSchema, execute } where execute() is invoked by
+// the user agent and must resolve to a string. The engine is the page's
+// WASM decoder, wrapped as { decodeLookups, lookupWmi, modelsForMake },
+// each returning the engine's parsed JSON object.
+// ---------------------------------------------------------------------------
+const MAX_MODELS_IN_TOOL_RESULT = 40;
+const MAX_SCHEMAS_IN_TOOL_RESULT = 20;
+
+function asArgs(input) {
+  // The UA may pass the arguments object directly or spread; normalize.
+  if (Array.isArray(input)) return input[0] ?? {};
+  return input ?? {};
+}
+
+function shapeWmiResult(d) {
+  if (!d || d.error) return d;
+  const out = { ...d };
+  if (Array.isArray(d.schemas) && d.schemas.length > MAX_SCHEMAS_IN_TOOL_RESULT) {
+    out.schemas = d.schemas.slice(0, MAX_SCHEMAS_IN_TOOL_RESULT);
+    out.schemas_total = d.schemas.length;
+    out.schemas_truncated = true;
+  }
+  return out;
+}
+
+function shapeModelsResult(d) {
+  if (!d || d.error) return d;
+  if (Array.isArray(d.models) && d.models.length > MAX_MODELS_IN_TOOL_RESULT) {
+    return {
+      ...d,
+      models: d.models.slice(0, MAX_MODELS_IN_TOOL_RESULT).map((m) => m.name ?? m),
+      models_truncated: true,
+      note: `Showing the first ${MAX_MODELS_IN_TOOL_RESULT} of ${d.model_count} model names; model_count is the full total.`,
+    };
+  }
+  return d;
+}
+
+export function createTools(engine) {
+  return [
+    {
+      name: "decode_lookups",
+      description:
+        "Decode the lookups for a full 17-character VIN using the local WASM engine: " +
+        "manufacturer, vehicle type, makes, model-year descriptor info, check-digit " +
+        "exception flag, candidate schema count, and valid characters per position. " +
+        "Use this whenever the user asks about a specific VIN.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          vin: { type: "string", description: "The 17-character VIN, e.g. 1HGCM82633A004352" },
+        },
+        required: ["vin"],
+      },
+      execute: async (input) => {
+        const { vin } = asArgs(input);
+        return JSON.stringify(engine.decodeLookups(String(vin ?? "").trim().toUpperCase()));
+      },
+    },
+    {
+      name: "lookup_wmi",
+      description:
+        "Look up a 3-character World Manufacturer Identifier (WMI, the first 3 characters " +
+        "of a VIN): manufacturer name, vehicle type, makes, and decode schemas. Use this " +
+        "when the user asks who makes a WMI or what a WMI means.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          wmi: { type: "string", description: "The 3-character WMI, e.g. 1HG or 5YJ" },
+        },
+        required: ["wmi"],
+      },
+      execute: async (input) => {
+        const { wmi } = asArgs(input);
+        return JSON.stringify(shapeWmiResult(engine.lookupWmi(String(wmi ?? "").trim().toUpperCase())));
+      },
+    },
+    {
+      name: "models_for_make",
+      description:
+        "List the models in the snapshot for a vehicle make (brand), e.g. Honda or Tesla. " +
+        "Use this when the user asks which models a make has.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          make: { type: "string", description: "The make name, e.g. Honda" },
+        },
+        required: ["make"],
+      },
+      execute: async (input) => {
+        const { make } = asArgs(input);
+        return JSON.stringify(shapeModelsResult(engine.modelsForMake(String(make ?? "").trim())));
+      },
+    },
+    {
+      name: "get_benchmarks",
+      description:
+        "Get the measured benchmark and proof numbers for this demo (snapshot sizes, " +
+        "decode latency, lookup latency, verification results). These are the ONLY " +
+        "numbers you may quote about performance, size, or correctness.",
+      inputSchema: { type: "object", properties: {} },
+      execute: async () => JSON.stringify(BENCHMARKS),
+    },
+  ];
+}
+
+export async function executeToolByName(tools, name, args) {
+  const tool = tools.find((t) => t.name === name);
+  if (!tool) return JSON.stringify({ error: `unknown tool: ${name}` });
+  try {
+    return await tool.execute(args ?? {});
+  } catch (e) {
+    return JSON.stringify({ error: String(e && e.message ? e.message : e) });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Prompt builders (grounded: facts in, facts out).
+// ---------------------------------------------------------------------------
+export function buildExplainPrompt(decodeResult) {
+  return [
+    "Explain the VIN decode result below to a car enthusiast in 3-5 sentences.",
+    "Then add one short paragraph starting with \"Why this is remarkable:\" that",
+    "explains what is technically notable about HOW this decode was produced,",
+    "using only the measured facts below (a compressed snapshot replacing a",
+    "much larger JSON dataset, microsecond lookups, everything computed",
+    "locally in the browser tab with no API call, and the verification proof).",
+    "",
+    "DECODE RESULT (the only vehicle facts you may use):",
+    JSON.stringify(decodeResult),
+    "",
+    "MEASURED FACTS (the only numbers you may quote; do not invent others):",
+    JSON.stringify(BENCHMARKS, null, 1),
+  ].join("\n");
+}
+
+export const SUGGESTION_SCHEMA = {
+  type: "object",
+  properties: {
+    suggestions: {
+      type: "array",
+      maxItems: 3,
+      items: {
+        type: "object",
+        properties: {
+          label: { type: "string", description: "Short button text for the suggestion" },
+          action: {
+            type: "string",
+            enum: ["decode_vin", "lookup_wmi", "list_models"],
+            description: "Which demo action the button runs",
+          },
+          argument: {
+            type: "string",
+            description: "A VIN for decode_vin, a 3-character WMI for lookup_wmi, or a make name for list_models",
+          },
+        },
+        required: ["label", "action", "argument"],
+      },
+    },
+  },
+  required: ["suggestions"],
+};
+
+export function buildSuggestionPrompt(decodeResult) {
+  return [
+    "The user just decoded this VIN with the local engine:",
+    JSON.stringify(decodeResult),
+    "",
+    "Propose up to 3 next actions the user can run in this demo, as JSON",
+    "matching the provided schema. Prefer: list_models with the decoded",
+    "vehicle's make, lookup_wmi with the decoded WMI, and decode_vin with a",
+    "different example VIN of a contrasting vehicle type. Labels must be",
+    "short (under 40 characters).",
+  ].join("\n");
+}
+
+const SUGGESTION_ACTIONS = new Set(["decode_vin", "lookup_wmi", "list_models"]);
+
+export function parseSuggestions(text) {
+  if (typeof text !== "string") return [];
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end <= start) return [];
+  let parsed;
+  try {
+    parsed = JSON.parse(text.slice(start, end + 1));
+  } catch {
+    return [];
+  }
+  const list = Array.isArray(parsed?.suggestions) ? parsed.suggestions : [];
+  return list
+    .filter(
+      (s) =>
+        s && typeof s.label === "string" && s.label.trim() &&
+        SUGGESTION_ACTIONS.has(s.action) &&
+        typeof s.argument === "string" && s.argument.trim()
+    )
+    .slice(0, 3)
+    .map((s) => ({ label: s.label.trim(), action: s.action, argument: s.argument.trim() }));
+}
+
+// Static chips used when the on-device model is unavailable or not yet
+// enabled. They run the exact same demo actions as model suggestions.
+export const FALLBACK_SUGGESTIONS = [
+  { label: "Try a Tesla VIN", action: "decode_vin", argument: "5YJ3E1EA7KF317000" },
+  { label: "List Honda models", action: "list_models", argument: "Honda" },
+  { label: "Look up WMI 1HG", action: "lookup_wmi", argument: "1HG" },
+];
+
+// ---------------------------------------------------------------------------
+// Grounded fallback for browsers where session tools are not supported:
+// pre-run the engine locally for facts the question visibly asks about,
+// then hand the model those results as its only source.
+// ---------------------------------------------------------------------------
+export function prefetchForQuestion(engine, question) {
+  const q = String(question ?? "");
+  const facts = [];
+  const vinMatch = q.toUpperCase().match(/\b[A-HJ-NPR-Z0-9]{17}\b/);
+  if (vinMatch) {
+    try {
+      facts.push({ tool: "decode_lookups", args: { vin: vinMatch[0] }, result: engine.decodeLookups(vinMatch[0]) });
+    } catch { /* engine errors surface as "no facts" below */ }
+  }
+  const wmiMatch = q.toUpperCase().match(/\bWMI\s+([A-HJ-NPR-Z0-9]{3})\b/);
+  if (wmiMatch) {
+    try {
+      facts.push({ tool: "lookup_wmi", args: { wmi: wmiMatch[1] }, result: shapeWmiResult(engine.lookupWmi(wmiMatch[1])) });
+    } catch { /* ignore */ }
+  }
+  const makeMatch = q.match(/\bmodels?\s+(?:of|for)\s+([A-Za-z][A-Za-z -]{1,30})/i) ||
+    q.match(/\bmodels?\s+does\s+([A-Za-z]+)\s+make\b/i) ||
+    q.match(/\b([A-Za-z][A-Za-z -]{1,30})\s+models?\b/i);
+  if (makeMatch) {
+    try {
+      facts.push({ tool: "models_for_make", args: { make: makeMatch[1].trim() }, result: shapeModelsResult(engine.modelsForMake(makeMatch[1].trim())) });
+    } catch { /* ignore */ }
+  }
+  if (/\b(benchmark|fast|speed|latency|size|proof|verified|diff)\b/i.test(q)) {
+    facts.push({ tool: "get_benchmarks", args: {}, result: BENCHMARKS });
+  }
+  return facts;
+}
+
+export function buildGroundedQuestionPrompt(question, facts) {
+  return [
+    "Answer the user's question using ONLY the tool results below, which were",
+    "just produced by the local WASM engine. If the results do not contain",
+    "the answer, say plainly that the local snapshot does not contain it and",
+    "suggest the user run a decode, a WMI lookup, or a make search instead.",
+    "",
+    "TOOL RESULTS:",
+    JSON.stringify(facts, null, 1),
+    "",
+    "MEASURED FACTS (the only numbers you may quote):",
+    JSON.stringify(BENCHMARKS, null, 1),
+    "",
+    `QUESTION: ${question}`,
+  ].join("\n");
+}
+
+// ---------------------------------------------------------------------------
+// Availability detection. Never throws; absent APIs report present:false.
+// ---------------------------------------------------------------------------
+async function probeAvailability(ctor) {
+  if (typeof ctor !== "function" || typeof ctor.availability !== "function") {
+    return { present: false, availability: null };
+  }
+  try {
+    return { present: true, availability: await ctor.availability() };
+  } catch {
+    return { present: true, availability: null };
+  }
+}
+
+export async function detectBuiltInAI() {
+  const g = globalThis;
+  const [prompt, summarizer, languageDetector] = await Promise.all([
+    probeAvailability(g.LanguageModel),
+    probeAvailability(g.Summarizer),
+    probeAvailability(g.LanguageDetector),
+  ]);
+  return { prompt, summarizer, languageDetector };
+}
+
+// ---------------------------------------------------------------------------
+// Session factory + high-level API. Browser-only; every entry point
+// feature-detects and fails with a plain Error the UI can show.
+// ---------------------------------------------------------------------------
+export async function promptStructured(session, text, schema) {
+  try {
+    return await session.prompt(text, { responseConstraint: schema });
+  } catch {
+    try {
+      return await session.prompt(text, { responseFormat: schema });
+    } catch {
+      return await session.prompt(text);
+    }
+  }
+}
+
+function extractToolCalls(result) {
+  const calls = [];
+  const walk = (node) => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (node.type === "tool-call" || node.type === "toolCall") {
+      const name = node.name ?? node.toolName;
+      const args = node.arguments ?? node.input ?? node.args ?? {};
+      if (name) calls.push({ name, args: typeof args === "string" ? safeParse(args) : args });
+    }
+    Object.values(node).forEach(walk);
+  };
+  walk(result);
+  return calls;
+}
+
+function safeParse(s) {
+  try { return JSON.parse(s); } catch { return {}; }
+}
+
+export function createPromptAI(engine) {
+  const tools = createTools(engine);
+  let session = null;
+  let toolsMode = false;
+
+  async function newSession(withTools, onProgress) {
+    const LM = globalThis.LanguageModel;
+    if (typeof LM !== "function") {
+      throw new Error("The Prompt API (LanguageModel) is not available in this browser.");
+    }
+    const options = {
+      initialPrompts: [{ role: "system", content: SYSTEM_PROMPT }],
+      expectedInputs: [{ type: "text" }],
+      expectedOutputs: [{ type: "text" }],
+    };
+    if (withTools) options.tools = tools;
+    if (onProgress) {
+      options.monitor = (m) => {
+        m.addEventListener("downloadprogress", (e) => onProgress(e.loaded));
+      };
+    }
+    return LM.create(options);
+  }
+
+  return {
+    tools,
+    get sessionReady() { return session !== null; },
+    get toolsMode() { return toolsMode; },
+    detect: detectBuiltInAI,
+
+    // Must be called from a user gesture: session creation is what starts
+    // the Gemini Nano download when availability is "downloadable".
+    async enable(onProgress) {
+      try {
+        session = await newSession(true, onProgress);
+        toolsMode = true;
+      } catch {
+        session = await newSession(false, onProgress);
+        toolsMode = false;
+      }
+      return { toolsMode };
+    },
+
+    async explain(decodeResult) {
+      if (!session) throw new Error("On-device AI is not enabled yet.");
+      return session.prompt(buildExplainPrompt(decodeResult));
+    },
+
+    async suggest(decodeResult) {
+      if (!session) throw new Error("On-device AI is not enabled yet.");
+      const text = await promptStructured(session, buildSuggestionPrompt(decodeResult), SUGGESTION_SCHEMA);
+      return parseSuggestions(text);
+    },
+
+    async ask(question) {
+      if (!session) throw new Error("On-device AI is not enabled yet.");
+      if (toolsMode) {
+        const result = await session.prompt(String(question));
+        if (typeof result === "string") return result;
+        // Open-loop builds: the model returns tool-call requests instead of
+        // executing them. Run them through the same handlers and follow up.
+        const calls = extractToolCalls(result);
+        if (calls.length) {
+          const results = [];
+          for (const c of calls) {
+            results.push({ tool: c.name, result: safeParse(await executeToolByName(tools, c.name, c.args)) });
+          }
+          const followUp = await session.prompt(buildGroundedQuestionPrompt(question, results));
+          return typeof followUp === "string" ? followUp : JSON.stringify(followUp);
+        }
+        return JSON.stringify(result);
+      }
+      const facts = prefetchForQuestion(engine, question);
+      return session.prompt(buildGroundedQuestionPrompt(question, facts));
+    },
+  };
+}
