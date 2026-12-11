@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VIN Decoder — offline, in your browser (rulite × NHTSA vPIC)</title>
 <meta name="description" content="Decode VINs 100% client-side — the full spVinDecode port in WebAssembly over a rulite (rul-sqlite) compressed snapshot of the NHTSA vPIC dataset, with pattern shards fetched lazily per VIN. No API calls.">
+<link rel="alternate" type="application/json" href="./tools.json" title="For agents: tools.json — machine-readable manifest of this page's tools (Prompt API + WebMCP + MCP channel)">
 <style>
   :root { color-scheme: light dark; --acc:#2563eb; --mut:#6b7280; --bd:#d1d5db; }
   body { font-family: system-ui, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
@@ -91,10 +92,11 @@ it fetches live source data, only when clicked.)</p>
   <p class="sub">This browser ships an on-device LLM (Chrome's Prompt API, Gemini Nano).
   This page hands it <b>tools</b> that call the very same WASM engine above — the model can
   decode VINs, look up WMIs and list models, but only with data the engine returns.
-  It runs locally too: no API key, no server. If your browser has no built-in AI,
-  this whole card stays hidden and the decoder above is unaffected.</p>
+  It runs locally too: no API key, no server. If your browser has no built-in AI
+  surface at all, this whole card stays hidden and the decoder above is unaffected.</p>
   <p id="ai-status">Checking built-in AI…</p>
   <p id="ai-apis" class="sub"></p>
+  <p id="ai-webmcp" class="sub"></p>
   <progress id="ai-prog" max="100" value="0" hidden></progress>
   <p>
     <button id="ai-enable" hidden>Enable on-device AI</button>
@@ -138,9 +140,13 @@ it fetches live source data, only when clicked.)</p>
   <a href="https://github.com/AIKitLLC/nhtsa-edge-api/pull/69">nhtsa-edge-api PR #69</a>).
   Same dataset, other channels: API at <a href="https://data.ai-kit.net">data.ai-kit.net</a> ·
   native CLI + snapshot in <a href="https://github.com/AIKitLLC/nhtsa-edge-api/releases/tag/v0.1.0-rulite">release v0.1.0-rulite</a> ·
-  MCP channel (catalog ready, loader pending) — see
+  MCP channel (catalog ready, loader pending —
+  <a href="https://github.com/AIKitLLC/rul-sqlite/issues/141">rul-sqlite#141</a>) — see
   <a href="https://github.com/AIKitLLC/nhtsa-edge-api/blob/main/docs/DISTRIBUTION.md">docs/DISTRIBUTION.md</a>.
   Source: <a href="https://github.com/AIKitLLC/nhtsa-edge-api">AIKitLLC/nhtsa-edge-api</a>.</p>
+  <p>For agents: <a href="./tools.json">tools.json</a> — the machine-readable manifest of this
+  page's tools: the same tool set is exposed in-page via the Chrome Prompt API and via WebMCP
+  (where the browser supports it), and over MCP via rulite-mcp once the loader lands.</p>
 </footer>
 
 <script type="module" src="./app.js"></script>
