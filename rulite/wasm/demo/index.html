@@ -33,7 +33,9 @@
 <h1>VIN Decoder — offline, in your browser</h1>
 <p class="sub">The NHTSA vPIC dataset as a <b>rulite</b> (rul-sqlite) compressed snapshot, queried by a Rust
 WebAssembly module. <b>Zero API calls</b>: after the static snapshot files load from this origin,
-every lookup runs locally in this page. Open DevTools → Network and check.</p>
+every lookup runs locally in this page. Open DevTools → Network and check.
+(The one labelled exception is the optional realtime comparison button in the VIN card —
+it fetches live source data, only when clicked.)</p>
 
 <div class="card">
   <div id="status">Loading WASM + snapshot…</div>
@@ -50,6 +52,17 @@ every lookup runs locally in this page. Open DevTools → Network and check.</p>
     <button class="ghost" id="ex-tesla">Try a Tesla VIN</button>
   </p>
   <div id="vin-out"></div>
+  <h3>Compare with the live source (realtime)</h3>
+  <p class="sub">This is the one feature that <b>needs the network</b>, and only when you click:
+  it fetches the same VIN from the live sources and diffs field-by-field against the offline
+  result above. Primary reference: the official
+  <a href="https://vpic.nhtsa.dot.gov/api/">NHTSA vPIC API</a>; secondary:
+  <a href="https://data.ai-kit.net">data.ai-kit.net</a> (this project's production API, same dataset).
+  The live data is NHTSA's <i>current</i> data — the snapshot is the <b>vPICList_lite_2026_11</b> dump —
+  so a field that differs may mean NHTSA updated the source after the dump, not that the engine
+  is wrong. Differing fields are labelled, never silently hidden.</p>
+  <p><button class="ghost" id="go-compare">Compare with live source</button></p>
+  <div id="compare-out"></div>
 </div>
 
 <div class="card">
