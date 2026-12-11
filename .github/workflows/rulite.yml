@@ -49,6 +49,12 @@ jobs:
         run: rustup show active-toolchain || rustup toolchain install
         working-directory: rulite
 
+      - name: Generate the TS decode reference (differential gate input)
+        # The Rust decoder is compared field-by-field against the
+        # repo's own TS decoder over the 300-VIN golden fixture;
+        # without this file the decode parity test skips.
+        run: bun rulite/scripts/decode-golden.ts --out=build/ts-decode.json
+
       - name: Parity tests (row counts + lookup parity + CLI smoke)
         run: cargo test --release
         working-directory: rulite

@@ -5,13 +5,20 @@
 //!   nhtsa-rulite lookup-wmi <WMI> [--snapshot <dir>]
 //!   nhtsa-rulite models <make name|id> [--snapshot <dir>]
 //!   nhtsa-rulite decode-lookups <VIN> [--snapshot <dir>]
+//!   nhtsa-rulite decode <VIN> [--year <YYYY>] [--now <ISO8601>] [--snapshot <dir>]
 //!   nhtsa-rulite catalog [--search <query>]
 //!
 //! Every command prints one JSON object to stdout. The snapshot
 //! dir defaults to $NHTSA_RULITE_SNAPSHOT or ./snapshot.
 //! `catalog` needs no snapshot: it prints the agent catalog
 //! (catalog.json) that ships with this crate.
+//!
+//! `decode` is the full offline VIN decoder (the Rust port of
+//! src/vpic/decode.ts, reading the snapshot through the ranges
+//! index): no network, no JSON assets. --now fixes the clock
+//! (for reproducible runs/tests); default is the current time.
 
+use nhtsa_rulite::decode::{decode_vin, DecodeOptions};
 use nhtsa_rulite::{build_snapshot, catalog, catalog_search, Snapshot};
 use serde_json::{json, Value};
 use std::path::PathBuf;
@@ -38,6 +45,58 @@ fn positional(args: &[String], skip: usize) -> Vec<String> {
         }
     }
     out.into_iter().skip(skip).collect()
+}
+
+/// Parse "YYYY-MM-DDTHH:MM:SS(.mmm)(Z|±HH:MM)" to epoch millis.
+/// Only the shapes the CLI/tests pass; returns None otherwise.
+fn parse_iso_ms(s: &str) -> Option<f64> {
+    let s = s.trim();
+    let (date, time) = s.split_once('T').or_else(|| s.split_once(' '))?;
+    let mut ymd = date.split('-');
+    let (y, mo, d): (i64, i64, i64) = (
+        ymd.next()?.parse().ok()?,
+        ymd.next()?.parse().ok()?,
+        ymd.next()?.parse().ok()?,
+    );
+    let time = time.trim_end_matches('Z');
+    let (time, offset_min) = match time.rfind(['+', '-']) {
+        Some(i) if i > 8 => {
+            let (t, off) = time.split_at(i);
+            let sign = if time.as_bytes()[i] == b'-' { -1 } else { 1 };
+            let mut parts = off[1..].split(':');
+            let oh: i64 = parts.next()?.parse().ok()?;
+            let om: i64 = parts.next().unwrap_or("0").parse().ok()?;
+            (t, sign * (oh * 60 + om))
+        }
+        _ => (time, 0),
+    };
+    let mut hms = time.split(':');
+    let (hh, mm) = (
+        hms.next()?.parse::<i64>().ok()?,
+        hms.next()?.parse::<i64>().ok()?,
+    );
+    let (ss, ms) = match hms.next() {
+        Some(sec) => match sec.split_once('.') {
+            Some((s2, frac)) => (
+                s2.parse::<i64>().ok()?,
+                format!("{:0<3}", &frac[..frac.len().min(3)])
+                    .parse::<i64>()
+                    .ok()?,
+            ),
+            None => (sec.parse::<i64>().ok()?, 0),
+        },
+        None => (0, 0),
+    };
+    // days from civil (Howard Hinnant), same as the builder
+    let yy = if mo <= 2 { y - 1 } else { y };
+    let era = if yy >= 0 { yy } else { yy - 399 } / 400;
+    let yoe = yy - era * 400;
+    let mp = (mo + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    let days = era * 146097 + doe - 719468;
+    let local = (((days * 24 + hh) * 60 + mm) * 60 + ss) * 1000 + ms;
+    Some((local - offset_min * 60_000) as f64)
 }
 
 fn snapshot_path(args: &[String]) -> PathBuf {
@@ -113,6 +172,40 @@ fn main() {
             let snap = open(&args);
             println!("{}", snap.decode_lookups(vin));
         }
+        "decode" => {
+            let pos = positional(&args, 1);
+            let vin = pos
+                .first()
+                .unwrap_or_else(|| fail("decode needs a VIN argument"));
+            let year = take_flag(&args, "--year").map(|y| {
+                y.parse::<i64>()
+                    .unwrap_or_else(|_| fail("--year must be a number"))
+            });
+            let now_ms = match take_flag(&args, "--now") {
+                Some(iso) => parse_iso_ms(&iso).unwrap_or_else(|| {
+                    fail("--now must be ISO8601, e.g. 2026-12-11T00:00:00.000Z")
+                }),
+                None => std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|d| d.as_millis() as f64)
+                    .unwrap_or(0.0),
+            };
+            let snap = open(&args);
+            match decode_vin(
+                &snap,
+                vin,
+                &DecodeOptions {
+                    model_year: year,
+                    now_ms,
+                },
+            ) {
+                Ok(result) => println!(
+                    "{}",
+                    serde_json::to_string(&result).unwrap_or_else(|e| fail(&e.to_string()))
+                ),
+                Err(e) => fail(&e),
+            }
+        }
         "catalog" => {
             if let Some(q) = take_flag(&args, "--search") {
                 let results = catalog_search(&q);
@@ -127,7 +220,7 @@ fn main() {
         }
         _ => {
             eprintln!(
-                "usage: nhtsa-rulite <build|lookup-wmi|models|decode-lookups|catalog> [args]"
+                "usage: nhtsa-rulite <build|lookup-wmi|models|decode-lookups|decode|catalog> [args]"
             );
             exit(2);
         }

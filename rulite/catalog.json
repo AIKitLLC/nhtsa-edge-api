@@ -2,11 +2,11 @@
  "dataset": {
   "name": "nhtsa-vpic",
   "channel": "nhtsa",
-  "description": "NHTSA vPIC (vehicle) dataset as a native rulite snapshot: 17 flat tables, 3,505,716 rows, 31,630,023 live bytes (compressed columns) vs 143,330,807 bytes of bucketed JSON assets. Derived data only - the NHTSA monthly dump (this build: vPICList_lite_2026_11) stays the source of truth; rebuild with one command (see docs/RULITE.md).",
+  "description": "NHTSA vPIC (vehicle) dataset as a native rulite snapshot with a full offline VIN decoder: 23 flat tables, 3,998,006 rows, 32,964,129 live bytes (compressed columns) vs 143,330,807 bytes of bucketed JSON assets. Derived data only - the NHTSA monthly dump (this build: vPICList_lite_2026_11) stays the source of truth; rebuild with one command (see docs/RULITE.md).",
   "source_dump": "vPICList_lite_2026_11",
   "snapshot_format": "rulite-store compressed (.ccol), pinned rul-sqlite rev e9fcc3611dc9a30f912f01b9b4f7c35fd384e137",
   "conventions": "ids are f64-encoded integers; text is dictionary + f64 codes; timestamps are epoch-millis f64 in changed_on_ms (-1 = null); SQL NULL text is '' plus the resolved_is_null flag where present.",
-  "limits": "Snapshot open loads all columns into RAM (3.2s, ~222 MB RSS measured) - rul-sqlite #111 (streaming/mmap) blocks in-Worker use. No point index: lookups are linear scans over dictionary codes (WMI 3.9-12.5us measured). spVinDecode pattern selection is NOT ported; the snapshot answers lookups, it does not decode."
+  "limits": "Snapshot open loads all columns into RAM (~2-5s, ~275-370 MB RSS measured) - rul-sqlite #111 (streaming/mmap) blocks in-Worker use. Lookups run through the build-time ranges index (table 'ranges'): point/range lookups are O(1) block reads, no full scans on the decode path. spVinDecode IS ported (module decode in the crate; CLI `decode`): parity with the TypeScript decoder is gated field-by-field over the repo's 300-VIN golden fixture (rulite/tests/decode_parity.rs)."
  },
  "tables": [
   {
@@ -108,6 +108,26 @@
       "name": "changed_on_ms",
       "type": "f64 (integer-valued)",
       "meaning": "Source changedOn as epoch millis (NOT a dictionary: timestamps are near-unique)"
+     },
+     {
+      "name": "truck_type_id",
+      "type": "f64 (integer-valued, -1 = null)",
+      "meaning": "Truck type; with vehicle_type_id decides the 49 CFR 565 model-year rule (isCarMpvLightTruck)"
+     },
+     {
+      "name": "public_availability_ms",
+      "type": "f64 epoch millis (-1 = null)",
+      "meaning": "PublicAvailabilityDate; a WMI only decodes when this is <= now"
+     },
+     {
+      "name": "manufacturer_name_is_null",
+      "type": "f64 flag",
+      "meaning": "1 when manufacturer_name is SQL NULL (the '' sentinel alone cannot say so)"
+     },
+     {
+      "name": "vehicle_type_name_is_null",
+      "type": "f64 flag",
+      "meaning": "1 when vehicle_type_name is SQL NULL"
      }
     ]
    },
@@ -184,7 +204,7 @@
    "channel": "nhtsa",
    "kind": "table",
    "description": "The decode pattern rows of every schema: the heart of vPIC. 76% of the snapshot's live bytes.",
-   "why": "A pattern says: when a VIN segment matches keys, element gets the value resolved from attribute_id/resolved. Selecting the winning patterns IS the decode (still done by src/vpic/decode-core.ts, not this snapshot).",
+   "why": "A pattern says: when a VIN segment matches keys, element gets the value resolved from attribute_id/resolved. Selecting the winning patterns IS the decode - and it now runs natively in this crate (module decode, CLI `decode`), reading this table through the ranges index (one block per schema, no scan).",
    "what": {
     "source": "JSON assets schema/*.json (4096 buckets) SchemaRecord.patterns <- vPIC Pattern + VehicleSpecPattern sources",
     "rows_dump_vPICList_lite_2026_11": 1349305,
@@ -318,6 +338,11 @@
       "name": "changed_on_ms",
       "type": "f64 (integer-valued)",
       "meaning": "changedOn epoch millis"
+     },
+     {
+      "name": "group_seq",
+      "type": "f64 (integer-valued)",
+      "meaning": "Order of the group within its schema (the asset's groups array order)"
      }
     ]
    },
@@ -353,6 +378,11 @@
       "name": "attribute_id",
       "type": "text (dictionary + f64 codes)",
       "meaning": "Key attribute id as text"
+     },
+     {
+      "name": "group_seq",
+      "type": "f64 (integer-valued)",
+      "meaning": "Order of the group within its schema (the asset's groups array order)"
      }
     ]
    },
@@ -503,6 +533,36 @@
       "name": "data_type",
       "type": "text (dictionary + f64 codes)",
       "meaning": "Source data type as text"
+     },
+     {
+      "name": "decode",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Decode processing kind of the element ('' when decode_is_null)"
+     },
+     {
+      "name": "decode_is_null",
+      "type": "f64 flag",
+      "meaning": "1 when decode is SQL NULL - patterns for such elements are skipped by the decoder"
+     },
+     {
+      "name": "is_private",
+      "type": "f64 flag",
+      "meaning": "1 when the element is private (excluded from decode output)"
+     },
+     {
+      "name": "weight",
+      "type": "f64",
+      "meaning": "Element weight used to score decode passes"
+     },
+     {
+      "name": "weight_is_null",
+      "type": "f64 flag",
+      "meaning": "1 when weight is SQL NULL"
+     },
+     {
+      "name": "group_name_is_null",
+      "type": "f64 flag",
+      "meaning": "1 when group_name is SQL NULL (16 of 161 elements in this dump)"
      }
     ]
    },
@@ -543,6 +603,11 @@
       "name": "changed_on_ms",
       "type": "f64 (integer-valued)",
       "meaning": "changedOn epoch millis"
+     },
+     {
+      "name": "resolved_is_null",
+      "type": "f64 flag",
+      "meaning": "1 when resolved is SQL NULL (167 rows in this dump)"
      }
     ]
    },
@@ -583,6 +648,11 @@
       "name": "changed_on_ms",
       "type": "f64 (integer-valued)",
       "meaning": "changedOn epoch millis"
+     },
+     {
+      "name": "resolved_is_null",
+      "type": "f64 flag",
+      "meaning": "1 when resolved is SQL NULL"
      }
     ]
    },
@@ -613,6 +683,211 @@
    },
    "how": "CLI: decode-lookups computes the descriptor and returns model_year_from_descriptor. A miss is normal (69 rows only) - fall back to the position-10 year-char logic in decode-core.",
    "caveats": "Do not treat a miss as an error."
+  },
+  {
+   "name": "error_codes",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "The vpic.ErrorCode table: decode return-code texts and weights.",
+   "why": "The decoder's return code is a set of these ids; the output Error Text (element 191) and Error Code (143) rows are built from name + additional_text, and pass scoring sums weight. Without this table the ported decoder cannot produce its correction rows.",
+   "what": {
+    "source": "JSON assets core.json errorCodes <- vPIC ErrorCode",
+    "rows_dump_vPICList_lite_2026_11": 15,
+    "columns": [
+     {
+      "name": "error_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Error code id (0, 1, 2, ...)"
+     },
+     {
+      "name": "name",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Full error text, e.g. '0 - VIN decoded clean...'"
+     },
+     {
+      "name": "additional_text",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Extra text appended to Additional Information for codes 4/5 ('' when additional_is_null)"
+     },
+     {
+      "name": "additional_is_null",
+      "type": "f64 flag",
+      "meaning": "1 when additional_text is SQL NULL (13 of 15 rows)"
+     },
+     {
+      "name": "weight",
+      "type": "f64 (integer-valued)",
+      "meaning": "Pass-scoring weight (negative for error codes)"
+     },
+     {
+      "name": "weight_is_null",
+      "type": "f64 flag",
+      "meaning": "1 when weight is SQL NULL"
+     }
+    ]
+   },
+   "how": "Read whole (15 rows) once per decode via core_data; find by error_id.",
+   "caveats": "Weights are integers in this dump; the port sums them as integers like the TS port's number arithmetic."
+  },
+  {
+   "name": "conversions",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "The vpic.Conversion table: unit-conversion formulas between elements.",
+   "why": "When a pattern decodes DisplacementCC but not DisplacementCI/L, the decoder derives the missing units by evaluating formula with #x# replaced by the source attribute id, under T-SQL decimal semantics. Only 6 rows, but they decide real output values (verified against the live API by the TS port).",
+   "what": {
+    "source": "JSON assets core.json conversions <- vPIC Conversion",
+    "rows_dump_vPICList_lite_2026_11": 6,
+    "columns": [
+     {
+      "name": "conversion_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Conversion id"
+     },
+     {
+      "name": "from_element_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Source element"
+     },
+     {
+      "name": "to_element_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Derived element"
+     },
+     {
+      "name": "formula",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Arithmetic over #x#, e.g. '#x# / 16.387064 '"
+     }
+    ]
+   },
+   "how": "Applied once per decode pass (module decode::core::apply_conversions) with the T-SQL decimal evaluator in decode::decimal.",
+   "caveats": "Formulas evaluate exactly like SQL Server decimal arithmetic, NOT like f64: see src/vpic/tsql-decimal.ts for the typing rules the port reproduces."
+  },
+  {
+   "name": "spec_schemas",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "One row per vehicle-spec schema: the index the spec step starts from.",
+   "why": "Vehicle Specs (safety equipment defaults) are chosen per (make, vehicle type, model, year). This table is the per-make entry point: the decoder loads spec schemas for the WMI's makes through the ranges index on make_id, then reads the schema's models/years/keys/values from spec_models, spec_years, spec_keys, spec_values.",
+   "what": {
+    "source": "JSON assets spec/*.json (256 buckets) SpecSchema id/makeId/vehicleTypeId/toBeQCed <- vPIC VSpecSchema",
+    "rows_dump_vPICList_lite_2026_11": 6615,
+    "columns": [
+     {
+      "name": "schema_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Spec schema id"
+     },
+     {
+      "name": "make_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Owning make (ranges key)"
+     },
+     {
+      "name": "vehicle_type_id",
+      "type": "f64 (integer-valued) (-1 = null)",
+      "meaning": "Vehicle type the schema applies to"
+     },
+     {
+      "name": "to_be_qced",
+      "type": "f64 flag",
+      "meaning": "1 when the schema is not public yet (excluded from spec matching)"
+     }
+    ]
+   },
+   "how": "Range lookup by make_id via the ranges table; assemble groups from spec_keys/spec_values ordered by group_seq.",
+   "caveats": "A spec schema belongs to exactly one make, so its rows are contiguous per make in this table."
+  },
+  {
+   "name": "schemas",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "One row per decode schema: its toBeQCed flag.",
+   "why": "Schemas still to be QC'd are excluded from pattern collection and their items are dropped after the best pass. The flag lives in the schema buckets; this tiny table makes it an O(1) ranges lookup instead of a bucket read.",
+   "what": {
+    "source": "JSON assets schema/*.json SchemaRecord.toBeQCed <- vPIC VinSchema",
+    "rows_dump_vPICList_lite_2026_11": 25374,
+    "columns": [
+     {
+      "name": "schema_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Decode schema id"
+     },
+     {
+      "name": "to_be_qced",
+      "type": "f64 flag",
+      "meaning": "1 when the schema is not public yet"
+     }
+    ]
+   },
+   "how": "Range lookup by schema_id (one row per schema) via the ranges table.",
+   "caveats": "Pattern rows themselves live in the patterns table."
+  },
+  {
+   "name": "core_meta",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Key/value core metadata: the dump version and the asset bucket counts.",
+   "why": "The decoder's output carries dumpVersion, and model_makes addressing needs buckets.schema (the schema-bucket modulus) - both come from core.json and live here so a snapshot is self-describing.",
+   "what": {
+    "source": "JSON assets core.json dumpVersion + buckets",
+    "rows_dump_vPICList_lite_2026_11": 5,
+    "columns": [
+     {
+      "name": "key",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "'dump_version' or 'buckets_wmi'/'buckets_schema'/'buckets_spec'/'buckets_catalog'"
+     },
+     {
+      "name": "value",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "The value as text"
+     }
+    ]
+   },
+   "how": "Read whole (5 rows) via core_data.",
+   "caveats": "Bucket counts describe the JSON asset layout, kept for parity with the TS store's addressing."
+  },
+  {
+   "name": "ranges",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "The build-time point/range index: one row per contiguous key block of an indexed table.",
+   "why": "The store has no point index and the first version of this snapshot answered lookups with linear scans (a patterns scan is 1,349,305 rows). Ingest appends rows key-block by key-block, so the builder records each block's (start, count) here; Snapshot::open loads this table into a hash map and every decode-path lookup becomes an O(1) block read. This is what makes the offline decoder fast (see docs/RULITE.md benchmarks).",
+   "what": {
+    "source": "Built by build_snapshot from the ingest order of the indexed tables (models, wmi, wmi_makes, wmi_schemas, patterns, model_makes, spec_values, spec_keys, spec_models, spec_years, valid_chars, spec_schemas, schemas)",
+    "rows_dump_vPICList_lite_2026_11": 434901,
+    "columns": [
+     {
+      "name": "table_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Indexed table id (see TABLES in src/lib.rs)"
+     },
+     {
+      "name": "key_a",
+      "type": "f64 (integer-valued)",
+      "meaning": "First lookup key: dictionary code for text keys, the number itself for numeric keys"
+     },
+     {
+      "name": "key_b",
+      "type": "f64 (integer-valued)",
+      "meaning": "Second lookup key, or -1 when the lookup has one key"
+     },
+     {
+      "name": "start",
+      "type": "f64 (integer-valued)",
+      "meaning": "First row of the block"
+     },
+     {
+      "name": "count",
+      "type": "f64 (integer-valued)",
+      "meaning": "Rows in the block"
+     }
+    ]
+   },
+   "how": "Loaded once at Snapshot::open; Snapshot::range(table, key_a, key_b) -> (start, count). Sorted by (table_id, key_a, key_b) at build time.",
+   "caveats": "434,901 entries in this dump, dominated by valid_chars (wmi, year) blocks. Costs ~1.2 MB of the snapshot and part of open time/RSS; pre-index snapshots (no ranges table) still answer the lookup APIs via the original scans."
   }
  ],
  "operations": [
@@ -653,7 +928,7 @@
   {
    "name": "decode_lookups",
    "channel": "nhtsa",
-   "description": "NHTSA channel: the snapshot lookups a VIN decode needs - WMI record, descriptor model year, per-position valid chars, check-digit exception flag, candidate schema ids. NOT a full decode: pattern selection is not ported.",
+   "description": "NHTSA channel: the raw snapshot lookups a VIN decode is built from - WMI record, descriptor model year, per-position valid chars, check-digit exception flag. A debugging/inspection surface: when you want the decoded vehicle itself, use the decode operation instead.",
    "input_schema": {
     "type": "object",
     "properties": {
@@ -681,6 +956,27 @@
     },
     "required": [
      "schema_id"
+    ]
+   }
+  },
+  {
+   "name": "decode",
+   "channel": "nhtsa",
+   "description": "NHTSA channel: FULL offline VIN decode (the Rust port of spVinDecode) over the rulite snapshot: candidate model years, pattern selection, conversions, vehicle specs, error codes and corrections - the same DecodeResult the TypeScript decoder returns, proven field-by-field equal on the repo's 300-VIN golden fixture. Use this when you want the vehicle; use decode_lookups when you want to inspect the raw inputs of a decode.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "vin": {
+      "type": "string",
+      "description": "The VIN (any case; trimmed and uppercased; at most 17 chars)"
+     },
+     "year": {
+      "type": "integer",
+      "description": "Optional caller-supplied model year (the spvindecode `year` parameter)"
+     }
+    },
+    "required": [
+     "vin"
     ]
    }
   }
@@ -742,6 +1038,25 @@
    },
    "cli": "nhtsa-rulite decode-lookups 1HGCM82633A004352",
    "expect": "WMI record + descriptor + per-position valid-char checks + candidate schema ids (lookups only, not a decode)"
+  },
+  {
+   "search": {
+    "tool": "rulite.search",
+    "arguments": {
+     "query": "decode a vin offline"
+    }
+   },
+   "execute": {
+    "tool": "rulite.execute",
+    "arguments": {
+     "op": "decode",
+     "arguments": {
+      "vin": "1HGCM82633A004352"
+     }
+    }
+   },
+   "cli": "nhtsa-rulite decode 1HGCM82633A004352",
+   "expect": "Honda Accord 2003, Error Code 0, manufacturerId 988 - identical to the TS decoder (golden-fixture gated)"
   }
  ],
  "mcp_status": {
