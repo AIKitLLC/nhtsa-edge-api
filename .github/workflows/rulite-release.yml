@@ -86,7 +86,7 @@ jobs:
       - name: Stage the Pages site
         run: |
           mkdir -p site/pkg site/snapshot
-          cp rulite/wasm/demo/index.html rulite/wasm/demo/app.js site/
+          cp rulite/wasm/demo/index.html rulite/wasm/demo/app.js rulite/wasm/demo/prompt-ai.js site/
           cp dist/wasm-pkg/* site/pkg/
           cp -r dist/snapshot-web/* site/snapshot/
           touch site/.nojekyll
