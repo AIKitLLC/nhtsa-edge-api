@@ -40,6 +40,16 @@ URL and the decoder runs — nothing to install, no key, no API.
   (`.ccol` / `.dict`) listed in `snapshot/files.json`. After that,
   every lookup is computed locally — verify in DevTools → Network:
   no request leaves the origin, and none is an API call.
+- Optional on-device persistence: the page offers an opt-in
+  checkbox (off by default) that saves the snapshot + WASM
+  (4,461,804 B of snapshot files + the 292,914 B module) into
+  Cache Storage — IndexedDB fallback — under a cache name
+  versioned by the snapshot MANIFEST (epoch + content hash).
+  Later visits load cache-first; when a new monthly snapshot is
+  published the saved copy is detected as stale at boot and
+  replaced automatically. `localStorage` holds only the user's
+  opt-in flag, never data (it could not hold the binary snapshot
+  anyway: ~5 MB string-only quota, and synchronous access).
 - Why a subset: the full snapshot is 31,630,023 live bytes, of
   which the `patterns` table alone is ~24.1 MB. The lookups the
   demo ships (WMI, makes/models, VIN decode lookups) touch 8
