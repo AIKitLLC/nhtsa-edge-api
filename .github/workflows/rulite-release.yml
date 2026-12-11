@@ -52,8 +52,12 @@ jobs:
           mkdir -p dist
           python3 rulite/scripts/make-web-snapshot.py \
             rulite/snapshot dist/snapshot-full
-          python3 rulite/scripts/make-web-snapshot.py \
-            rulite/snapshot dist/snapshot-web --tables 1,2,3,4,5,12,13,17
+          # Web snapshot v3 (packed core + lazy pattern shards) via the
+          # native export-web command — the same layout the live Pages
+          # demo serves. make-web-snapshot.py produced the v1
+          # lookups-only subset and must not stage the demo anymore:
+          # a release publish would otherwise downgrade the live demo.
+          "$BIN" export-web rulite/snapshot dist/snapshot-web
           tar -czf dist/nhtsa-rulite-snapshot.tar.gz -C dist/snapshot-full .
           tar -czf dist/nhtsa-rulite-web-snapshot.tar.gz -C dist/snapshot-web .
           cp "$BIN" dist/nhtsa-rulite-linux-x86_64
