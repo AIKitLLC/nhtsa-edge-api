@@ -31,11 +31,87 @@ export class VinDecoder {
         wasm.vindecoder_add_file(this.__wbg_ptr, ptr0, len0, ptr1, len1);
     }
     /**
+     * Stage the patterns index (`patterns_index.bin` from
+     * `export-web`). Returns the schema count.
+     * @param {Uint8Array | number[]} bytes
+     * @returns {string}
+     */
+    add_patterns_index(bytes) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+            const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ret = wasm.vindecoder_add_patterns_index(this.__wbg_ptr, ptr0, len0);
+            var ptr2 = ret[0];
+            var len2 = ret[1];
+            if (ret[3]) {
+                ptr2 = 0; len2 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred3_0 = ptr2;
+            deferred3_1 = len2;
+            return getStringFromWasm0(ptr2, len2);
+        } finally {
+            wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+        }
+    }
+    /**
+     * Parse one fetched shard (the exact byte range `plan_shards`
+     * reported for this schema) and stage it for decoding.
+     * @param {number} schema_id
+     * @param {Uint8Array | number[]} bytes
+     * @returns {string}
+     */
+    add_shard(schema_id, bytes) {
+        let deferred4_0;
+        let deferred4_1;
+        try {
+            const val2 = +schema_id;
+            const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ret = wasm.vindecoder_add_shard(this.__wbg_ptr, val2, ptr0, len0);
+            var ptr3 = ret[0];
+            var len3 = ret[1];
+            if (ret[3]) {
+                ptr3 = 0; len3 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred4_0 = ptr3;
+            deferred4_1 = len3;
+            return getStringFromWasm0(ptr3, len3);
+        } finally {
+            wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+        }
+    }
+    /**
+     * Full offline VIN decode (the spVinDecode port), native
+     * `DecodeResult` JSON shape — same as the CLI's `decode`.
+     * @param {string} vin
+     * @param {number} now_ms
+     * @returns {string}
+     */
+    decode(vin, now_ms) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+            const val2 = +now_ms;
+            const ptr0 = passStringToWasm0(vin, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ret = wasm.vindecoder_decode(this.__wbg_ptr, ptr0, len0, val2);
+            deferred3_0 = ret[0];
+            deferred3_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+        }
+    }
+    /**
      * The lookups a decode of `vin` needs — same semantics and
-     * JSON shape as the native CLI's `decode-lookups` (WMI record,
-     * descriptor model-year exception, per-position valid chars,
-     * check-digit exception). NOT a full decode: pattern selection
-     * is not ported yet.
+     * JSON shape as the native CLI's `decode-lookups` (WMI
+     * record, descriptor model-year exception, per-position
+     * valid chars, check-digit exception). NOT a full decode;
+     * for the decoded vehicle use `decode` / `decode_values`.
      * @param {string} vin
      * @returns {string}
      */
@@ -51,6 +127,31 @@ export class VinDecoder {
             return getStringFromWasm0(ret[0], ret[1]);
         } finally {
             wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+        }
+    }
+    /**
+     * Full decode flattened to the vPIC DecodeVinValues shape
+     * (one key per element code, plus VIN / MakeID / ModelID /
+     * ManufacturerId) — a 1:1 port of `src/vpic/format.ts`
+     * (`toDecodeVinValues`), for side-by-side comparison with
+     * the live vPIC API.
+     * @param {string} vin
+     * @param {number} now_ms
+     * @returns {string}
+     */
+    decode_values(vin, now_ms) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+            const val2 = +now_ms;
+            const ptr0 = passStringToWasm0(vin, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ret = wasm.vindecoder_decode_values(this.__wbg_ptr, ptr0, len0, val2);
+            deferred3_0 = ret[0];
+            deferred3_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
         }
     }
     /**
@@ -74,8 +175,8 @@ export class VinDecoder {
         }
     }
     /**
-     * Make name (or numeric id) -> models. Same JSON shape as the
-     * native CLI's `models`.
+     * Make name (or numeric id) -> models. Same JSON shape as
+     * the native CLI's `models`.
      * @param {string} make
      * @returns {string}
      */
@@ -100,8 +201,8 @@ export class VinDecoder {
         return this;
     }
     /**
-     * Parse the staged MANIFEST and decode every column it
-     * references. Returns row counts as JSON.
+     * Parse the staged MANIFEST and build the in-memory
+     * snapshot. Returns row counts as JSON.
      * @returns {string}
      */
     open() {
@@ -123,6 +224,32 @@ export class VinDecoder {
         }
     }
     /**
+     * The fetch plan for a full decode of `vin`: exactly the
+     * pattern shards the decoder will consult (the native
+     * `planned_schema_ids` — WMI schemas whose year range covers
+     * a candidate model year), each with its byte range inside
+     * `patterns.bin`. Schemas of the WMI that no candidate year
+     * touches are NOT in the plan and are never fetched.
+     * @param {string} vin
+     * @param {number} now_ms
+     * @returns {string}
+     */
+    plan_shards(vin, now_ms) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+            const val2 = +now_ms;
+            const ptr0 = passStringToWasm0(vin, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ret = wasm.vindecoder_plan_shards(this.__wbg_ptr, ptr0, len0, val2);
+            deferred3_0 = ret[0];
+            deferred3_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+        }
+    }
+    /**
      * @returns {string}
      */
     row_counts() {
@@ -130,6 +257,22 @@ export class VinDecoder {
         let deferred1_1;
         try {
             const ret = wasm.vindecoder_row_counts(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * Schema ids whose pattern shards are staged.
+     * @returns {string}
+     */
+    staged_shards() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.vindecoder_staged_shards(this.__wbg_ptr);
             deferred1_0 = ret[0];
             deferred1_1 = ret[1];
             return getStringFromWasm0(ret[0], ret[1]);

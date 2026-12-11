@@ -1,0 +1,223 @@
+RULITE-MANIFEST 4
+epoch 52
+table 1 makes 12426
+def 1 make_id f64
+def 1 name text
+col 1 0 f64 t1_c0_e24.ccol - 12426 14515380356563422128 1
+col 1 1 text t1_c1_e24.ccol t1_c1_e24.dict 12426 8749994144764027382 1
+table 2 models 32444
+def 2 make_id f64
+def 2 model_id f64
+def 2 name text
+col 2 0 f64 t2_c0_e25.ccol - 32444 2541472657608777494 1
+col 2 1 f64 t2_c1_e25.ccol - 32444 4205603132198826013 1
+col 2 2 text t2_c2_e25.ccol t2_c2_e25.dict 32444 17135586804692762065 1
+table 3 wmi 13048
+def 3 wmi text
+def 3 wmi_id f64
+def 3 manufacturer_id f64
+def 3 manufacturer_name text
+def 3 vehicle_type_id f64
+def 3 vehicle_type_name text
+def 3 changed_on_ms f64
+def 3 truck_type_id f64
+def 3 public_availability_ms f64
+def 3 manufacturer_name_is_null f64
+def 3 vehicle_type_name_is_null f64
+col 3 0 text t3_c0_e33.ccol t3_c0_e33.dict 13048 13998263901619969953 1
+col 3 1 f64 t3_c1_e33.ccol - 13048 639283806689924105 1
+col 3 2 f64 t3_c2_e33.ccol - 13048 8381861290951713521 1
+col 3 3 text t3_c3_e33.ccol t3_c3_e33.dict 13048 15051903398198275049 1
+col 3 4 f64 t3_c4_e33.ccol - 13048 14218123452291597758 1
+col 3 5 text t3_c5_e33.ccol t3_c5_e33.dict 13048 18149000442293799354 1
+col 3 6 f64 t3_c6_e33.ccol - 13048 17689117297298517246 1
+col 3 7 f64 t3_c7_e33.ccol - 13048 10011789562118919608 1
+col 3 8 f64 t3_c8_e33.ccol - 13048 11020676986681787449 1
+col 3 9 f64 t3_c9_e33.ccol - 13048 3847243979100790309 1
+col 3 10 f64 t3_c10_e33.ccol - 13048 3847243979100790309 1
+table 4 wmi_makes 14237
+def 4 wmi text
+def 4 make_id f64
+def 4 make_name text
+col 4 0 text t4_c0_e34.ccol t4_c0_e34.dict 14237 14749289476959897557 1
+col 4 1 f64 t4_c1_e34.ccol - 14237 10394388820539396316 1
+col 4 2 text t4_c2_e34.ccol t4_c2_e34.dict 14237 1684888098517370805 1
+table 5 wmi_schemas 41885
+def 5 wmi text
+def 5 schema_id f64
+def 5 year_from f64
+def 5 year_to f64
+col 5 0 text t5_c0_e35.ccol t5_c0_e35.dict 41885 15907164064928382983 1
+col 5 1 f64 t5_c1_e35.ccol - 41885 2757770636538498704 1
+col 5 2 f64 t5_c2_e35.ccol - 41885 16384113348729970727 1
+col 5 3 f64 t5_c3_e35.ccol - 41885 13227876939724145800 1
+table 7 model_makes 90874
+def 7 bucket_id f64
+def 7 model_id f64
+def 7 make_id f64
+def 7 make_name text
+col 7 0 f64 t7_c0_e45.ccol - 90874 1883333067141464239 1
+col 7 1 f64 t7_c1_e45.ccol - 90874 3933653220058211877 1
+col 7 2 f64 t7_c2_e45.ccol - 90874 3788094710453121727 1
+col 7 3 text t7_c3_e45.ccol t7_c3_e45.dict 90874 10846587153953047423 1
+table 8 spec_values 211620
+def 8 schema_id f64
+def 8 make_id f64
+def 8 group_id f64
+def 8 element_id f64
+def 8 attribute_id text
+def 8 resolved text
+def 8 resolved_is_null f64
+def 8 changed_on_ms f64
+def 8 group_seq f64
+col 8 0 f64 t8_c0_e47.ccol - 211620 12599642557980650437 1
+col 8 1 f64 t8_c1_e47.ccol - 211620 17290996617452042298 1
+col 8 2 f64 t8_c2_e47.ccol - 211620 9519582762474202920 1
+col 8 3 f64 t8_c3_e47.ccol - 211620 11618497189429084983 1
+col 8 4 text t8_c4_e47.ccol t8_c4_e47.dict 211620 13819087097306131189 1
+col 8 5 text t8_c5_e47.ccol t8_c5_e47.dict 211620 12805474837347528287 1
+col 8 6 f64 t8_c6_e47.ccol - 211620 9300489383313844664 1
+col 8 7 f64 t8_c7_e47.ccol - 211620 9662811290208626683 1
+col 8 8 f64 t8_c8_e47.ccol - 211620 9181460356157790114 1
+table 9 spec_keys 21024
+def 9 schema_id f64
+def 9 group_id f64
+def 9 element_id f64
+def 9 attribute_id text
+def 9 group_seq f64
+col 9 0 f64 t9_c0_e48.ccol - 21024 5542720149711353612 1
+col 9 1 f64 t9_c1_e48.ccol - 21024 381548494740091639 1
+col 9 2 f64 t9_c2_e48.ccol - 21024 13470369736550869340 1
+col 9 3 text t9_c3_e48.ccol t9_c3_e48.dict 21024 10634607551009199798 1
+col 9 4 f64 t9_c4_e48.ccol - 21024 5351886230905460399 1
+table 10 spec_models 7505
+def 10 schema_id f64
+def 10 model_id f64
+col 10 0 f64 t10_c0_e49.ccol - 7505 6886059124141610165 1
+col 10 1 f64 t10_c1_e49.ccol - 7505 14566732447460752275 1
+table 11 spec_years 12332
+def 11 schema_id f64
+def 11 year f64
+col 11 0 f64 t11_c0_e50.ccol - 12332 4776455607097360268 1
+col 11 1 f64 t11_c1_e50.ccol - 12332 6044938193568616089 1
+table 12 valid_chars 1677285
+def 12 wmi text
+def 12 year f64
+def 12 pos f64
+def 12 chars text
+col 12 0 text t12_c0_e36.ccol t12_c0_e36.dict 1677285 14150488098369462372 1
+col 12 1 f64 t12_c1_e36.ccol - 1677285 4770171388256463910 1
+col 12 2 f64 t12_c2_e36.ccol - 1677285 404315932733416943 1
+col 12 3 text t12_c3_e36.ccol t12_c3_e36.dict 1677285 12521577804149119803 1
+table 13 wmi_checkdigit 18805
+def 13 wmi text
+def 13 vin text
+col 13 0 text t13_c0_e37.ccol t13_c0_e37.dict 18805 4548355261265784620 1
+col 13 1 text t13_c1_e37.ccol t13_c1_e37.dict 18805 13891901764900241469 1
+table 14 elements 161
+def 14 element_id f64
+def 14 name text
+def 14 code text
+def 14 group_name text
+def 14 data_type text
+def 14 decode text
+def 14 decode_is_null f64
+def 14 is_private f64
+def 14 weight f64
+def 14 weight_is_null f64
+def 14 group_name_is_null f64
+col 14 0 f64 t14_c0_e26.ccol - 161 5449838932759465642 1
+col 14 1 text t14_c1_e26.ccol t14_c1_e26.dict 161 5614316326830290704 1
+col 14 2 text t14_c2_e26.ccol t14_c2_e26.dict 161 348104908794221608 1
+col 14 3 text t14_c3_e26.ccol t14_c3_e26.dict 161 6339066079157840499 1
+col 14 4 text t14_c4_e26.ccol t14_c4_e26.dict 161 9165187270974409547 1
+col 14 5 text t14_c5_e26.ccol t14_c5_e26.dict 161 12281476464783463689 1
+col 14 6 f64 t14_c6_e26.ccol - 161 8603604308958672037 1
+col 14 7 f64 t14_c7_e26.ccol - 161 15095817677820509080 1
+col 14 8 f64 t14_c8_e26.ccol - 161 7170243648268568636 1
+col 14 9 f64 t14_c9_e26.ccol - 161 2305646178601034104 1
+col 14 10 f64 t14_c10_e26.ccol - 161 9338305344724501733 1
+table 15 defaults 186
+def 15 element_id f64
+def 15 vehicle_type_id f64
+def 15 default_value text
+def 15 resolved text
+def 15 changed_on_ms f64
+def 15 resolved_is_null f64
+col 15 0 f64 t15_c0_e27.ccol - 186 10230504142913000626 1
+col 15 1 f64 t15_c1_e27.ccol - 186 11178072212974358250 1
+col 15 2 text t15_c2_e27.ccol t15_c2_e27.dict 186 9379411305639002002 1
+col 15 3 text t15_c3_e27.ccol t15_c3_e27.dict 186 13804223416274482083 1
+col 15 4 f64 t15_c4_e27.ccol - 186 4739430485863354925 1
+col 15 5 f64 t15_c5_e27.ccol - 186 11596091551796430296 1
+table 16 engine_patterns 2510
+def 16 model_key text
+def 16 element_id f64
+def 16 attribute_id text
+def 16 resolved text
+def 16 changed_on_ms f64
+def 16 resolved_is_null f64
+col 16 0 text t16_c0_e28.ccol t16_c0_e28.dict 2510 17822688381028132475 1
+col 16 1 f64 t16_c1_e28.ccol - 2510 16205451559892642128 1
+col 16 2 text t16_c2_e28.ccol t16_c2_e28.dict 2510 7536146551640975321 1
+col 16 3 text t16_c3_e28.ccol t16_c3_e28.dict 2510 16709231495426610910 1
+col 16 4 f64 t16_c4_e28.ccol - 2510 2544070887261054902 1
+col 16 5 f64 t16_c5_e28.ccol - 2510 14815932006667162597 1
+table 17 vin_descriptors 69
+def 17 descriptor text
+def 17 year f64
+col 17 0 text t17_c0_e29.ccol t17_c0_e29.dict 69 5499572403200940099 1
+col 17 1 f64 t17_c1_e29.ccol - 69 4269974868662717390 1
+table 18 error_codes 15
+def 18 error_id f64
+def 18 name text
+def 18 additional_text text
+def 18 additional_is_null f64
+def 18 weight f64
+def 18 weight_is_null f64
+col 18 0 f64 t18_c0_e30.ccol - 15 172580004577058357 1
+col 18 1 text t18_c1_e30.ccol t18_c1_e30.dict 15 9004392026646381024 1
+col 18 2 text t18_c2_e30.ccol t18_c2_e30.dict 15 9469014356985928274 1
+col 18 3 f64 t18_c3_e30.ccol - 15 6259824541599099576 1
+col 18 4 f64 t18_c4_e30.ccol - 15 12161276922363551192 1
+col 18 5 f64 t18_c5_e30.ccol - 15 16041717257755306629 1
+table 19 conversions 6
+def 19 conversion_id f64
+def 19 from_element_id f64
+def 19 to_element_id f64
+def 19 formula text
+col 19 0 f64 t19_c0_e31.ccol - 6 1507925048337046120 1
+col 19 1 f64 t19_c1_e31.ccol - 6 6322821920143912869 1
+col 19 2 f64 t19_c2_e31.ccol - 6 13539104475167824165 1
+col 19 3 text t19_c3_e31.ccol t19_c3_e31.dict 6 16195657615152217331 1
+table 20 spec_schemas 6615
+def 20 schema_id f64
+def 20 make_id f64
+def 20 vehicle_type_id f64
+def 20 to_be_qced f64
+col 20 0 f64 t20_c0_e51.ccol - 6615 1682428958217445473 1
+col 20 1 f64 t20_c1_e51.ccol - 6615 1058247375320144968 1
+col 20 2 f64 t20_c2_e51.ccol - 6615 2455482318794961302 1
+col 20 3 f64 t20_c3_e51.ccol - 6615 11011006624644368261 1
+table 21 schemas 25374
+def 21 schema_id f64
+def 21 to_be_qced f64
+col 21 0 f64 t21_c0_e46.ccol - 25374 7460818776971353242 1
+col 21 1 f64 t21_c1_e46.ccol - 25374 8463474635374962149 1
+table 22 core_meta 5
+def 22 key text
+def 22 value text
+col 22 0 text t22_c0_e32.ccol t22_c0_e32.dict 5 12409726716373987994 1
+col 22 1 text t22_c1_e32.ccol t22_c1_e32.dict 5 17507890152194622122 1
+table 30 ranges 460275
+def 30 table_id f64
+def 30 key_a f64
+def 30 key_b f64
+def 30 start f64
+def 30 count f64
+col 30 0 f64 t30_c0_e52.ccol - 460275 593608635853914781 1
+col 30 1 f64 t30_c1_e52.ccol - 460275 17775856384339867702 1
+col 30 2 f64 t30_c2_e52.ccol - 460275 4466151993308351958 1
+col 30 3 f64 t30_c3_e52.ccol - 460275 1249175107049401882 1
+col 30 4 f64 t30_c4_e52.ccol - 460275 8756945564364092832 1
+end

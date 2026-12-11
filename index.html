@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VIN Decoder — offline, in your browser (rulite × NHTSA vPIC)</title>
-<meta name="description" content="Decode VIN lookups 100% client-side: the NHTSA vPIC dataset as a rulite (rul-sqlite) compressed snapshot, queried by a Rust WebAssembly module. No API calls.">
+<meta name="description" content="Decode VINs 100% client-side — the full spVinDecode port in WebAssembly over a rulite (rul-sqlite) compressed snapshot of the NHTSA vPIC dataset, with pattern shards fetched lazily per VIN. No API calls.">
 <style>
   :root { color-scheme: light dark; --acc:#2563eb; --mut:#6b7280; --bd:#d1d5db; }
   body { font-family: system-ui, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
@@ -43,24 +43,29 @@ it fetches live source data, only when clicked.)</p>
   <div id="loaded" class="sub"></div>
   <div style="margin-top:.7rem">
     <label><input type="checkbox" id="persist-toggle"> Save the snapshot on this device, so it does not download again on the next visit</label>
-    <div id="persist-status" class="sub">On-device saving is off: every visit downloads the ~4.5 MB snapshot + WASM again.</div>
+    <div id="persist-status" class="sub">On-device saving is off: every visit downloads the ~8.9 MB core snapshot + WASM again.</div>
     <p style="margin:.4rem 0 0"><button class="ghost" id="persist-clear" hidden>Delete the saved copy</button></p>
   </div>
 </div>
 
 <div class="card">
-  <h2>Decode lookups for a VIN</h2>
+  <h2>Decode a VIN — full decode, offline</h2>
   <p>
     <input type="text" id="vin" value="1HGCM82633A004352" maxlength="17" spellcheck="false">
-    <button id="go-vin">Decode lookups</button>
+    <button id="go-vin">Decode VIN</button>
     <button class="ghost" id="ex-volvo">Try a Volvo VIN</button>
     <button class="ghost" id="ex-tesla">Try a Tesla VIN</button>
   </p>
   <div id="vin-out"></div>
   <h3>Compare with the live source (realtime)</h3>
   <p class="sub">This is the one feature that <b>needs the network</b>, and only when you click:
-  it fetches the same VIN from the live sources and diffs field-by-field against the offline
-  result above. Primary reference: the official
+  it fetches the same VIN from the live sources and diffs <b>every field</b> of the full decode
+  against it. Every field is labelled <b>MATCH</b>, <b>DIFFERS</b> (both values shown), or
+  <b>NOT COMPARABLE</b> with the specific reason at that field — e.g. the 7 NCSA fields are
+  private NHTSA data that is not in the public dump, so no offline decoder can produce them.
+  The per-field truth table is
+  <a href="https://github.com/AIKitLLC/nhtsa-edge-api/blob/main/docs/FIELD_TRUTH.md">docs/FIELD_TRUTH.md</a>.
+  Primary reference: the official
   <a href="https://vpic.nhtsa.dot.gov/api/">NHTSA vPIC API</a>; secondary:
   <a href="https://data.ai-kit.net">data.ai-kit.net</a> (this project's production API, same dataset).
   The live data is NHTSA's <i>current</i> data — the snapshot is the <b>vPICList_lite_2026_11</b> dump —
@@ -112,15 +117,18 @@ it fetches live source data, only when clicked.)</p>
 <div class="card">
   <h2>Measured numbers (not marketing)</h2>
   <p>
-    <span class="stat"><b>4,461,804 B</b><br>web snapshot (8 of 17 tables)</span>
-    <span class="stat"><b>31,630,023 B</b><br>full snapshot, all 17 tables</span>
+    <span class="stat"><b>8,851,794 B</b><br>web core snapshot (22 of 23 tables, loaded up front)</span>
+    <span class="stat"><b>1,173 B</b><br>median pattern shard — fetched per VIN, only its own schemas</span>
+    <span class="stat"><b>32,964,129 B</b><br>full snapshot with ranges index, all 23 tables</span>
     <span class="stat"><b>143,330,807 B</b><br>the JSON assets it replaces</span>
-    <span class="stat"><b>3.9–12.5 µs</b><br>native WMI lookup (measured)</span>
     <span class="stat"><b>0 diff</b><br>2,421,618 rows verified cell-by-cell</span>
   </p>
-  <p class="sub">Your browser's own lookup time is printed with every result above.
-  Honest limits: this is decode <i>lookups</i> — full <code>spVinDecode</code> pattern selection is not ported yet,
-  and the snapshot loads fully into RAM (rul-sqlite issue #111 tracks streaming/mmap).</p>
+  <p class="sub">Your browser's own lookup and decode times are printed with every result above.
+  Honest limits: the full pattern table is 44,534,995 B sharded — it is never loaded whole; a decode
+  fetches only its VIN's candidate-schema shards (measured per VIN in the compare panel). The 7 NCSA
+  fields are private NHTSA data, absent from the public dump, and stay empty offline — see
+  <a href="https://github.com/AIKitLLC/nhtsa-edge-api/blob/main/docs/FIELD_TRUTH.md">docs/FIELD_TRUTH.md</a>
+  for the per-field truth table. The core snapshot loads fully into RAM (rul-sqlite issue #111 tracks streaming/mmap).</p>
 </div>
 
 <footer>
