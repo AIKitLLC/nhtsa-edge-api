@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt API tools example — an on-device LLM calling a WASM VIN decoder</title>
+<!--
+  Minimal, copy-paste example: Chrome's built-in Prompt API (Gemini Nano)
+  calling a WebAssembly VIN decoder through tools.
+
+  It loads the WASM package, the rulite snapshot, and prompt-ai.js from the
+  live demo origin so this single file runs as-is. To self-host, copy
+  prompt-ai.js next to this file and point the three URLs at your own
+  copies (see README.md).
+
+  Serve over HTTPS or http://localhost (module scripts + WASM need it):
+      npx serve examples/prompt-api-tools
+  Then open in Chrome 148+ on a machine that meets the on-device AI
+  hardware bar. If the Prompt API is absent, the page says so and the
+  decoder still works by hand.
+-->
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  input[type=text] { font: inherit; padding: .4rem .6rem; width: 30ch; }
+  button { font: inherit; padding: .4rem .9rem; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  pre, #answer, #explain { white-space: pre-wrap; }
+  pre { background: rgba(127,127,127,.12); padding: .8rem; border-radius: 8px; font-size: .82rem; overflow-x: auto; }
+  .chip { border-radius: 999px; margin: 0 .4rem .4rem 0; }
+</style>
+</head>
+<body>
+<h1>Prompt API tools — LLM × WASM VIN decoder</h1>
+<p id="status">Loading WASM + snapshot…</p>
+<p id="ai-status">Checking built-in AI…</p>
+
+<p>
+  <input type="text" id="vin" value="1HGCM82633A004352" maxlength="17" spellcheck="false">
+  <button id="decode">Decode (WASM only)</button>
+  <button id="explain" disabled>Explain with on-device AI</button>
+</p>
+<pre id="decode-out"></pre>
+<div id="explain"></div>
+
+<h2>Try next</h2>
+<div id="chips"></div>
+
+<h2>Ask (the model must use the tools)</h2>
+<p>
+  <input type="text" id="q" placeholder="Which models does Honda make?" style="width:38ch">
+  <button id="ask" disabled>Ask</button>
+</p>
+<div id="answer"></div>
+
+<script type="module">
+import init, { VinDecoder } from "https://aikitllc.github.io/nhtsa-edge-api/pkg/nhtsa_rulite_wasm.js";
+import { createPromptAI, FALLBACK_SUGGESTIONS } from "https://aikitllc.github.io/nhtsa-edge-api/prompt-ai.js";
+
+const $ = (id) => document.getElementById(id);
+const ORIGIN = "https://aikitllc.github.io/nhtsa-edge-api";
+
+// --- 1. Boot the WASM engine exactly like the demo does -------------------
+await init({ module_or_path: `${ORIGIN}/pkg/nhtsa_rulite_wasm_bg.wasm` });
+const decoder = new VinDecoder();
+decoder.add_file("MANIFEST", new Uint8Array(await (await fetch(`${ORIGIN}/snapshot/MANIFEST`)).arrayBuffer()));
+const list = await (await fetch(`${ORIGIN}/snapshot/files.json`)).json();
+for (const name of list.files) {
+  decoder.add_file(name, new Uint8Array(await (await fetch(`${ORIGIN}/snapshot/${name}`)).arrayBuffer()));
+}
+decoder.open();
+$("status").textContent = "Snapshot loaded — lookups run 100% locally.";
+
+// The engine interface prompt-ai.js expects: parsed JSON in, parsed JSON out.
+const engine = {
+  decodeLookups: (vin) => JSON.parse(decoder.decode_lookups(vin)),
+  lookupWmi: (wmi) => JSON.parse(decoder.lookup_wmi(wmi)),
+  modelsForMake: (make) => JSON.parse(decoder.models_for_make(make)),
+};
+
+let lastDecode = null;
+function decode(vin) {
+  lastDecode = engine.decodeLookups(vin.trim().toUpperCase());
+  $("decode-out").textContent = JSON.stringify(lastDecode, null, 1);
+}
+$("decode").addEventListener("click", () => decode($("vin").value));
+decode($("vin").value);
+
+// --- 2. Suggestion chips: static fallback first, model-proposed later -----
+function runSuggestion(s) {
+  if (s.action === "decode_vin") { $("vin").value = s.argument; decode(s.argument); }
+  else if (s.action === "lookup_wmi") $("decode-out").textContent = JSON.stringify(engine.lookupWmi(s.argument), null, 1);
+  else if (s.action === "list_models") $("decode-out").textContent = JSON.stringify(engine.modelsForMake(s.argument), null, 1);
+}
+function renderChips(list) {
+  $("chips").innerHTML = "";
+  for (const s of list) {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = s.label;
+    b.addEventListener("click", () => runSuggestion(s));
+    $("chips").appendChild(b);
+  }
+}
+renderChips(FALLBACK_SUGGESTIONS);
+
+// --- 3. Check availability BEFORE offering any AI UI ----------------------
+const ai = createPromptAI(engine);
+const report = await ai.detect();
+if (!report.prompt.present) {
+  $("ai-status").textContent = "Prompt API not present in this browser — the decoder above still works; the AI layer is simply off.";
+} else if (report.prompt.availability === "unavailable") {
+  $("ai-status").textContent = "On-device AI is unavailable on this machine (hardware/policy). AI layer off; decoder unaffected.";
+} else {
+  // --- 4. Create the session only on a user gesture -----------------------
+  // create() is also what starts the one-time Gemini Nano download when
+  // availability is "downloadable"; the monitor reports progress.
+  $("ai-status").innerHTML =
+    `Prompt API: <b>${report.prompt.availability}</b>. ` +
+    `<button id="enable">Enable on-device AI</button> <span id="prog"></span>`;
+  $("enable").addEventListener("click", async () => {
+    $("enable").disabled = true;
+    try {
+      const { toolsMode } = await ai.enable((loaded) => {
+        if (typeof loaded === "number" && loaded >= 0 && loaded <= 1)
+          $("prog").textContent = `downloading model… ${Math.round(loaded * 100)}%`;
+      });
+      $("prog").textContent = "";
+      $("enable").remove();
+      $("ai-status").textContent = toolsMode
+        ? "On-device AI enabled — with tool calling into the WASM engine."
+        : "On-device AI enabled — no tool calling in this build, so questions are grounded by pre-running the engine locally.";
+      $("explain").disabled = false;
+      $("ask").disabled = false;
+      // Model-proposed suggestions replace the static fallback chips.
+      const s = await ai.suggest(lastDecode).catch(() => []);
+      if (s.length) renderChips(s);
+    } catch (e) {
+      $("ai-status").textContent = "Could not enable on-device AI: " + (e.message || e);
+      $("enable").disabled = false;
+    }
+  });
+}
+
+// --- 5. Explain + free-form Q&A -------------------------------------------
+$("explain").addEventListener("click", async () => {
+  $("explain").textContent = "Thinking on-device…";
+  try {
+    $("explain").textContent = await ai.explain(lastDecode);
+    const s = await ai.suggest(lastDecode).catch(() => []);
+    if (s.length) renderChips(s);
+  } catch (e) { $("explain").textContent = String(e.message || e); }
+});
+$("ask").addEventListener("click", async () => {
+  const q = $("q").value.trim();
+  if (!q) return;
+  $("answer").textContent = "Asking (the model must call the tools)…";
+  try { $("answer").textContent = await ai.ask(q); }
+  catch (e) { $("answer").textContent = String(e.message || e); }
+});
+</script>
+</body>
+</html>
