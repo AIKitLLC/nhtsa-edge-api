@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIN Decoder — offline, in your browser (rulite × NHTSA vPIC)</title>
+<meta name="description" content="Decode VINs 100% client-side — the full spVinDecode port in WebAssembly over a rulite (rul-sqlite) compressed snapshot of the NHTSA vPIC dataset, with pattern shards fetched lazily per VIN. No API calls.">
+<style>
+  :root { color-scheme: light dark; --acc:#2563eb; --mut:#6b7280; --bd:#d1d5db; }
+  body { font-family: system-ui, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.6rem; margin-bottom: .2rem; }
+  .sub { color: var(--mut); margin-top: 0; }
+  .card { border: 1px solid var(--bd); border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  input[type=text] { font: inherit; padding: .45rem .6rem; border: 1px solid var(--bd); border-radius: 6px; width: 22ch; text-transform: uppercase; }
+  button { font: inherit; padding: .45rem .9rem; border-radius: 6px; border: 1px solid var(--acc); background: var(--acc); color: #fff; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--acc); }
+  pre { overflow-x: auto; background: rgba(127,127,127,.12); padding: .8rem; border-radius: 8px; font-size: .82rem; }
+  table { border-collapse: collapse; font-size: .9rem; }
+  td, th { border: 1px solid var(--bd); padding: .25rem .5rem; text-align: left; }
+  .ok { color: #16a34a; } .bad { color: #dc2626; }
+  .chip { background: transparent; color: var(--acc); border: 1px solid var(--acc); border-radius: 999px; padding: .3rem .8rem; margin: 0 .4rem .4rem 0; font-size: .9rem; }
+  #ai-answer, #ai-out { white-space: pre-wrap; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .stat { display: inline-block; margin-right: 1.2rem; }
+  .stat b { font-size: 1.15rem; }
+  #status { font-weight: 600; }
+  progress { width: 100%; }
+  footer { color: var(--mut); font-size: .85rem; margin-top: 2rem; }
+  a { color: var(--acc); }
+</style>
+</head>
+<body>
+<h1>VIN Decoder — offline, in your browser</h1>
+<p class="sub">The NHTSA vPIC dataset as a <b>rulite</b> (rul-sqlite) compressed snapshot, queried by a Rust
+WebAssembly module. <b>Zero API calls</b>: after the static snapshot files load from this origin,
+every lookup runs locally in this page. Open DevTools → Network and check.
+(The one labelled exception is the optional realtime comparison button in the VIN card —
+it fetches live source data, only when clicked.)</p>
+
+<div class="card">
+  <div id="status">Loading WASM + snapshot…</div>
+  <progress id="prog" max="100" value="0"></progress>
+  <div id="loaded" class="sub"></div>
+  <div style="margin-top:.7rem">
+    <label><input type="checkbox" id="persist-toggle"> Save the snapshot on this device, so it does not download again on the next visit</label>
+    <div id="persist-status" class="sub">On-device saving is off: every visit downloads the ~8.9 MB core snapshot + WASM again.</div>
+    <p style="margin:.4rem 0 0"><button class="ghost" id="persist-clear" hidden>Delete the saved copy</button></p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Decode a VIN — full decode, offline</h2>
+  <p>
+    <input type="text" id="vin" value="1HGCM82633A004352" maxlength="17" spellcheck="false">
+    <button id="go-vin">Decode VIN</button>
+    <button class="ghost" id="ex-volvo">Try a Volvo VIN</button>
+    <button class="ghost" id="ex-tesla">Try a Tesla VIN</button>
+  </p>
+  <div id="vin-out"></div>
+  <h3>Compare with the live source (realtime)</h3>
+  <p class="sub">This is the one feature that <b>needs the network</b>, and only when you click:
+  it fetches the same VIN from the live sources and diffs <b>every field</b> of the full decode
+  against it. Every field is labelled <b>MATCH</b>, <b>DIFFERS</b> (both values shown), or
+  <b>NOT COMPARABLE</b> with the specific reason at that field — e.g. the 7 NCSA fields are
+  private NHTSA data that is not in the public dump, so no offline decoder can produce them.
+  The per-field truth table is
+  <a href="https://github.com/AIKitLLC/nhtsa-edge-api/blob/main/docs/FIELD_TRUTH.md">docs/FIELD_TRUTH.md</a>.
+  Primary reference: the official
+  <a href="https://vpic.nhtsa.dot.gov/api/">NHTSA vPIC API</a>; secondary:
+  <a href="https://data.ai-kit.net">data.ai-kit.net</a> (this project's production API, same dataset).
+  The live data is NHTSA's <i>current</i> data — the snapshot is the <b>vPICList_lite_2026_11</b> dump —
+  so a field that differs may mean NHTSA updated the source after the dump, not that the engine
+  is wrong. Differing fields are labelled, never silently hidden.</p>
+  <p><button class="ghost" id="go-compare">Compare with live source</button></p>
+  <div id="compare-out"></div>
+</div>
+
+<div class="card">
+  <h2>WMI lookup &nbsp;·&nbsp; Make → models</h2>
+  <p>
+    <input type="text" id="wmi" value="5YJ" maxlength="3" style="width:6ch" spellcheck="false">
+    <button id="go-wmi">Lookup WMI</button>
+    <input type="text" id="make" value="Honda" style="width:14ch;text-transform:none" spellcheck="false">
+    <button id="go-make">List models</button>
+  </p>
+  <div id="lookup-out"></div>
+</div>
+
+<div class="card" id="ai-card" hidden>
+  <h2>On-device AI — Chrome as a dev tool</h2>
+  <p class="sub">This browser ships an on-device LLM (Chrome's Prompt API, Gemini Nano).
+  This page hands it <b>tools</b> that call the very same WASM engine above — the model can
+  decode VINs, look up WMIs and list models, but only with data the engine returns.
+  It runs locally too: no API key, no server. If your browser has no built-in AI,
+  this whole card stays hidden and the decoder above is unaffected.</p>
+  <p id="ai-status">Checking built-in AI…</p>
+  <p id="ai-apis" class="sub"></p>
+  <progress id="ai-prog" max="100" value="0" hidden></progress>
+  <p>
+    <button id="ai-enable" hidden>Enable on-device AI</button>
+    <button id="ai-explain" class="ghost" disabled>Explain the last decode with AI</button>
+  </p>
+  <div id="ai-out"></div>
+  <h3>Try next</h3>
+  <div id="ai-chips"></div>
+  <h3>Ask — the model must use the tools</h3>
+  <p>
+    <input type="text" id="ai-q" placeholder="e.g. Which models does Honda make?" style="width:38ch;text-transform:none" spellcheck="false">
+    <button id="ai-ask" class="ghost" disabled>Ask</button>
+  </p>
+  <div id="ai-answer"></div>
+  <p class="sub">Want this in your own page? The tool wiring is a single module
+  (<code>prompt-ai.js</code>, view-source on this page) and the repo ships a copy-paste example:
+  <a href="https://github.com/AIKitLLC/nhtsa-edge-api/tree/main/examples/prompt-api-tools">examples/prompt-api-tools</a>.</p>
+</div>
+
+<div class="card">
+  <h2>Measured numbers (not marketing)</h2>
+  <p>
+    <span class="stat"><b>8,851,794 B</b><br>web core snapshot (22 of 23 tables, loaded up front)</span>
+    <span class="stat"><b>1,173 B</b><br>median pattern shard — fetched per VIN, only its own schemas</span>
+    <span class="stat"><b>32,964,129 B</b><br>full snapshot with ranges index, all 23 tables</span>
+    <span class="stat"><b>143,330,807 B</b><br>the JSON assets it replaces</span>
+    <span class="stat"><b>0 diff</b><br>2,421,618 rows verified cell-by-cell</span>
+  </p>
+  <p class="sub">Your browser's own lookup and decode times are printed with every result above.
+  Honest limits: the full pattern table is 44,534,995 B sharded — it is never loaded whole; a decode
+  fetches only its VIN's candidate-schema shards (measured per VIN in the compare panel). The 7 NCSA
+  fields are private NHTSA data, absent from the public dump, and stay empty offline — see
+  <a href="https://github.com/AIKitLLC/nhtsa-edge-api/blob/main/docs/FIELD_TRUTH.md">docs/FIELD_TRUTH.md</a>
+  for the per-field truth table. The core snapshot loads fully into RAM (rul-sqlite issue #111 tracks streaming/mmap).</p>
+</div>
+
+<footer>
+  <p>Data: NHTSA vPICList_lite_2026_11 (public domain US government data), rebuilt monthly.
+  Proof: snapshot ↔ source round-trip is byte-identical — 5,345/5,345 JSON assets regenerated from the
+  store match production exactly (<a href="https://github.com/AIKitLLC/rul-sqlite/pull/134">rul-sqlite PR #134</a>,
+  <a href="https://github.com/AIKitLLC/nhtsa-edge-api/pull/69">nhtsa-edge-api PR #69</a>).
+  Same dataset, other channels: API at <a href="https://data.ai-kit.net">data.ai-kit.net</a> ·
+  native CLI + snapshot in <a href="https://github.com/AIKitLLC/nhtsa-edge-api/releases/tag/v0.1.0-rulite">release v0.1.0-rulite</a> ·
+  MCP channel (catalog ready, loader pending) — see
+  <a href="https://github.com/AIKitLLC/nhtsa-edge-api/blob/main/docs/DISTRIBUTION.md">docs/DISTRIBUTION.md</a>.
+  Source: <a href="https://github.com/AIKitLLC/nhtsa-edge-api">AIKitLLC/nhtsa-edge-api</a>.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

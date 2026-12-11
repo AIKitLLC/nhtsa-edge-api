@@ -39,11 +39,12 @@
 //!   MANIFEST actually references — that is the honest size.
 
 pub mod decode;
+pub mod web_export;
 
 use rulite_columns::TextColumn;
 use rulite_store::{ColKind, Column, ColumnBatch, ColumnDef, Store, TableData};
 use serde_json::{json, Value};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
@@ -881,12 +882,30 @@ fn rows_where_text(t: &TableData, ci: usize, value: &str) -> Vec<usize> {
 }
 
 pub struct Snapshot {
-    store: Store,
+    /// The on-disk store, when this snapshot was opened from a
+    /// directory. `None` for in-memory snapshots (the WASM build,
+    /// see [`Snapshot::from_tables`]) — those serve every table
+    /// from `tables` instead.
+    store: Option<Store>,
+    /// In-memory tables. Empty on the native path (tables come
+    /// from the store); the whole snapshot on the in-memory path.
+    /// Consulted before the store, so a caller can also override
+    /// one table of a store-backed snapshot.
+    tables: BTreeMap<u64, std::sync::Arc<TableData>>,
     /// The build-time `ranges` index (table 30), loaded once at
     /// open: (table_id, key_a, key_b) -> (start, count). Empty for
     /// snapshots built before the index existed; the lookups then
-    /// fall back to the original linear scans.
-    ranges: HashMap<(i64, i64, i64), (usize, usize)>,
+    /// fall back to the original linear scans. Behind an `Arc` so
+    /// [`Snapshot::with_patterns`] forks share it instead of
+    /// cloning ~435k entries per decode.
+    ranges: std::sync::Arc<HashMap<(i64, i64, i64), (usize, usize)>>,
+    /// Row ranges of a lazily merged `patterns` table (the WASM
+    /// lazy-shard path, see [`Snapshot::with_patterns`]). When
+    /// present, table-6 range lookups consult ONLY this map: the
+    /// merged table's layout has nothing to do with the full
+    /// snapshot's ranges, and a schema whose shard was not loaded
+    /// must read as "no patterns", never as a wrong slice.
+    pattern_ranges: Option<HashMap<(i64, i64, i64), (usize, usize)>>,
     /// Materialized decode records, cached across decodes — the
     /// equivalent of the TS VpicStore's parsed-bucket cache (the
     /// TS decoder reuses parsed buckets between VINs; without this
@@ -932,40 +951,109 @@ impl WmiInfo {
 impl Snapshot {
     pub fn open(dir: &Path) -> Result<Snapshot, String> {
         let store = Store::open_compressed(dir).map_err(|e| format!("open_compressed: {e:?}"))?;
-        let mut ranges = HashMap::new();
-        {
+        let ranges = {
             let r = store.reader();
-            if let Some(t) = r.table(30) {
-                let (tid, ka, kb, st, ct) = (
-                    f64_col(&t, 0),
-                    f64_col(&t, 1),
-                    f64_col(&t, 2),
-                    f64_col(&t, 3),
-                    f64_col(&t, 4),
-                );
-                for i in 0..tid.len() {
-                    ranges.insert(
-                        (tid[i] as i64, ka[i] as i64, kb[i] as i64),
-                        (st[i] as usize, ct[i] as usize),
-                    );
-                }
-            }
-        }
+            Self::ranges_from(r.table(30))
+        };
         Ok(Snapshot {
-            store,
-            ranges,
+            store: Some(store),
+            tables: BTreeMap::new(),
+            ranges: std::sync::Arc::new(ranges),
+            pattern_ranges: None,
             decode_cache: std::sync::RwLock::new(decode::DecodeCache::default()),
         })
     }
 
+    /// Build a snapshot entirely from in-memory tables — the WASM
+    /// path, where the browser loader parses the same MANIFEST +
+    /// `.ccol`/`.dict` files into `TableData` values itself (there
+    /// is no filesystem for `Store::open`). The `ranges` index is
+    /// rebuilt from table 30 when the map carries it, exactly as
+    /// [`Snapshot::open`] does.
+    pub fn from_tables(tables: BTreeMap<u64, std::sync::Arc<TableData>>) -> Snapshot {
+        let ranges = Self::ranges_from(tables.get(&30).cloned());
+        Snapshot {
+            store: None,
+            tables,
+            ranges: std::sync::Arc::new(ranges),
+            pattern_ranges: None,
+            decode_cache: std::sync::RwLock::new(decode::DecodeCache::default()),
+        }
+    }
+
+    /// Fork this snapshot with a replacement `patterns` table
+    /// (id 6) whose row ranges are `pattern_ranges` — the WASM
+    /// lazy-shard path: the browser loads only the pattern shards
+    /// of the schemas a VIN needs, merges them into one table in
+    /// shard order, and decodes against the fork. Schemas absent
+    /// from `pattern_ranges` read as pattern-less, never as a
+    /// slice of the wrong rows. All other tables and the shared
+    /// `ranges` index carry over; the decode cache starts cold.
+    pub fn with_patterns(
+        &self,
+        patterns: std::sync::Arc<TableData>,
+        pattern_ranges: HashMap<(i64, i64, i64), (usize, usize)>,
+    ) -> Snapshot {
+        let mut tables = self.tables.clone();
+        if let Some(store) = &self.store {
+            let r = store.reader();
+            for spec in TABLES {
+                if let Some(t) = r.table(spec.id) {
+                    tables.entry(spec.id).or_insert(t);
+                }
+            }
+        }
+        tables.insert(6, patterns);
+        Snapshot {
+            store: None,
+            tables,
+            ranges: self.ranges.clone(),
+            pattern_ranges: Some(pattern_ranges),
+            decode_cache: std::sync::RwLock::new(decode::DecodeCache::default()),
+        }
+    }
+
+    fn ranges_from(t: Option<std::sync::Arc<TableData>>) -> HashMap<(i64, i64, i64), (usize, usize)> {
+        let mut ranges = HashMap::new();
+        if let Some(t) = t {
+            let (tid, ka, kb, st, ct) = (
+                f64_col(&t, 0),
+                f64_col(&t, 1),
+                f64_col(&t, 2),
+                f64_col(&t, 3),
+                f64_col(&t, 4),
+            );
+            for i in 0..tid.len() {
+                ranges.insert(
+                    (tid[i] as i64, ka[i] as i64, kb[i] as i64),
+                    (st[i] as usize, ct[i] as usize),
+                );
+            }
+        }
+        ranges
+    }
+
     /// Raw table access for the decode module (and diagnostics).
+    /// In-memory tables (in-memory snapshots, and the merged
+    /// `patterns` table of a [`Snapshot::with_patterns`] fork) are
+    /// consulted before the store.
     pub fn table(&self, id: u64) -> Option<std::sync::Arc<TableData>> {
-        self.store.reader().table(id)
+        if let Some(t) = self.tables.get(&id) {
+            return Some(t.clone());
+        }
+        self.store.as_ref().and_then(|s| s.reader().table(id))
     }
 
     /// The indexed row range for (table, key_a, key_b), if the
-    /// snapshot carries a `ranges` index covering it.
+    /// snapshot carries a `ranges` index covering it. On a
+    /// [`Snapshot::with_patterns`] fork, table-6 lookups consult
+    /// only the merged table's own ranges (see the field docs).
     pub fn range(&self, table: u64, key_a: f64, key_b: f64) -> Option<(usize, usize)> {
+        if table == 6 {
+            if let Some(pr) = &self.pattern_ranges {
+                return pr.get(&(6, key_a as i64, key_b as i64)).copied();
+            }
+        }
         self.ranges
             .get(&(table as i64, key_a as i64, key_b as i64))
             .copied()
@@ -979,8 +1067,7 @@ impl Snapshot {
     /// (schema_id, pattern rows) for every schema in the patterns
     /// table — one full scan, for benchmarks and diagnostics.
     pub fn pattern_schema_counts(&self) -> Vec<(f64, usize)> {
-        let r = self.store.reader();
-        let Some(t) = r.table(6) else {
+        let Some(t) = self.table(6) else {
             return Vec::new();
         };
         let sc = f64_col(&t, 0);
@@ -994,10 +1081,9 @@ impl Snapshot {
     }
 
     pub fn row_counts(&self) -> Vec<(String, usize)> {
-        let r = self.store.reader();
         TABLES
             .iter()
-            .map(|t| (t.name.to_string(), r.rows(t.id).unwrap_or(0)))
+            .map(|t| (t.name.to_string(), self.table(t.id).map(|x| x.rows()).unwrap_or(0)))
             .collect()
     }
 
@@ -1006,8 +1092,7 @@ impl Snapshot {
     /// `spVinDecode` does starts from this record.
     pub fn lookup_wmi(&self, wmi: &str) -> Option<WmiInfo> {
         let wmi = wmi.to_uppercase();
-        let r = self.store.reader();
-        let t = r.table(3)?;
+        let t = self.table(3)?;
         let row = match text_col(&t, 0).code_of(&wmi) {
             Some(code) => match self.range(3, code as f64, -1.0) {
                 Some((start, _)) => start,
@@ -1015,7 +1100,7 @@ impl Snapshot {
             },
             None => find_text_row(&t, 0, &wmi)?,
         };
-        let makes_t = r.table(4)?;
+        let makes_t = self.table(4)?;
         let makes = self
             .text_block(&makes_t, 4, &wmi)
             .into_iter()
@@ -1026,7 +1111,7 @@ impl Snapshot {
                 )
             })
             .collect();
-        let schemas_t = r.table(5)?;
+        let schemas_t = self.table(5)?;
         let schemas = self
             .text_block(&schemas_t, 5, &wmi)
             .into_iter()
@@ -1065,8 +1150,7 @@ impl Snapshot {
     /// Make (by exact name, case-insensitive, or numeric id) ->
     /// (make_id, canonical name, [(model_id, model_name)]).
     pub fn models_for_make(&self, make: &str) -> Option<(f64, String, Vec<IdName>)> {
-        let r = self.store.reader();
-        let makes = r.table(1)?;
+        let makes = self.table(1)?;
         let (make_id, name) = if let Ok(id) = make.parse::<f64>() {
             let ids = f64_col(&makes, 0);
             let row = (0..ids.len()).find(|&row| ids[row] == id)?;
@@ -1080,7 +1164,7 @@ impl Snapshot {
             })?;
             (f64_col(&makes, 0)[row], names.value_at(row).to_string())
         };
-        let models = r.table(2)?;
+        let models = self.table(2)?;
         let mk = f64_col(&models, 0);
         let rows: Vec<usize> = match self.range(2, make_id, -1.0) {
             Some((start, count)) => (start..start + count).collect(),
@@ -1107,8 +1191,7 @@ impl Snapshot {
         &self,
         schema_id: f64,
     ) -> Vec<(f64, String, f64, String, String, bool, f64)> {
-        let r = self.store.reader();
-        let Some(t) = r.table(6) else {
+        let Some(t) = self.table(6) else {
             return Vec::new();
         };
         let sc = f64_col(&t, 0);
@@ -1152,8 +1235,7 @@ impl Snapshot {
         } else {
             masked.chars().take(11).collect()
         };
-        let r = self.store.reader();
-        let model_year = r.table(17).and_then(|t| {
+        let model_year = self.table(17).and_then(|t| {
             let row = find_text_row(&t, 0, &descriptor)?;
             Some(f64_col(&t, 1)[row])
         });
@@ -1161,7 +1243,7 @@ impl Snapshot {
         // allowed char set + the VIN's actual char + whether it fits.
         let mut valid = Vec::new();
         if let Some(year) = model_year {
-            if let Some(t) = r.table(12) {
+            if let Some(t) = self.table(12) {
                 let block: Vec<usize> = match text_col(&t, 0)
                     .code_of(&wmi)
                     .and_then(|code| self.range(12, code as f64, year))
@@ -1194,7 +1276,7 @@ impl Snapshot {
             }
         }
         valid.sort_by_key(|v| v["pos"].as_u64().unwrap_or(0));
-        let check_digit_exception = r
+        let check_digit_exception = self
             .table(13)
             .map(|t| find_text_row(&t, 1, &vin).is_some())
             .unwrap_or(false);
