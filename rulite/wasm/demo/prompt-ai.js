@@ -57,7 +57,11 @@ export const SYSTEM_PROMPT = [
   "   estimate numbers.",
   "3. If a tool result does not contain the fact the user asked about, say",
   "   plainly that the local snapshot does not contain it.",
-  "4. Be concise and concrete.",
+  "4. If asked whether the offline data is correct, call compare_with_live",
+  "   and report its field counts exactly. A mismatch may mean the live",
+  "   source was updated after the snapshot's dump — say so, and never",
+  "   conclude the engine is wrong from a mismatch alone.",
+  "5. Be concise and concrete.",
 ].join("\n");
 
 // ---------------------------------------------------------------------------
@@ -101,7 +105,7 @@ function shapeModelsResult(d) {
 }
 
 export function createTools(engine) {
-  return [
+  const tools = [
     {
       name: "decode_lookups",
       description:
@@ -166,6 +170,32 @@ export function createTools(engine) {
       execute: async () => JSON.stringify(BENCHMARKS),
     },
   ];
+  // Only present when the host page provides a live comparison (it needs
+  // network, unlike every other tool). Lets the model verify the offline
+  // snapshot against the live source itself instead of just praising it.
+  if (typeof engine.compareWithLive === "function") {
+    tools.push({
+      name: "compare_with_live",
+      description:
+        "Compare the offline snapshot's decode lookups for a VIN against the LIVE source data " +
+        "(NHTSA vPIC API and/or the production API), field by field. Returns per-field status: " +
+        "match, mismatch, or not_comparable, plus timings. Requires network. When reporting a " +
+        "mismatch, state that the live source may have been updated after the snapshot's 2026_11 " +
+        "dump — never conclude the engine is wrong from a mismatch alone.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          vin: { type: "string", description: "The 17-character VIN to verify against live data" },
+        },
+        required: ["vin"],
+      },
+      execute: async (input) => {
+        const { vin } = asArgs(input);
+        return JSON.stringify(await engine.compareWithLive(String(vin ?? "").trim().toUpperCase()));
+      },
+    });
+  }
+  return tools;
 }
 
 export async function executeToolByName(tools, name, args) {
@@ -270,6 +300,92 @@ export const FALLBACK_SUGGESTIONS = [
   { label: "List Honda models", action: "list_models", argument: "Honda" },
   { label: "Look up WMI 1HG", action: "lookup_wmi", argument: "1HG" },
 ];
+
+// ---------------------------------------------------------------------------
+// Realtime comparison against the live source data. The offline snapshot is
+// a frozen dump (vPICList_lite_2026_11); the live APIs are NHTSA's current
+// data. A mismatch is NOT automatically an engine bug: NHTSA may have
+// updated the source after the dump was taken. Statuses are therefore
+// match / mismatch (cause undecided, labelled as such) / not_comparable
+// (the lookups snapshot does not carry that field at all).
+// ---------------------------------------------------------------------------
+export function normalizeCompareValue(v) {
+  if (v === null || v === undefined) return "";
+  return String(v).toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+
+// Pull the comparable fields out of a live payload. Handles both shapes:
+// the official vPIC DecodeVinValuesExtended row (PascalCase) and this
+// project's production API at data.ai-kit.net (camelCase under .data).
+export function extractLiveFields(sourceName, payload) {
+  const row = payload?.Results?.[0] ?? payload?.data ?? payload ?? {};
+  if (sourceName === "vpic") {
+    return {
+      manufacturer: row.Manufacturer ?? null,
+      make: row.Make ?? null,
+      vehicleType: row.VehicleType ?? null,
+      modelYear: row.ModelYear ?? null,
+      model: row.Model ?? null,
+    };
+  }
+  return {
+    manufacturer: row.manufacturer ?? null,
+    make: row.make ?? null,
+    vehicleType: row.vehicleType ?? null,
+    modelYear: row.modelYear ?? null,
+    model: row.model ?? null,
+  };
+}
+
+const MISMATCH_NOTE =
+  "Differs. The live source may have been updated by NHTSA after the 2026_11 dump in the snapshot, " +
+  "or this is a data discrepancy — do not conclude an engine error without further checks.";
+const NO_YEAR_NOTE =
+  "Not comparable: in the lookups snapshot the model year comes from pattern decode (not ported to this WASM build); " +
+  "only descriptor-exception VINs carry a year here.";
+const NO_MODEL_NOTE =
+  "Not comparable: lookups return candidate schemas, not a single model — model selection is part of full pattern decode.";
+
+export function diffVinFields(offline, live) {
+  const wmi = offline?.wmi ?? {};
+  const fields = [];
+  const cmp = (field, offlineVal, liveVal, note) => {
+    if (offlineVal === null || offlineVal === undefined || offlineVal === "") {
+      fields.push({ field, offline: offlineVal ?? null, live: liveVal ?? null, status: "not_comparable", note });
+    } else if (liveVal === null || liveVal === undefined || liveVal === "") {
+      fields.push({ field, offline: offlineVal, live: null, status: "not_comparable", note: "Live source returned no value for this field." });
+    } else {
+      const match = normalizeCompareValue(offlineVal) === normalizeCompareValue(liveVal);
+      fields.push({ field, offline: offlineVal, live: liveVal, status: match ? "match" : "mismatch", note: match ? "" : MISMATCH_NOTE });
+    }
+  };
+  cmp("manufacturer", wmi.manufacturer_name ?? null, live.manufacturer);
+  // Offline makes are a list; the live make matches if it equals any of them.
+  const liveMakeNorm = normalizeCompareValue(live.make);
+  const makeHit = (wmi.makes ?? []).some((m) => normalizeCompareValue(m.name) === liveMakeNorm);
+  fields.push({
+    field: "make",
+    offline: (wmi.makes ?? []).map((m) => m.name).join(", ") || null,
+    live: live.make ?? null,
+    status: live.make ? (makeHit ? "match" : "mismatch") : "not_comparable",
+    note: live.make && !makeHit ? MISMATCH_NOTE : "",
+  });
+  cmp("vehicle_type", wmi.vehicle_type_name ?? null, live.vehicleType);
+  cmp("model_year", offline?.model_year_from_descriptor ?? null, live.modelYear, NO_YEAR_NOTE);
+  fields.push({ field: "model", offline: null, live: live.model ?? null, status: "not_comparable", note: NO_MODEL_NOTE });
+  return fields;
+}
+
+export function summarizeDiff(fields) {
+  const s = { matched: 0, mismatched: 0, notComparable: 0, comparable: 0 };
+  for (const f of fields) {
+    if (f.status === "match") s.matched++;
+    else if (f.status === "mismatch") s.mismatched++;
+    else s.notComparable++;
+  }
+  s.comparable = s.matched + s.mismatched;
+  return s;
+}
 
 // ---------------------------------------------------------------------------
 // Grounded fallback for browsers where session tools are not supported:
