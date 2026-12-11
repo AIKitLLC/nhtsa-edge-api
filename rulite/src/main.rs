@@ -224,6 +224,8 @@ fn main() {
                             "dump_version": rep.dump_version,
                             "core_files": rep.core_files,
                             "core_bytes": rep.core_bytes,
+                            "core_bin_bytes": rep.core_bin_bytes,
+                            "core_index_bytes": rep.core_index_bytes,
                             "pattern_shards": rep.shard_count,
                             "pattern_shard_bytes_total": rep.shard_bytes_total,
                             "pattern_index_bytes": rep.index_bytes,
