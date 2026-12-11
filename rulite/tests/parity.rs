@@ -66,6 +66,9 @@ fn asset_counts(a: &Path) -> BTreeMap<String, usize> {
     }
     let core = read_json(&a.join("core.json"));
     add("elements", core["elements"].as_array().unwrap().len());
+    add("error_codes", core["errorCodes"].as_array().unwrap().len());
+    add("conversions", core["conversions"].as_array().unwrap().len());
+    add("core_meta", 1 + core["buckets"].as_object().unwrap().len());
     add("defaults", core["defaults"].as_array().unwrap().len());
     for lst in core["engineModels"].as_object().unwrap().values() {
         add("engine_patterns", lst.as_array().unwrap().len());
@@ -93,6 +96,7 @@ fn asset_counts(a: &Path) -> BTreeMap<String, usize> {
     for f in list_json(&a.join("schema")) {
         let b = read_json(&f);
         for rec in b["schemas"].as_object().unwrap().values() {
+            add("schemas", 1);
             add("patterns", rec["patterns"].as_array().unwrap().len());
         }
         for makes in b["modelMakes"].as_object().unwrap().values() {
@@ -103,6 +107,7 @@ fn asset_counts(a: &Path) -> BTreeMap<String, usize> {
         let b = read_json(&f);
         for lst in b["byMake"].as_object().unwrap().values() {
             for s in lst.as_array().unwrap() {
+                add("spec_schemas", 1);
                 add("spec_models", s["modelIds"].as_array().unwrap().len());
                 add("spec_years", s["years"].as_array().unwrap().len());
                 for g in s["groups"].as_array().unwrap() {
@@ -119,7 +124,7 @@ fn asset_counts(a: &Path) -> BTreeMap<String, usize> {
 fn catalog_is_complete_and_agent_readable() {
     let cat = catalog();
     let tables = cat["tables"].as_array().expect("catalog.tables");
-    assert_eq!(tables.len(), 17, "catalog must describe all 17 tables");
+    assert_eq!(tables.len(), 23, "catalog must describe all 23 tables");
     for t in tables {
         for key in ["name", "description", "why", "what", "how", "caveats"] {
             assert!(t.get(key).is_some(), "table {} missing {key}", t["name"]);
@@ -131,14 +136,14 @@ fn catalog_is_complete_and_agent_readable() {
         }
     }
     let ops = cat["operations"].as_array().expect("catalog.operations");
-    assert_eq!(ops.len(), 4);
+    assert_eq!(ops.len(), 5);
     for op in ops {
         // the rulite-mcp catalog-entry shape
         for key in ["name", "channel", "description", "input_schema"] {
             assert!(op.get(key).is_some(), "op {} missing {key}", op["name"]);
         }
     }
-    assert_eq!(cat["examples"].as_array().unwrap().len(), 3);
+    assert_eq!(cat["examples"].as_array().unwrap().len(), 4);
 }
 
 #[test]
@@ -151,13 +156,34 @@ fn snapshot_parity_against_json_assets() {
     let rep = build_snapshot(&assets, &out).expect("build_snapshot");
     let snap = Snapshot::open(&out).expect("open snapshot");
 
-    // (a) row-count parity, all 17 tables
+    // (a) row-count parity, all tables except `ranges` (the
+    // index's own size is a build artifact; its correctness is
+    // exercised by every lookup below and by the range-sum check)
     let expect = asset_counts(&assets);
     let got: BTreeMap<String, usize> = rep.rows.iter().cloned().collect();
-    assert_eq!(expect.len(), 17, "asset counting must cover all tables");
+    assert_eq!(expect.len(), 22, "asset counting must cover all tables");
     for (name, n) in &expect {
         assert_eq!(got.get(name), Some(n), "row-count parity failed for {name}");
     }
+    // ranges: the table-6 (patterns) blocks must tile the whole
+    // patterns table exactly.
+    assert!(
+        snap.range_count() > 0,
+        "snapshot must carry the ranges index"
+    );
+    let mut tiled = 0usize;
+    for (sid, n) in snap.pattern_schema_counts() {
+        let (start, count) = snap
+            .range(6, sid, -1.0)
+            .unwrap_or_else(|| panic!("no patterns range for schema {sid}"));
+        assert_eq!(count, n, "patterns range count for schema {sid}");
+        assert!(start + count <= got["patterns"]);
+        tiled += count;
+    }
+    assert_eq!(
+        tiled, got["patterns"],
+        "patterns ranges must tile the table"
+    );
 
     // (b) lookup parity — WMI sample: every 499th WMI (sorted) +
     // the two known anchors; >= 20 samples by construction.
@@ -250,7 +276,7 @@ fn snapshot_parity_against_json_assets() {
         serde_json::from_slice(&o.stdout).expect("CLI output is JSON")
     };
     let cat = run(&["catalog"]);
-    assert_eq!(cat["tables"].as_array().unwrap().len(), 17);
+    assert_eq!(cat["tables"].as_array().unwrap().len(), 23);
     let search = run(&["catalog", "--search", "wmi manufacturer lookup"]);
     assert!(
         search["results"]
@@ -266,6 +292,23 @@ fn snapshot_parity_against_json_assets() {
     let dec = run(&["decode-lookups", "1HGCM82633A004352", "--snapshot", snap_s]);
     assert_eq!(dec["vin"], "1HGCM82633A004352");
     assert!(dec["note"].as_str().unwrap().contains("NOT a full decode"));
+    // full decode smoke (the differential gate is decode_parity.rs)
+    let full = run(&[
+        "decode",
+        "1HGCM82633A004352",
+        "--now",
+        "2026-12-11T00:00:00.000Z",
+        "--snapshot",
+        snap_s,
+    ]);
+    assert_eq!(full["manufacturerId"], "988");
+    let make = full["elements"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["elementId"] == 26)
+        .expect("Make element");
+    assert_eq!(make["value"], "HONDA");
 
     let _ = std::fs::remove_dir_all(&out);
 }
