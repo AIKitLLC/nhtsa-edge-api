@@ -1,0 +1,14 @@
+[package]
+name = "nhtsa-rulite"
+version = "0.1.0"
+edition = "2021"
+description = "Native rulite (rul-sqlite) snapshot of the NHTSA vPIC dataset: build_snapshot + CLI + agent catalog. Derived data only — the NHTSA monthly dump stays the source of truth."
+license = "MIT"
+
+[dependencies]
+rulite-store = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "e9fcc3611dc9a30f912f01b9b4f7c35fd384e137" }
+rulite-columns = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "e9fcc3611dc9a30f912f01b9b4f7c35fd384e137" }
+serde_json = "1"
+
+[profile.release]
+debug = false

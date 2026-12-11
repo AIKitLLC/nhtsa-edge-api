@@ -1,0 +1,751 @@
+{
+ "dataset": {
+  "name": "nhtsa-vpic",
+  "channel": "nhtsa",
+  "description": "NHTSA vPIC (vehicle) dataset as a native rulite snapshot: 17 flat tables, 3,505,716 rows, 31,630,023 live bytes (compressed columns) vs 143,330,807 bytes of bucketed JSON assets. Derived data only - the NHTSA monthly dump (this build: vPICList_lite_2026_11) stays the source of truth; rebuild with one command (see docs/RULITE.md).",
+  "source_dump": "vPICList_lite_2026_11",
+  "snapshot_format": "rulite-store compressed (.ccol), pinned rul-sqlite rev e9fcc3611dc9a30f912f01b9b4f7c35fd384e137",
+  "conventions": "ids are f64-encoded integers; text is dictionary + f64 codes; timestamps are epoch-millis f64 in changed_on_ms (-1 = null); SQL NULL text is '' plus the resolved_is_null flag where present.",
+  "limits": "Snapshot open loads all columns into RAM (3.2s, ~222 MB RSS measured) - rul-sqlite #111 (streaming/mmap) blocks in-Worker use. No point index: lookups are linear scans over dictionary codes (WMI 3.9-12.5us measured). spVinDecode pattern selection is NOT ported; the snapshot answers lookups, it does not decode."
+ },
+ "tables": [
+  {
+   "name": "makes",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "All vPIC makes (manufacturers' brands) by id.",
+   "why": "The catalog entry point: the /api/v1/makes endpoint and every make-scoped query start here.",
+   "what": {
+    "source": "JSON assets catalog/makes.json <- vPIC Make table",
+    "rows_dump_vPICList_lite_2026_11": 12426,
+    "columns": [
+     {
+      "name": "make_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "vPIC Make ID (e.g. 474 = Honda)"
+     },
+     {
+      "name": "name",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Make name, unique"
+     }
+    ]
+   },
+   "how": "CLI: nhtsa-rulite models <name|id> resolves the name here first. Join models.make_id = makes.make_id.",
+   "caveats": "Names are unique in the 2026_11 dump; match is exact, then case-insensitive."
+  },
+  {
+   "name": "models",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "All vPIC models grouped by make.",
+   "why": "Serves /api/v1/models?make= and the model side of catalog lookups.",
+   "what": {
+    "source": "JSON assets catalog/models/*.json (128 buckets by make id) <- vPIC Make_Model",
+    "rows_dump_vPICList_lite_2026_11": 32444,
+    "columns": [
+     {
+      "name": "make_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Owning make (FK to makes)"
+     },
+     {
+      "name": "model_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "vPIC Model ID"
+     },
+     {
+      "name": "name",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Model name (26,814 distinct over 32,444 rows)"
+     }
+    ]
+   },
+   "how": "Filter make_id, scan names. CLI: nhtsa-rulite models Honda -> 361 rows.",
+   "caveats": "Same model name can exist under several makes; always qualify by make_id."
+  },
+  {
+   "name": "wmi",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "One row per WMI (first 3 VIN chars): manufacturer, vehicle type, last change.",
+   "why": "THE decode entry point. spVinDecode starts every decode from the WMI record; error codes 2-5 derive from its children (valid_chars, wmi_checkdigit).",
+   "what": {
+    "source": "JSON assets wmi/*.json (1024 buckets, FNV-1a of WMI) <- vPIC WMI + Manufacturer + VehicleType",
+    "rows_dump_vPICList_lite_2026_11": 13048,
+    "columns": [
+     {
+      "name": "wmi",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "3-char World Manufacturer Identifier"
+     },
+     {
+      "name": "wmi_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "vPIC WMI record id"
+     },
+     {
+      "name": "manufacturer_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Manufacturer id"
+     },
+     {
+      "name": "manufacturer_name",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Manufacturer legal name"
+     },
+     {
+      "name": "vehicle_type_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Vehicle type id"
+     },
+     {
+      "name": "vehicle_type_name",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Vehicle type name"
+     },
+     {
+      "name": "changed_on_ms",
+      "type": "f64 (integer-valued)",
+      "meaning": "Source changedOn as epoch millis (NOT a dictionary: timestamps are near-unique)"
+     }
+    ]
+   },
+   "how": "CLI: nhtsa-rulite lookup-wmi 1HG. Join wmi_makes.wmi / wmi_schemas.wmi / valid_chars.wmi on the wmi text column (dictionary codes compare equal across tables only within the same snapshot build).",
+   "caveats": "changed_on_ms = -1 is the null sentinel."
+  },
+  {
+   "name": "wmi_makes",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Which makes each WMI can produce (WMI -> make links).",
+   "why": "A WMI is not 1:1 with a make; decode narrows candidates through this link table.",
+   "what": {
+    "source": "Flattened from WmiRecord.makes in wmi/*.json",
+    "rows_dump_vPICList_lite_2026_11": 14237,
+    "columns": [
+     {
+      "name": "wmi",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "WMI (FK to wmi)"
+     },
+     {
+      "name": "make_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Make id (FK to makes)"
+     },
+     {
+      "name": "make_name",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Make name denormalized for scan-free reads"
+     }
+    ]
+   },
+   "how": "Filter by wmi after lookup-wmi; make_name is denormalized so most reads never join makes.",
+   "caveats": "Denormalized name can drift from makes.name if a dump renames a make; makes is canonical."
+  },
+  {
+   "name": "wmi_schemas",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Decode schemas linked to each WMI, with their model-year ranges.",
+   "why": "Decode picks candidate schemas from this table before touching patterns; the year range is the first filter.",
+   "what": {
+    "source": "Flattened from WmiRecord.schemas in wmi/*.json",
+    "rows_dump_vPICList_lite_2026_11": 41885,
+    "columns": [
+     {
+      "name": "wmi",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "WMI (FK to wmi)"
+     },
+     {
+      "name": "schema_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Schema id (FK to patterns.schema_id)"
+     },
+     {
+      "name": "year_from",
+      "type": "f64 (integer-valued)",
+      "meaning": "First model year the schema applies to"
+     },
+     {
+      "name": "year_to",
+      "type": "f64 (integer-valued)",
+      "meaning": "Last model year the schema applies to"
+     }
+    ]
+   },
+   "how": "lookup-wmi returns these inline. Filter year_from <= year <= year_to with the year from vin_descriptors, then read patterns for the surviving schema_ids.",
+   "caveats": "Large WMIs have hundreds of schemas (1HG: 150+); never read patterns before this filter."
+  },
+  {
+   "name": "patterns",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "The decode pattern rows of every schema: the heart of vPIC. 76% of the snapshot's live bytes.",
+   "why": "A pattern says: when a VIN segment matches keys, element gets the value resolved from attribute_id/resolved. Selecting the winning patterns IS the decode (still done by src/vpic/decode-core.ts, not this snapshot).",
+   "what": {
+    "source": "JSON assets schema/*.json (4096 buckets) SchemaRecord.patterns <- vPIC Pattern + VehicleSpecPattern sources",
+    "rows_dump_vPICList_lite_2026_11": 1349305,
+    "columns": [
+     {
+      "name": "schema_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Owning schema"
+     },
+     {
+      "name": "pattern_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Pattern id within the dump"
+     },
+     {
+      "name": "keys",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Match keys for VIN segments (72,092 distinct)"
+     },
+     {
+      "name": "element_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Element the pattern sets (FK to elements)"
+     },
+     {
+      "name": "attribute_id",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Attribute id as text (113,301 distinct; stored text because the source mixes ids)"
+     },
+     {
+      "name": "resolved",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Resolved display value; meaningful only when resolved_is_null = 0"
+     },
+     {
+      "name": "resolved_is_null",
+      "type": "f64 (integer-valued)",
+      "meaning": "1 = source value was SQL NULL (sentinel flag)"
+     },
+     {
+      "name": "changed_on_ms",
+      "type": "f64 (integer-valued)",
+      "meaning": "changedOn epoch millis; decode uses it as the createdOn tie-breaker between competing patterns"
+     }
+    ]
+   },
+   "how": "Snapshot API: patterns_for_schema(schema_id). CLI: decode-lookups returns candidate schema ids; fetch their patterns, then apply decode-core selection (latest changed_on_ms wins ties). Content tuples (keys, element, attribute, resolved) repeat ~3x across schemas (449,033 distinct) - a future factoring target, not yet applied.",
+   "caveats": "No point index: patterns_for_schema is a linear scan (390us over 1.35M rows, measured). resolved='' with resolved_is_null=1 means NULL, not empty string."
+  },
+  {
+   "name": "model_makes",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Model -> makes mapping as stored inside schema buckets.",
+   "why": "Decode uses it to load the candidate model makes for a schema's models (loadModelMakes in decode.ts).",
+   "what": {
+    "source": "JSON assets schema/*.json modelMakes (bucket_id = schema bucket file number)",
+    "rows_dump_vPICList_lite_2026_11": 90874,
+    "columns": [
+     {
+      "name": "bucket_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Schema bucket the row came from (provenance, not a join key)"
+     },
+     {
+      "name": "model_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Model id"
+     },
+     {
+      "name": "make_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Make id"
+     },
+     {
+      "name": "make_name",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Make name denormalized"
+     }
+    ]
+   },
+   "how": "Filter by model_id once a pattern/spec step names a model; gives the makes that model can belong to.",
+   "caveats": "bucket_id is provenance only - do not join on it."
+  },
+  {
+   "name": "spec_values",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Vehicle-spec values: the resolved spec attributes per (schema, make, group, element).",
+   "why": "Second decode stage: after patterns, spec schemas fill the ~150 output fields with make-specific values.",
+   "what": {
+    "source": "JSON assets spec/*.json (256 buckets by make) SpecSchema.groups[].values",
+    "rows_dump_vPICList_lite_2026_11": 211620,
+    "columns": [
+     {
+      "name": "schema_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Spec schema id"
+     },
+     {
+      "name": "make_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Make the values apply to"
+     },
+     {
+      "name": "group_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Spec group id (FK to spec_keys)"
+     },
+     {
+      "name": "element_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Element set by this value"
+     },
+     {
+      "name": "attribute_id",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Attribute id as text"
+     },
+     {
+      "name": "resolved",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Resolved value; see resolved_is_null"
+     },
+     {
+      "name": "resolved_is_null",
+      "type": "f64 (integer-valued)",
+      "meaning": "1 = SQL NULL sentinel"
+     },
+     {
+      "name": "changed_on_ms",
+      "type": "f64 (integer-valued)",
+      "meaning": "changedOn epoch millis"
+     }
+    ]
+   },
+   "how": "Filter (schema_id, make_id) after spec_keys names the group; join element_id to elements for the output field name.",
+   "caveats": "Only 8,879 distinct resolved values - the dictionary does the heavy lifting here."
+  },
+  {
+   "name": "spec_keys",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "The key rows of each spec group: which element/attribute a group matches on.",
+   "why": "Groups are matched by their keys before their values (spec_values) are applied.",
+   "what": {
+    "source": "JSON assets spec/*.json SpecSchema.groups[].keys",
+    "rows_dump_vPICList_lite_2026_11": 21024,
+    "columns": [
+     {
+      "name": "schema_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Spec schema id"
+     },
+     {
+      "name": "group_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Group id within the schema"
+     },
+     {
+      "name": "element_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Key element"
+     },
+     {
+      "name": "attribute_id",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Key attribute id as text"
+     }
+    ]
+   },
+   "how": "Filter (schema_id, group_id); pair with spec_values on the same (schema_id, group_id).",
+   "caveats": ""
+  },
+  {
+   "name": "spec_models",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Which models each spec schema covers.",
+   "why": "Lets decode skip spec schemas that cannot apply to the decoded model.",
+   "what": {
+    "source": "JSON assets spec/*.json SpecSchema.modelIds",
+    "rows_dump_vPICList_lite_2026_11": 7505,
+    "columns": [
+     {
+      "name": "schema_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Spec schema id"
+     },
+     {
+      "name": "model_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Covered model id"
+     }
+    ]
+   },
+   "how": "Filter by model_id to find applicable spec schemas.",
+   "caveats": ""
+  },
+  {
+   "name": "spec_years",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Which model years each spec schema covers.",
+   "why": "Year filter for spec schemas, parallel to wmi_schemas year ranges.",
+   "what": {
+    "source": "JSON assets spec/*.json SpecSchema.years",
+    "rows_dump_vPICList_lite_2026_11": 12332,
+    "columns": [
+     {
+      "name": "schema_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Spec schema id"
+     },
+     {
+      "name": "year",
+      "type": "f64 (integer-valued)",
+      "meaning": "Covered model year"
+     }
+    ]
+   },
+   "how": "Filter by the descriptor year before reading spec_values.",
+   "caveats": ""
+  },
+  {
+   "name": "valid_chars",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Allowed characters per (WMI, model year, VIN position).",
+   "why": "Source of decode error codes 2-5: a VIN char outside the allowed set for its position/year is an error. 79.9% of the WMI JSON by bytes, only 1.74 MB in the snapshot (13,677 distinct char-sets repeat 123x).",
+   "what": {
+    "source": "Flattened from WmiRecord.validCharsByYear in wmi/*.json <- vPIC WmiYearValidChars",
+    "rows_dump_vPICList_lite_2026_11": 1677285,
+    "columns": [
+     {
+      "name": "wmi",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "WMI (FK to wmi)"
+     },
+     {
+      "name": "year",
+      "type": "f64 (integer-valued)",
+      "meaning": "Model year"
+     },
+     {
+      "name": "pos",
+      "type": "f64 (integer-valued)",
+      "meaning": "VIN position, 1-based"
+     },
+     {
+      "name": "chars",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Allowed character set for that position (dictionary-coded)"
+     }
+    ]
+   },
+   "how": "CLI: decode-lookups <VIN> returns these rows for the descriptor year with the VIN's actual char and ok flag per position.",
+   "caveats": "Char-SET dictionary is efficient; the per-WMI maps are near-unique (12,264 distinct / 13,048 WMIs) and cannot be factored further."
+  },
+  {
+   "name": "wmi_checkdigit",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Full VINs that are check-digit exceptions for their WMI.",
+   "why": "vPIC exempts specific VINs from the position-9 check-digit rule; decode consults this before raising error code 1.",
+   "what": {
+    "source": "Flattened from WmiRecord.checkDigitExceptions in wmi/*.json",
+    "rows_dump_vPICList_lite_2026_11": 18805,
+    "columns": [
+     {
+      "name": "wmi",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "WMI (FK to wmi)"
+     },
+     {
+      "name": "vin",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Full 17-char VIN that is excepted"
+     }
+    ]
+   },
+   "how": "Exact-match the full VIN; decode-lookups reports check_digit_exception.",
+   "caveats": ""
+  },
+  {
+   "name": "elements",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "The 161 vPIC elements (output fields): name, code, group, data type.",
+   "why": "Every pattern/spec value names an element_id; this table turns ids into the ~150 named fields of a decode result.",
+   "what": {
+    "source": "JSON assets core.json elements <- vPIC Element",
+    "rows_dump_vPICList_lite_2026_11": 161,
+    "columns": [
+     {
+      "name": "element_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Element id"
+     },
+     {
+      "name": "name",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Display name (e.g. 'Other Battery Info')"
+     },
+     {
+      "name": "code",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Field code (e.g. 'BatteryInfo') - the JSON key in API output"
+     },
+     {
+      "name": "group_name",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Element group (e.g. 'Mechanical/Battery')"
+     },
+     {
+      "name": "data_type",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Source data type as text"
+     }
+    ]
+   },
+   "how": "Join patterns.element_id / spec_values.element_id here to label results.",
+   "caveats": "Small enough to always read whole."
+  },
+  {
+   "name": "defaults",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Default element values per vehicle type, applied when no pattern sets the element.",
+   "why": "Decode fills unset elements from here (resolved through the same attribute machinery).",
+   "what": {
+    "source": "JSON assets core.json defaults <- vPIC DefaultValue",
+    "rows_dump_vPICList_lite_2026_11": 186,
+    "columns": [
+     {
+      "name": "element_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Element id"
+     },
+     {
+      "name": "vehicle_type_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Vehicle type id"
+     },
+     {
+      "name": "default_value",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Default attribute value (raw)"
+     },
+     {
+      "name": "resolved",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Resolved default value"
+     },
+     {
+      "name": "changed_on_ms",
+      "type": "f64 (integer-valued)",
+      "meaning": "changedOn epoch millis"
+     }
+    ]
+   },
+   "how": "Filter by vehicle_type_id from the wmi record after pattern selection leaves gaps.",
+   "caveats": ""
+  },
+  {
+   "name": "engine_patterns",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "Engine-model patterns keyed by model key string.",
+   "why": "Special-case pattern set decode applies for EngineModel elements, keyed differently from schema patterns.",
+   "what": {
+    "source": "JSON assets core.json engineModels (object keyed by model key)",
+    "rows_dump_vPICList_lite_2026_11": 2510,
+    "columns": [
+     {
+      "name": "model_key",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Engine model key"
+     },
+     {
+      "name": "element_id",
+      "type": "f64 (integer-valued)",
+      "meaning": "Element id"
+     },
+     {
+      "name": "attribute_id",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Attribute id as text"
+     },
+     {
+      "name": "resolved",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Resolved value"
+     },
+     {
+      "name": "changed_on_ms",
+      "type": "f64 (integer-valued)",
+      "meaning": "changedOn epoch millis"
+     }
+    ]
+   },
+   "how": "Look up by model_key when a decode step resolves engine elements.",
+   "caveats": "Separate from patterns because the source keys it by model, not schema."
+  },
+  {
+   "name": "vin_descriptors",
+   "channel": "nhtsa",
+   "kind": "table",
+   "description": "VIN descriptor -> model year. Only 69 rows: the descriptors NHTSA has explicitly resolved.",
+   "why": "The fastest year source in decode: fVinDescriptor pads the VIN with '*', masks position 9, takes 11 chars (14 when position 3 is '9'); an exact hit here fixes the model year, which then filters wmi_schemas and valid_chars.",
+   "what": {
+    "source": "JSON assets core.json vinDescriptors <- vPIC VinDescriptor",
+    "rows_dump_vPICList_lite_2026_11": 69,
+    "columns": [
+     {
+      "name": "descriptor",
+      "type": "text (dictionary + f64 codes)",
+      "meaning": "Descriptor string with '*' wildcards/mask"
+     },
+     {
+      "name": "year",
+      "type": "f64 (integer-valued)",
+      "meaning": "Model year for the descriptor"
+     }
+    ]
+   },
+   "how": "CLI: decode-lookups computes the descriptor and returns model_year_from_descriptor. A miss is normal (69 rows only) - fall back to the position-10 year-char logic in decode-core.",
+   "caveats": "Do not treat a miss as an error."
+  }
+ ],
+ "operations": [
+  {
+   "name": "lookup_wmi",
+   "channel": "nhtsa",
+   "description": "NHTSA channel: WMI (first 3 VIN chars) -> manufacturer record + makes + decode schema links of the vPIC rulite snapshot.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "wmi": {
+      "type": "string",
+      "description": "3-char WMI, e.g. '1HG'"
+     }
+    },
+    "required": [
+     "wmi"
+    ]
+   }
+  },
+  {
+   "name": "models_for_make",
+   "channel": "nhtsa",
+   "description": "NHTSA channel: make name or id -> the make's models in the vPIC rulite snapshot.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "make": {
+      "type": "string",
+      "description": "make name (exact, then case-insensitive) or numeric make id, e.g. 'Honda' or '474'"
+     }
+    },
+    "required": [
+     "make"
+    ]
+   }
+  },
+  {
+   "name": "decode_lookups",
+   "channel": "nhtsa",
+   "description": "NHTSA channel: the snapshot lookups a VIN decode needs - WMI record, descriptor model year, per-position valid chars, check-digit exception flag, candidate schema ids. NOT a full decode: pattern selection is not ported.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "vin": {
+      "type": "string",
+      "description": "full or partial VIN, e.g. '1HGCM82633A004352'"
+     }
+    },
+    "required": [
+     "vin"
+    ]
+   }
+  },
+  {
+   "name": "patterns_for_schema",
+   "channel": "nhtsa",
+   "description": "NHTSA channel: all pattern rows of one decode schema (the raw material of pattern selection).",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "schema_id": {
+      "type": "number",
+      "description": "schema id from lookup_wmi's schemas"
+     }
+    },
+    "required": [
+     "schema_id"
+    ]
+   }
+  }
+ ],
+ "examples": [
+  {
+   "search": {
+    "tool": "rulite.search",
+    "arguments": {
+     "query": "wmi manufacturer lookup"
+    }
+   },
+   "execute": {
+    "tool": "rulite.execute",
+    "arguments": {
+     "op": "lookup_wmi",
+     "arguments": {
+      "wmi": "1HG"
+     }
+    }
+   },
+   "cli": "nhtsa-rulite lookup-wmi 1HG",
+   "expect": "AMERICAN HONDA MOTOR CO., INC., make Honda (474), 150+ schema links"
+  },
+  {
+   "search": {
+    "tool": "rulite.search",
+    "arguments": {
+     "query": "models for a make"
+    }
+   },
+   "execute": {
+    "tool": "rulite.execute",
+    "arguments": {
+     "op": "models_for_make",
+     "arguments": {
+      "make": "Honda"
+     }
+    }
+   },
+   "cli": "nhtsa-rulite models Honda",
+   "expect": "make_id 474, 361 models"
+  },
+  {
+   "search": {
+    "tool": "rulite.search",
+    "arguments": {
+     "query": "valid chars model year decode lookups"
+    }
+   },
+   "execute": {
+    "tool": "rulite.execute",
+    "arguments": {
+     "op": "decode_lookups",
+     "arguments": {
+      "vin": "1HGCM82633A004352"
+     }
+    }
+   },
+   "cli": "nhtsa-rulite decode-lookups 1HGCM82633A004352",
+   "expect": "WMI record + descriptor + per-position valid-char checks + candidate schema ids (lookups only, not a decode)"
+  }
+ ],
+ "mcp_status": {
+  "registered": false,
+  "note": "rulite-mcp (rul-sqlite crates/mcp) currently serves an in-process generated demo snapshot (single table events, f64 only) and has NO loader for an external rulite-store snapshot, so these entries cannot be registered server-side yet. This manifest is written in the exact catalog-entry shape of crates/mcp/src/catalog.rs (name, channel, description, input_schema) so registration is a mechanical step once rul-sqlite adds store-backed snapshot loading to rulite-mcp. Until then the same search ranking is available offline via `nhtsa-rulite catalog --search <query>`."
+ }
+}
