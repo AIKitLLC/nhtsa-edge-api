@@ -15,3 +15,9 @@ python3 examples/decode_batch.py
 ```
 
 On Node.js 22.6 through 22.17, run `node --experimental-strip-types examples/decode-vin.ts` instead. The Python batch example does not retry HTTP errors.
+
+## Browser / on-device AI
+
+| Directory | What it does |
+| --- | --- |
+| `prompt-api-tools/` | Chrome Prompt API (Gemini Nano, on-device) calling the WASM VIN decoder through tools: availability check → tool declarations → session → structured suggestions. Runs against the live demo's engine and data; no API key, no server. See its README for WHY/WHAT/HOW. |
