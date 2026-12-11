@@ -7,6 +7,7 @@ import {
   extractLiveFields, diffFullFields, summarizeDiff,
 } from "./prompt-ai.js";
 import { createPersistence, manifestVersion } from "./persist.js";
+import { registerWebMCPTools } from "./webmcp.js";
 
 const $ = (id) => document.getElementById(id);
 const status = $("status"), prog = $("prog"), loaded = $("loaded");
@@ -377,10 +378,30 @@ async function initAI() {
       compareWithLive, // adds the compare_with_live tool (needs network)
     };
     ai = createPromptAI(engine);
+    // WebMCP: register the SAME tools the Prompt API uses — ai.tools
+    // is the array createPromptAI built, so the registered handlers
+    // are the identical objects — with the browser's agent surface:
+    // document.modelContext on current builds, navigator.modelContext
+    // on older ones. An AI agent in this browser can then call this
+    // page's tools directly. Pure progressive enhancement: no
+    // modelContext, no registration, nothing else changes.
+    const webmcp = await registerWebMCPTools(engine, { tools: ai.tools });
     const report = await ai.detect();
     const card = $("ai-card");
-    if (!report.prompt.present) return; // no Prompt API: card stays hidden
+    if (!report.prompt.present && !webmcp.available) return; // no agent surface at all: card stays hidden
     card.hidden = false;
+    $("ai-webmcp").textContent = webmcp.available
+      ? `WebMCP: available — ${webmcp.toolNames.length} tools registered ` +
+        `(${webmcp.surfaces.map((s) => `${s.surface}.modelContext: ${s.registered.length}/${webmcp.toolNames.length}`).join(" · ")}), ` +
+        `so an AI agent browsing in this browser can call this page's tools directly.`
+      : `WebMCP: not available in this browser (no document.modelContext / navigator.modelContext). ` +
+        `Agents can still use the Prompt API tools on this page, or the machine-readable manifest (footer: "For agents: tools.json").`;
+    if (!report.prompt.present) {
+      $("ai-status").textContent =
+        "The Chrome Prompt API is not present in this browser, so the on-device chat is off — " +
+        "but this page's tools are registered via WebMCP (above), and the decoder is unaffected.";
+      return;
+    }
     const fmt = (r) => !r.present ? "not present" : (r.availability ?? "present (availability unknown)");
     $("ai-apis").textContent =
       `Prompt API: ${fmt(report.prompt)} · Summarizer: ${fmt(report.summarizer)} · ` +
