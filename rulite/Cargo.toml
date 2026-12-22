@@ -6,8 +6,8 @@ description = "Native rulite (rul-sqlite) snapshot of the NHTSA vPIC dataset: bu
 license = "MIT"
 
 [dependencies]
-rulite-store = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "e9fcc3611dc9a30f912f01b9b4f7c35fd384e137" }
-rulite-columns = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "e9fcc3611dc9a30f912f01b9b4f7c35fd384e137" }
+rulite-store = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "293630e60b3916e67afa1016dd7211917a41c44c" }
+rulite-columns = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "293630e60b3916e67afa1016dd7211917a41c44c" }
 serde_json = "1"
 serde = { version = "1", features = ["derive"] }
 # decode port: pattern keys compile to regexes exactly like the TS

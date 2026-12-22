@@ -4,7 +4,7 @@
   "channel": "nhtsa",
   "description": "NHTSA vPIC (vehicle) dataset as a native rulite snapshot with a full offline VIN decoder: 23 flat tables, 3,998,006 rows, 32,964,129 live bytes (compressed columns) vs 143,330,807 bytes of bucketed JSON assets. Derived data only - the NHTSA monthly dump (this build: vPICList_lite_2026_11) stays the source of truth; rebuild with one command (see docs/RULITE.md).",
   "source_dump": "vPICList_lite_2026_11",
-  "snapshot_format": "rulite-store compressed (.ccol), pinned rul-sqlite rev e9fcc3611dc9a30f912f01b9b4f7c35fd384e137",
+  "snapshot_format": "rulite-store compressed (.ccol), pinned rul-sqlite rev 293630e60b3916e67afa1016dd7211917a41c44c",
   "conventions": "ids are f64-encoded integers; text is dictionary + f64 codes; timestamps are epoch-millis f64 in changed_on_ms (-1 = null); SQL NULL text is '' plus the resolved_is_null flag where present.",
   "limits": "Snapshot open loads all columns into RAM (~2-5s, ~275-370 MB RSS measured) - rul-sqlite #111 (streaming/mmap) blocks in-Worker use. Lookups run through the build-time ranges index (table 'ranges'): point/range lookups are O(1) block reads, no full scans on the decode path. spVinDecode IS ported (module decode in the crate; CLI `decode`): parity with the TypeScript decoder is gated field-by-field over the repo's 300-VIN golden fixture (rulite/tests/decode_parity.rs)."
  },
