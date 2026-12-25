@@ -60,6 +60,8 @@ export interface CoreAsset {
   readonly vinDescriptors: Readonly<Record<string, number>>;
   /** Asset bucket counts, so the runtime and the build agree on file names. */
   readonly buckets: { readonly wmi: number; readonly schema: number; readonly spec: number; readonly catalog: number };
+  /** Bundled vehicle type names from vpic.VehicleType. */
+  readonly vehicleTypes?: readonly string[];
 }
 
 /** vpic/stats.json: headline counts of the bundled data, shown on the landing page. */

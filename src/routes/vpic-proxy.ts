@@ -92,7 +92,7 @@ vpicProxyRouter.get("/vehicles/*", async (c) => {
     query.sort();
   }
   const catalog = await loadProxyCatalog(c.env.ASSETS);
-  if (!proxyInputOk(allowed.canonicalPath, query, catalog)) {
+  if (!proxyInputOk(allowed.canonicalPath, query, catalog, { lowercaseOther: true })) {
     return jsonError(c, 400, "INVALID_QUERY", "A query or path value is not an allowed format or a bundled catalog entry.");
   }
 

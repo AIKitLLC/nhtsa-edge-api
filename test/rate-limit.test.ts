@@ -64,7 +64,7 @@ describe("Rate limit", () => {
     expect(lim.limit).not.toHaveBeenCalled();
   });
 
-  it("fails closed with 503 when the binding is missing, unless the non-production opt-out is set", async () => {
+  it("fails closed with 503 when the binding is missing unless both ALLOW_NO_RATE_LIMIT=true and ENVIRONMENT=test", async () => {
     const missing = await call(`/api/v1/vin/${VIN}`, { ASSETS: testEnv().ASSETS });
     expect(missing.status).toBe(503);
     expect(missing.headers.get("Retry-After")).toBe("60");
@@ -72,9 +72,15 @@ describe("Rate limit", () => {
 
     expect((await call(`/api/v1/vin/${VIN}`, testEnv())).status).toBe(200);
 
-    const prod = await call(`/api/v1/vin/${VIN}`, { ...testEnv(), ENVIRONMENT: "production" });
-    expect(prod.status).toBe(503);
-    expect(prod.headers.get("Retry-After")).toBe("60");
+    for (const env of [
+      { ...testEnv(), ENVIRONMENT: undefined },
+      { ...testEnv(), ENVIRONMENT: "dev" },
+      { ...testEnv(), ENVIRONMENT: "production" },
+    ]) {
+      const blocked = await call(`/api/v1/vin/${VIN}`, env);
+      expect(blocked.status).toBe(503);
+      expect(blocked.headers.get("Retry-After")).toBe("60");
+    }
   });
 
   it("fails closed with 503 when the binding throws", async () => {

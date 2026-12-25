@@ -147,6 +147,10 @@ function main(): void {
       readTable(dataDir, "vindescriptor").map((r) => [r["descriptor"] ?? "", requireInt(r["modelyear"], "vindescriptor.modelyear")])
     ),
     buckets: BUCKETS,
+    vehicleTypes: [...(lookups.get("vehicletype") ?? new Map()).values()]
+      .map((name) => name.trim())
+      .filter((name) => name.length > 0)
+      .sort(),
   };
 
   rmSync(join(outDir, "vpic"), { recursive: true, force: true });
