@@ -1,4 +1,4 @@
-import { FullVinSchema, parseVin } from "./vin";
+import { FullVinSchema, VinQuerySchema, parseVin } from "./vin";
 
 /**
  * Allowlist for the /vehicles/* and /recalls/* proxies.
@@ -142,19 +142,26 @@ export function encodeUpstreamPath(canonicalPath: string): string {
 }
 
 const FORMATS: ReadonlySet<string> = new Set(["json", "xml", "csv"]);
+const UNITS: ReadonlySet<string> = new Set(["metric", "us"]);
 const YEAR_KEYS: ReadonlySet<string> = new Set(["year", "modelyear"]);
 const CAMPAIGN = /^\d{2}[A-Z]\d{6}$/;
 const PAGE = /^[1-9]\d{0,2}$/;
+const WMI = /^[A-Za-z0-9]{3}([A-Za-z0-9]{3})?$/;
+const MAKE_ID = /^\d{1,6}$/;
+const VIN_EXTENDED_ENDPOINTS: ReadonlySet<string> = new Set(["decodevinextended", "decodevinvaluesextended"]);
+const MAKE_ID_ENDPOINTS: ReadonlySet<string> = new Set(["getmodelsformakeid", "getvehicletypesformakeid"]);
 
 export interface CatalogNames {
   readonly makeByUpper: ReadonlyMap<string, string>;
   readonly variables: ReadonlySet<string>;
+  readonly vehicleTypes: ReadonlySet<string>;
 }
 
-/** Uppercased make names (value is the bundled spelling) and variable names plus element ids. */
+/** Uppercased make names (value is the bundled spelling), variable names/ids, and lowercased vehicle types. */
 export function catalogFrom(
   makes: readonly { readonly name: string }[],
-  elements: readonly { readonly id: number; readonly name: string }[]
+  elements: readonly { readonly id: number; readonly name: string }[],
+  vehicleTypeList: readonly string[] = []
 ): CatalogNames {
   const makeByUpper = new Map<string, string>();
   for (const make of makes) {
@@ -168,7 +175,12 @@ export function catalogFrom(
     if (name.length > 0) variables.add(name);
     variables.add(String(element.id));
   }
-  return { makeByUpper, variables };
+  const vehicleTypes = new Set<string>();
+  for (const vehicleType of vehicleTypeList) {
+    const normalized = vehicleType.trim().toLowerCase();
+    if (normalized.length > 0) vehicleTypes.add(normalized);
+  }
+  return { makeByUpper, variables, vehicleTypes };
 }
 
 function makeOk(value: string, catalog: CatalogNames): string | null {
@@ -183,7 +195,11 @@ function variableOk(value: string, catalog: CatalogNames): boolean {
   return catalog.variables.has(trimmed.toUpperCase());
 }
 
-/** Make and variable path segments, and a 4-digit modelyear pair, must match the bundled tables. */
+function vehicleTypeOk(value: string, catalog: CatalogNames): boolean {
+  return catalog.vehicleTypes.has(value.trim().toLowerCase());
+}
+
+/** Path segments (VINs, WMIs, makes, makeIds, variables, vehicle types, and model years) must match expected schemas/tables. */
 function pathValuesOk(canonicalPath: string, catalog: CatalogNames): boolean {
   const parts = canonicalPath.split("/").filter((part) => part.length > 0);
   const endpoint = parts[1];
@@ -192,7 +208,19 @@ function pathValuesOk(canonicalPath: string, catalog: CatalogNames): boolean {
     return false;
   }
   if (parts[0] !== "vehicles" || !endpoint) return true;
+  if (VIN_EXTENDED_ENDPOINTS.has(endpoint) && rest[0] && !parseVin(rest[0], VinQuerySchema).ok) {
+    return false;
+  }
+  if (endpoint === "decodewmi" && rest[0] && !WMI.test(rest[0])) {
+    return false;
+  }
   if ((endpoint === "getmodelsformake" || endpoint === "getvehicletypesformake") && rest[0] && !makeOk(rest[0], catalog)) {
+    return false;
+  }
+  if (MAKE_ID_ENDPOINTS.has(endpoint) && rest[0] && !MAKE_ID.test(rest[0])) {
+    return false;
+  }
+  if (endpoint === "getmakesforvehicletype" && rest[0] && !vehicleTypeOk(rest[0], catalog)) {
     return false;
   }
   if (endpoint === "getvehiclevariablevalueslist" && rest[0] && !variableOk(rest[0], catalog)) return false;
@@ -202,17 +230,29 @@ function pathValuesOk(canonicalPath: string, catalog: CatalogNames): boolean {
       const value = rest[i + 1];
       if (!key || value === undefined) return false;
       if (key === "make" && !makeOk(value, catalog)) return false;
+      if (key === "makeid" && !MAKE_ID.test(value)) return false;
       if (key === "modelyear" && !/^\d{4}$/.test(value)) return false;
+      if (key === "vehicletype" && !vehicleTypeOk(value, catalog)) return false;
     }
   }
   return true;
+}
+
+export interface ProxyNormalizeOptions {
+  /** Lowercase freeform/case-insensitive vPIC query values (e.g. model, manufacturer) so variants share a cache entry. */
+  readonly lowercaseOther?: boolean;
 }
 
 /**
  * Rejects query values that would mint a cache entry per byte of junk, then writes the
  * canonical spelling back so case variants share one entry. Returns false before any upstream call.
  */
-export function normalizeProxyQuery(query: URLSearchParams, catalog: CatalogNames): boolean {
+export function normalizeProxyQuery(
+  query: URLSearchParams,
+  catalog: CatalogNames,
+  options: ProxyNormalizeOptions = {}
+): boolean {
+  const { lowercaseOther = false } = options;
   for (const [key, value] of [...query.entries()]) {
     if (value.length > MAX_QUERY_VALUE_LENGTH) return false;
     if (/[\u0000-\u001F\u007F]/.test(value)) return false;
@@ -221,6 +261,10 @@ export function normalizeProxyQuery(query: URLSearchParams, catalog: CatalogName
       const format = value.toLowerCase();
       if (!FORMATS.has(format)) return false;
       query.set(key, format);
+    } else if (name === "units") {
+      const units = value.trim().toLowerCase();
+      if (!UNITS.has(units)) return false;
+      query.set(key, units);
     } else if (YEAR_KEYS.has(name)) {
       if (!/^\d{4}$/.test(value)) return false;
     } else if (name === "page") {
@@ -237,14 +281,25 @@ export function normalizeProxyQuery(query: URLSearchParams, catalog: CatalogName
       const canonical = makeOk(value, catalog);
       if (!canonical) return false;
       query.set(key, canonical);
-    } else if (name === "variable" && !variableOk(value, catalog)) {
-      return false;
+    } else if (name === "vehicletype") {
+      if (!vehicleTypeOk(value, catalog)) return false;
+      query.set(key, value.trim().toLowerCase());
+    } else if (name === "variable") {
+      if (!variableOk(value, catalog)) return false;
+      if (lowercaseOther) query.set(key, value.trim().toLowerCase());
+    } else if (lowercaseOther) {
+      query.set(key, value.trim().toLowerCase());
     }
   }
   return true;
 }
 
 /** Path catalog check plus query normalization. Mutates `query` when the values are valid. */
-export function proxyInputOk(canonicalPath: string, query: URLSearchParams, catalog: CatalogNames): boolean {
-  return pathValuesOk(canonicalPath, catalog) && normalizeProxyQuery(query, catalog);
+export function proxyInputOk(
+  canonicalPath: string,
+  query: URLSearchParams,
+  catalog: CatalogNames,
+  options?: ProxyNormalizeOptions
+): boolean {
+  return pathValuesOk(canonicalPath, catalog) && normalizeProxyQuery(query, catalog, options);
 }

@@ -121,7 +121,7 @@ describe("Upstream proxy mechanics (non-decode vPIC endpoints, recalls)", () => 
 
     expect(seen[0]?.url).toContain("vpic.nhtsa.dot.gov");
     expect(seen[0]?.header).toBeNull();
-    expect(seen[1]?.url).toBe("https://api.nhtsa.gov/recalls/recallsByVehicle?make=Honda&model=accord&modelYear=2015");
+    expect(seen[1]?.url).toBe("https://api.nhtsa.gov/recalls/recallsByVehicle?make=Honda&model=Accord&modelYear=2015");
     expect(seen[1]?.header).toBe(key);
     for (const call of seen) expect(call.url).not.toContain(key);
   });
@@ -138,10 +138,22 @@ describe("Upstream proxy mechanics (non-decode vPIC endpoints, recalls)", () => 
       "/vehicles/GetAllMakes?modelyear=201",
       "/vehicles/GetAllMakes?page=0",
       "/vehicles/GetAllMakes?page=1000",
+      "/vehicles/GetAllMakes?units=kelvin",
+      "/vehicles/GetAllMakes?vehicleType=Spaceship",
+      "/vehicles/DecodeVinValuesExtended/ab",
+      "/vehicles/DecodeVinExtended/bad-vin",
+      "/vehicles/DecodeWMI/AB",
+      "/vehicles/DecodeWMI/1HGCM826",
+      "/vehicles/GetModelsForMakeId/abc",
+      "/vehicles/GetModelsForMakeId/1234567",
       "/vehicles/GetModelsForMake/NotARealMakeZZ",
       "/vehicles/GetVehicleVariableValuesList/NotARealVariable",
+      "/vehicles/GetMakesForVehicleType/Hovercraft",
       "/vehicles/GetModelsForMakeYear/make/honda/modelyear/20",
+      "/vehicles/GetModelsForMakeYear/make/honda/vehicletype/Hovercraft",
+      "/vehicles/GetModelsForMakeIdYear/makeid/abc/modelyear/2020",
       "/recalls/recallsByVehicle?make=not-a-real-make-zz",
+      "/recalls/recallsByVehicle?make=Honda&model=NotARealModelZZ",
       "/recalls/recallsByVehicle?make=Honda&campaignNumber=nope",
       "/recalls/recallsByVehicle?vin=1HGCM82633A00435",
       "/recalls/recallsByVehicle?vin=1HGCM82633A00435*",
@@ -153,6 +165,20 @@ describe("Upstream proxy mechanics (non-decode vPIC endpoints, recalls)", () => 
       expect(((await res.json()) as { error: { code: string } }).error.code, path).toBe("INVALID_QUERY");
     }
     expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("normalizes vPIC units/other query values and uppercases recalls model without make", async () => {
+    const seen: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      seen.push(typeof input === "string" ? input : (input as Request).url);
+      return new Response(JSON.stringify({ Count: 0, Results: [] }), { status: 200 });
+    });
+
+    expect((await request("/vehicles/GetMakesForVehicleType/Passenger%20Car?units=METRIC&manufacturer=Honda%20Motor")).status).toBe(200);
+    expect(seen[0]).toBe("https://vpic.nhtsa.dot.gov/api/vehicles/getmakesforvehicletype/passenger%20car?format=json&manufacturer=honda+motor&units=metric");
+
+    expect((await request("/recalls/recallsByVehicle?model=accord")).status).toBe(200);
+    expect(seen[1]).toBe("https://api.nhtsa.gov/recalls/recallsByVehicle?model=ACCORD");
   });
 
   it("rejects an oversized query value without calling upstream", async () => {

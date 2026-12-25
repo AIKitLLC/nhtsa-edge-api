@@ -18,7 +18,7 @@ function isRapidPath(path: string): boolean {
  * Fail closed: HTTP 503, not 429, when the binding is missing or throws. The client is not over
  * the limit, but unlimited traffic must not reach NHTSA or the data.gov quota. Retry-After tells
  * the client to back off. 429 stays reserved for a real limit.
- * The only bypass is ALLOW_NO_RATE_LIMIT=true while ENVIRONMENT is not production (tests).
+ * The only bypass is ALLOW_NO_RATE_LIMIT=true while ENVIRONMENT is "test".
  * Limits are enforced per Cloudflare location.
  */
 function unavailable(c: Context<{ Bindings: Env }>): Response {
@@ -41,7 +41,7 @@ export const rateLimitMiddleware = (): MiddlewareHandler<{ Bindings: Env }> => {
     if (c.req.method === "OPTIONS" || UNLIMITED_PATHS.has(c.req.path) || isRapidPath(c.req.path)) return next();
 
     const limiter = c.env?.RATE_LIMITER;
-    const allowMissing = c.env?.ALLOW_NO_RATE_LIMIT === "true" && c.env?.ENVIRONMENT !== "production";
+    const allowMissing = c.env?.ALLOW_NO_RATE_LIMIT === "true" && c.env?.ENVIRONMENT === "test";
     if (!limiter) {
       if (allowMissing) return next();
       return unavailable(c);
