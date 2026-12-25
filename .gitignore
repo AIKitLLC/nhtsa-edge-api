@@ -16,3 +16,6 @@ vPICList_*.zip
 # rulite snapshot build artifacts (see docs/RULITE.md)
 rulite/snapshot/
 rulite/target/
+
+# Cache of scripts/build-us-gov-catalog.py (harvest and URL checks)
+.cache/
