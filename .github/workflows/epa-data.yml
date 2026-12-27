@@ -29,16 +29,34 @@ jobs:
       - uses: oven-sh/setup-bun@v2
 
       - name: Download vehicles.csv
+        id: download
         run: |
           mkdir -p "$RUNNER_TEMP/epa"
-          curl -fsSL -m 300 -A "ai-kit-data (+https://github.com/AIKitLLC/nhtsa-edge-api)" \
-            -D "$RUNNER_TEMP/epa/headers.txt" -o "$RUNNER_TEMP/epa/vehicles.csv.zip" \
-            https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip
+          HTTP_CODE=$(curl -sSL -m 300 --retry 3 --retry-delay 10 \
+            -A "ai-kit-data (+https://github.com/AIKitLLC/nhtsa-edge-api)" \
+            -D "$RUNNER_TEMP/epa/headers.txt" \
+            -o "$RUNNER_TEMP/epa/vehicles.csv.zip" \
+            -w '%{http_code}' \
+            https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip || echo "000")
+          if [[ "$HTTP_CODE" == "502" || "$HTTP_CODE" == "503" || "$HTTP_CODE" == "504" || "$HTTP_CODE" == "000" ]]; then
+            KEPT_DATE=$(node -p 'require("./data/epa/manifest.json").sourceDate')
+            KEPT_ROWS=$(node -p 'require("./data/epa/manifest.json").rows')
+            echo "::warning title=FuelEconomy.gov unavailable (HTTP ${HTTP_CODE})::Upstream maintenance or transient outage; keeping committed data/epa snapshot (${KEPT_DATE}, ${KEPT_ROWS} vehicles)."
+            echo "FuelEconomy.gov returned HTTP ${HTTP_CODE} (upstream maintenance/outage); kept committed \`data/epa\` snapshot (\`${KEPT_DATE}\`, ${KEPT_ROWS} vehicles)." >> "$GITHUB_STEP_SUMMARY"
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$HTTP_CODE" != "200" ]]; then
+            echo "::error::Unexpected HTTP ${HTTP_CODE} from fueleconomy.gov"
+            exit 1
+          fi
           unzip -oq "$RUNNER_TEMP/epa/vehicles.csv.zip" vehicles.csv -d "$RUNNER_TEMP/epa"
           LM=$(grep -i '^last-modified:' "$RUNNER_TEMP/epa/headers.txt" | tail -1 | cut -d' ' -f2- | tr -d '\r')
           echo "SOURCE_DATE=$(date -u -d "$LM" +%F)" >> "$GITHUB_ENV"
+          echo "available=true" >> "$GITHUB_OUTPUT"
 
       - name: Ingest into data/epa
+        if: steps.download.outputs.available == 'true'
         run: |
           PREVIOUS=$(node -p 'try { require("./data/epa/manifest.json").rows } catch { 0 }')
           bun scripts/epa/ingest.ts --csv="$RUNNER_TEMP/epa/vehicles.csv" --source-date="$SOURCE_DATE"
@@ -50,6 +68,7 @@ jobs:
           fi
 
       - name: Commit the change
+        if: steps.download.outputs.available == 'true'
         run: |
           if [[ -z "$(git status --porcelain data/epa)" ]]; then
             echo "data/epa is up to date (source $SOURCE_DATE)" >> "$GITHUB_STEP_SUMMARY"
