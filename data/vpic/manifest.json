@@ -1,6 +1,6 @@
 {
-  "dumpVersion": "vPICList_lite_2026_11",
-  "source": "https://vpic.nhtsa.dot.gov/downloads/vPICList_lite_2026_11.plain.zip",
+  "dumpVersion": "vPICList_lite_2026_12",
+  "source": "https://vpic.nhtsa.dot.gov/downloads/vPICList_lite_2026_12.plain.zip",
   "tables": {
     "abs": {
       "rows": 3,
@@ -411,66 +411,66 @@
       }
     },
     "make": {
-      "rows": 12426,
+      "rows": 12469,
       "files": {
-        "make.tsv": "68937610db1d4c9033b54ada7808b4296f162926c5cecc72a6ac27b37ed3b61d"
+        "make.tsv": "7e141849023ed08c97eb5f0998d67475d7fd7fc1d831305c33852207b2b2ea2c"
       }
     },
     "model": {
-      "rows": 32444,
+      "rows": 32645,
       "files": {
-        "model.tsv": "c638d36727d14c71b413fa27dfc0b6a2594a1e0e2fb3942c6636496824e95e28"
+        "model.tsv": "1b3a0517f9b5ab139a4c4ebd230de02ed819d0b67fcc09f8735e9b6e07f59c96"
       }
     },
     "manufacturer": {
-      "rows": 23203,
+      "rows": 23286,
       "files": {
-        "manufacturer.tsv": "583516b0a5a0d5cc49fb439880535343b7adbe98954869c9539f87fe9616066c"
+        "manufacturer.tsv": "ef06b734aa1f55300e11aa760ed9b6c01ffccf72a08921961fc9648ab8442f60"
       }
     },
     "wmi": {
-      "rows": 13048,
+      "rows": 13074,
       "files": {
-        "wmi.tsv": "d6c56ad833117164812116cc5f3745b9118d67378ee4e4479a63abe4b56ebd94"
+        "wmi.tsv": "6b7b28c3054651b99b190a760cc9ca11021e37c7a589c39dd4a8dabe3cdae698"
       }
     },
     "wmi_make": {
-      "rows": 14237,
+      "rows": 14287,
       "files": {
-        "wmi_make.tsv": "3111c97db0827766047efffcb888fd8d47762fcbf6b3718b598520c69ecc7211"
+        "wmi_make.tsv": "dd42a3939f4c9b4df278c998722d2c125523dcc4968cd7267fe030f8b21f9b40"
       }
     },
     "wmi_vinschema": {
-      "rows": 41885,
+      "rows": 41959,
       "files": {
-        "wmi_vinschema.tsv": "62122a507f04f059d0be73f647f7c5d10735ed637861cf932d366d54e92f7023"
+        "wmi_vinschema.tsv": "a178f1df1ec0da54d8a94043eeabf8a3cf162a15e8f234713e5ed16ed2cc90dc"
       }
     },
     "vinschema": {
-      "rows": 25374,
+      "rows": 25447,
       "files": {
-        "vinschema.tsv": "25a87c3b17dc3e0fee33799e93c399bf437b3f09d2e36f15b00148001aeb9f7c"
+        "vinschema.tsv": "339609794933e38784082a7b6d37e96a58ecd730ffb8dfafc083e04312f101b7"
       }
     },
     "pattern": {
-      "rows": 1685489,
+      "rows": 1690007,
       "files": {
-        "pattern/00.tsv": "9f1cfddacb4777ec42e663f4378c84f85acdb9d581d71bff61db5f7447cfffb6",
-        "pattern/01.tsv": "b112c8c17dccc69426362bcd2ae724fe208a6b4a28a68d267703b2da098caa82",
-        "pattern/02.tsv": "8eff22c0b8472e1c81dd942474afd0c003fd1cecb3deb4948b8c9f85b50e3ed7",
-        "pattern/03.tsv": "8530ec438a1402f14c895765d3ea5910d8c3eedae147cadd342e72e1398b9d23",
-        "pattern/04.tsv": "34bec74c1d1c6a1ba4008ca8c041ebd927a39ba8b9f924345e8e48c0c9d03d35",
-        "pattern/05.tsv": "bd4ad7063762677565e23a4d17861d4663d6860992b28c061a4ec5a1cf05ed5a",
-        "pattern/06.tsv": "5c8b6a853a77ae37a78ed8667a27c8261bd08430050d9e72aa7bca34c3c1b86d",
-        "pattern/07.tsv": "a67b9e09aa3da4e857f4bd62836449878712cc508b361a28f06cd05f1b6ef51f",
-        "pattern/08.tsv": "34c20c853df796b49a7dbcc66efed7ddfc60dc842345cda587d66cd180b25191",
-        "pattern/09.tsv": "5aeb9eaae40861fbd8f45939e55232eafc574333827e780d0c05a005369f3a83",
-        "pattern/10.tsv": "9a59c33808fbaf4785e5fe46de1942f62a76192d6bfb6b412aa4e0447b992393",
-        "pattern/11.tsv": "e2e80f2f6f5709c543548cafe644030da1dbb2a2823adef21478b75e572e5f05",
-        "pattern/12.tsv": "1a84f3dadd5f77b4860bc0a8861a4658c5c0004b807cca80a2287d5ccede16bc",
-        "pattern/13.tsv": "5a0b6764d9a512f8180979e82f79ff27d9f2687a1ef6f17486b6c3f9f3775384",
-        "pattern/14.tsv": "b78f13d59ace3525d6834fbfa40f9bab1dc735d250a2d0597e9a4b07aca714f9",
-        "pattern/15.tsv": "0abcc5f3e8b77e78d98e526cc501538318268d5bc992eb5286e3a2c3f993523c"
+        "pattern/00.tsv": "b0fba9353e9e05eac98bc2187cfa554ac7e22a8aa0029eea4a20e296c7fd93ec",
+        "pattern/01.tsv": "7715373c91711bdfef6f70066d82dc852696b3f787fa7e44c093fc8c6bec24f4",
+        "pattern/02.tsv": "18923ea043ebb688099e2ed818946c486810885f7e7118c15df823d7ad746caa",
+        "pattern/03.tsv": "aee6aa3934a1b9ade79012543639076eca0d05ef8418ff53eeee330cd4379b86",
+        "pattern/04.tsv": "de84a8aa7b02d365bff89680fc797c25750c68bc558f73de84bb95b7b504f787",
+        "pattern/05.tsv": "52e5f08a92aa8fa469fbf6f4cd43156155b6ec385d0512aa7f5da2ff119bb35f",
+        "pattern/06.tsv": "97f2e743e77416bd9bda25ff2a4f9cfacf3f38f55667897853eec6e65b3c3c3b",
+        "pattern/07.tsv": "123846d896c566d21c308b95348d98b0b17b5378191bc67714e7ccbb8cb96551",
+        "pattern/08.tsv": "c4962550b919bbbf560b25872542d2d49e528a37b7da643e29c52cc4f5fba7c3",
+        "pattern/09.tsv": "7f8abd26ce6fb0040069326789f5d117e2d0a6ab72ccb517f40ebff36ef5bdad",
+        "pattern/10.tsv": "3e1c860525710cd5cb05c5184aa8a2fa1dffb2d193959f747462fef22faf8d74",
+        "pattern/11.tsv": "8dc2fb82f11a4f0c23de373f060882d920ccc0ba37f85e86a4850597ac1daa1a",
+        "pattern/12.tsv": "6b40afe222e9f090a8ac790a473a460f4c0a113366596ad1733a3789da043393",
+        "pattern/13.tsv": "058ec7d0f42b65d5417dcf894871c6534d1c728529494cd311054a2bed4a5c8d",
+        "pattern/14.tsv": "3bc99906e67ba793361c31b7fedf60d60bc86f150b92b5de35e97f7449a70369",
+        "pattern/15.tsv": "c12d86b9cff4b249fd643ac569fd1ddcde39fb8754dbe37a1fe1bd8a110c3f5f"
       }
     },
     "element": {
@@ -480,9 +480,9 @@
       }
     },
     "make_model": {
-      "rows": 32444,
+      "rows": 32645,
       "files": {
-        "make_model.tsv": "d4e83b0bc531269b82b06bb6a7fd08958da84c597fc574999878c933bcf3e774"
+        "make_model.tsv": "eabcd5f75c22d171c80d48c10bc834e576c469ca2d565e441ed6d1cd1ed19c56"
       }
     },
     "enginemodel": {
@@ -528,45 +528,45 @@
       }
     },
     "vehiclespecschema": {
-      "rows": 6639,
+      "rows": 6657,
       "files": {
-        "vehiclespecschema.tsv": "4c2c8256645fbec4dcda2e7a82709d3514f587659bfccf64525d88c2019eba4d"
+        "vehiclespecschema.tsv": "60fc4d399613d2fee45cc0a4c7a1cf8c18abd19a23bcc4c2b98602313d5e7630"
       }
     },
     "vspecschemapattern": {
-      "rows": 17774,
+      "rows": 17793,
       "files": {
-        "vspecschemapattern.tsv": "df23616d25767cbeb6815d0c2d644d180e4fcbbed82b7f1875eea20b25a8c8b0"
+        "vspecschemapattern.tsv": "12398efd4d4989f3c702838ce2675bb734976dadd7a8d5d66bad04fec9098d77"
       }
     },
     "vehiclespecpattern": {
-      "rows": 232703,
+      "rows": 232838,
       "files": {
-        "vehiclespecpattern.tsv": "b304abf6ceb43d652a990ccd7ab1dbe510afaba3cb869263a99354508ff1b57e"
+        "vehiclespecpattern.tsv": "0b57c9c91fdc274af7488e7ee45b8b61a4691ea68b5aafee54e33412601dc709"
       }
     },
     "vehiclespecschema_model": {
-      "rows": 7531,
+      "rows": 7550,
       "files": {
-        "vehiclespecschema_model.tsv": "b4b2e214da5425327434c2c2f4121c2eff3bd4c226875e60c6a2e753183f6e9a"
+        "vehiclespecschema_model.tsv": "d6b017f0811da4ec41be243485f89b0a35c583ebe122c0d56fd9baf4fd343b57"
       }
     },
     "vehiclespecschema_year": {
-      "rows": 12367,
+      "rows": 12385,
       "files": {
-        "vehiclespecschema_year.tsv": "ad363f88887f76a571879c3532c664507fe16e8204001491cf071bba82a985ea"
+        "vehiclespecschema_year.tsv": "ce0b02c5ade0d869b0088021a3938bc54f9e81f49a2e2bf831ea2728dc5789ad"
       }
     },
     "wmiyearvalidchars": {
-      "rows": 241290,
+      "rows": 241284,
       "files": {
         "wmiyearvalidchars/00.tsv": "c949934fd05f93e5cbb2c537ac266dd6387161c175c542eb0574aa54ab7a7427",
-        "wmiyearvalidchars/01.tsv": "5476d0399322f1475a11d0518e0326e1223f7c0fa1c60dcba0474b00f0ba55f5",
-        "wmiyearvalidchars/02.tsv": "c3904a1a386937689b6b4beb421abebe57ca216336aab3287d3cfd08214e21e7",
-        "wmiyearvalidchars/03.tsv": "a31710bb6d4b6a2ba98dc40c153f3b929d1e3e5e7c3b9fdd5e74b89fba614b09",
-        "wmiyearvalidchars/04.tsv": "9aaf3b75f0428c1ac9ad56ce3c1d3fe5d2e4ce0d3ccd7035a41f3856dc333beb",
-        "wmiyearvalidchars/05.tsv": "acd685f0aabef24ff5f1339c9f9562334a4b5d9ab5522a50bbf90777c30e6b84",
-        "wmiyearvalidchars/06.tsv": "4ac2800fe01e03bdd89d1899123f0208c42dffc1a098b8d2acd76f3b79de6662",
+        "wmiyearvalidchars/01.tsv": "53e6492c293137d0d6aabd9879197a2a188a613c5e167643be64260ada9e15c1",
+        "wmiyearvalidchars/02.tsv": "292730b6207f7563571df96e74c2e0e91e855fcbd04a1924280bd460141dd2dd",
+        "wmiyearvalidchars/03.tsv": "b5133774b76bdfbf898de1f8aed10f7b93eaa09154d2919e007a78c8718e9017",
+        "wmiyearvalidchars/04.tsv": "fabf2c7a77e8b971fb03650baf7678ce85bf06d53d16f0f752c3f74d3946a45f",
+        "wmiyearvalidchars/05.tsv": "2bdcaf0adf0fc165a0c5703ee328bbddf4aead2978c9df312a492e1ba57c3706",
+        "wmiyearvalidchars/06.tsv": "b77fafdf22aca113ac5364c449bce1fd7565599fad96a8719580a5a6f4937cca",
         "wmiyearvalidchars/07.tsv": "b589d9863567917fea3ef5e14cdc9bde96c7bb6077344ef203b19a2bad761727"
       }
     }

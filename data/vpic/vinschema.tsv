@@ -4003,7 +4003,7 @@
 6917	MYCO Trailers Schema for 1M9817 - 2007	f
 6918	R & D Baker Trailers Schema for 1R9683 (2008 - 2010)	f
 6919	NINGBO SANJIANG DYKON MOTORCYCLE CO., LTD. Schema for LYH	\N
-6920	Neal Manufacturing Schema for 4A0 - 2010	f
+6920	Neal Manufacturing Schema for 4A0 (2010-2013)	f
 6921	R & H Specialties Schema for 1R9562 - 2005	\N
 6922	Nationwide Trailer and Equipment Sales Schema for 1N9283 - 2008	f
 6923	Patriot Motorcycles DBA ATK schema for 4MA (2009-2010)	\N
@@ -4016,7 +4016,7 @@
 6930	Chrysler/Dodge/Eagle Passenger Car Restraint,BodyType,Plant,Engine Schema - (1996-1999)	\N
 6931	Dodge/chrysler Passenger Car Schema for 4B3/JB3 - (1996)	\N
 6933	PCI Manufacturing schema for 56C (2012)	f
-6934	PCI Manufacturing schema for 56C (2013)	f
+6934	PCI Manufacturing schema for 56C (2013-2016)	f
 6935	Eagle Talon Schema for 4E3 - (1996-1998)	\N
 6936	Pro-One Schema for 1P9336 - 2005	\N
 6937	Peak Industries schema for 1P9727 (2014)	\N
@@ -4084,7 +4084,7 @@
 7005	MONACO RV, LLC (formerly NAVISTAR RV, LLC) Schema for 51U (2009)	f
 7006	Peersouth schema for 1P9746 (2014)	\N
 7007	Hine's Corp Trailer Schema for 1H9676 - 2014	f
-7008	MONACO RV, LLC (formerly NAVISTAR RV, LLC) Schema for 51V (2009)	f
+7008	MONACO RV, LLC (formerly NAVISTAR RV, LLC) Schema for 51V (2009-2014)	f
 7009	MONACO RV, LLC (formerly NAVISTAR RV, LLC) Schema for 51X (2009)	f
 7010	 Pelletier Manufacturing schema for 1P9663 (2011)	f
 7011	Qingqi Group Motorcycle Company Schema for LAE - (2008-2012)	\N
@@ -4152,7 +4152,7 @@
 7077	R Way Trailer Schema for 1R9593 - 2006	f
 7078	Salty's Manufacturing Ltd Trailer Schema for 4S9084	f
 7079	R Way Trailer Schema for 1R9593 - 2007	f
-7080	Salty's Manufacturing Ltd Trailer Schema for 4S9084 for 2007	f
+7080	Salty's Manufacturing Ltd Trailer Schema for 4S9084 (2007-2011)	f
 7081	R & D Baker Trailers Schema for 1R9683 (2011 - 2012)	f
 7082	R & D Baker Trailers Schema for 1R9683 - 2013	f
 7083	HJV Trailers LLC Trailer Schema for 1H9607 - 2011	\N
@@ -4207,14 +4207,14 @@
 7145	Rainbow Trailers Inc Schema for 2R9625 - 2009	f
 7146	Pitbull Fabrication schema for 1P9717 (2013)	f
 7147	Holland Equipment Company Trailer Schema for 1H9656 - 2013	f
-7148	Reid's Trailer Schema for 1R9610 (2006- )	f
+7148	Reid's Trailer Schema for 1R9610 (2006-2008)	f
 7149	Reilley Welding Schema for 1R9629 (2007)	\N
 7150	Reinke Manufacturing Company, Inc. Trailer Schema for 4C6 (2007- )	f
 7151	Holland Moving and Rigging Supplies Trailer Schema for 1H9651 - 2014	f
 7152	Reliance Trailer Schema for 1R9704 (2000-2015)	f
 7153	Pitt's &Spitt's schema for 1P9521 (2009)	\N
 7154	Remolques Di-Kar Schema for 3H9008 (2007)	f
-7155	Holmes Enterprises, Inc. Trailer Schema for 5LV - 2009	f
+7155	Holmes Enterprises, Inc. Trailer Schema for 5LV (2009-2025)	f
 7156	Remolques Enmar Schema for 3E9030 (2006)	f
 7157	Renegade Motorcycles Schema for 1R9573 (2006)	\N
 7158	Rainier Truck and Chassis Schema for 58W (2014-2017)	\N
@@ -4231,13 +4231,13 @@
 7169	Rice Trailer Schema for 1R9558 (2005-2006)	\N
 7170	RallyTime Trailers Schema for 1R9586 - 2006	\N
 7171	Ram Transcorp Schema for 1R9705 - 2011	\N
-7172	SnowBear Limited Trailer Schema for 2SW - 2005	\N
+7172	SnowBear Limited Trailer Schema for 2SW (2005-2012)	\N
 7173	Chrysler/Dodge/Plymouth Passenger Car Restraint,BodyType,Plant,Engine Schema - 2001	\N
 7174	So-Cal Teardrops Trailer Schema for 1S9966 - 2005	f
 7175	Placer Fire Equipment schema for 1P9609 (2007)	\N
 7176	Ramsey Fabrication Schema for 1R9713 - 2011	\N
 7178	Solares Trailers Trailer Schema for 4S9226 - 2010	f
-7179	Ranger Boat Schema for 4WR (1999-	\N
+7179	Ranger Boat Schema for 4WR (1999-2010)	\N
 7181	Sooner Manufacturing, LLC Trailer Schema for 4S9054 - 2006	\N
 7184	Sorce's Trailer Sales, Inc. Trailer Schema for 4S9202 - 2009	\N
 7185	Ranger Trailers Schema for 536 - 2001	\N
@@ -4286,9 +4286,9 @@
 7235	PLOT USA, INC. dba ZERO ENGINEERING schema for 1P9471 (2008)	\N
 7236	Reinert Schema for 1B9462 (2010)	\N
 7239	Rat Race Trikes Schema for 1R9658 - 2008	\N
-7240	Global Generation Cult Schema for WGG - 2005	\N
+7240	Global Generation Cult Schema for WGG (2005-2007)	\N
 7242	Raw Iron Choppers Schema for 1R9775 - 2013	\N
-7243	Glendale RV Schema for 2GR - 2008	f
+7243	Glendale RV Schema for 2GR (2008-2010)	f
 7244	Dodge MPV/Truck Schema - 2001	f
 7245	Oreion Motors schema for 1z9404 (2012)	\N
 7246	Raymond's Utility Trailers Schema for 1R9695 - 2010	f
@@ -4310,7 +4310,7 @@
 7263	Global Pump Company Schema 1G9419 - 2009	f
 7265	Jeep MPV/Truck Schema - 2001	\N
 7266	Ray's Custom Trailers Schema for 1R9855 - 2007	f
-7267	Global Motorsport Group Schema for 4B7 (1990-2008)	\N
+7267	Global Motorsport Group Schema for 4B7 (1990-2006)	\N
 7268	Scenic view Welding LLC Trailer Schema for 1S9716	f
 7269	MOVE-IT-ALL LLC Schema for 1M9820 for 2008-	f
 7270	Multiquip (MQ Power) Schema for 5SL for (2005-2011)	f
@@ -4376,7 +4376,7 @@
 7332	Porteon Elecrtic schema for 5XE (2007)	\N
 7333	Southwest Equipment Company Trailer Schema for 4S9296 - 2012	f
 7335	Schoolhouse Motorcycle Accessories, Inc Trailer Schema for 4S9028	\N
-7336	Roseburg Trailer Works Schema for 5U0 for 2005-	f
+7336	Roseburg Trailer Works Schema for 5U0 (2005-2016)	f
 7337	Ross Motorcycles schema for 1R9785 for 2014-	\N
 7338	Red Baron Choppers Schema for 1R9718 - 2011	\N
 7339	Portland Vintage Basecamp schema for 1P9737 (2014)	f
@@ -4478,7 +4478,7 @@
 7441	Jet Company Inc. Schema for 5JN - 2007	f
 7442	JetHeat LLC Schema for 1J9420 - 2012	\N
 7443	Riverside Custom Karts Schema for 1R9783 (2014-2016)	f
-7444	Riverside RV Schema for 1R9653 (2008-)	f
+7444	Riverside RV Schema for 1R9653 (2008-2014)	f
 7445	Jetstream LLC Schema for 1J9412 - 2011	f
 7446	Riverside Travel Schema for 521 (2010-2012)	\N
 7447	Riverwolf Boats Schema for 1R9664 (2009-2011)	\N
@@ -4547,7 +4547,7 @@
 7511	Kia Rondo schema for 2012-14	\N
 7512	Schantz and Sons Trailer Schema for 1S9402 for 2010	f
 7513	ProAxis Group Trailer Schema for 1P9714 (2009-2018)	f
-7514	Sure-Load Trailers Schema for 535 - 2009	\N
+7514	Sure-Load Trailers Schema for 535 (2009)	\N
 7515	Probilt Body & Trailer schema for 1P9611 (2007)	f
 7516	Kia Sorento Schema for 5XY - 2014-15	\N
 7517	Jiangsu Baodiao Locomotive Co., Ltd. Schema for L2B - 2013	\N
@@ -4555,7 +4555,7 @@
 7519	Probilt Body & Trailer schema for 1P9611 (2011)	f
 7520	SpecSys, Inc. Trailer Schema for 4S9291 (2013-2016)	\N
 7522	Productos Y Servicios Regger schema for 3P9026 (2011-2019)	f
-7523	Spectre Manufacturing, Inc. Trailer Schema for 4W8 - 2007	f
+7523	Spectre Manufacturing, Inc. Trailer Schema for 4W8 (2007-2014)	f
 7524	Chrysler/Dodge/Jeep/Plymouth MPV/Truck Plant, Engine Schema - 2003	\N
 7525	 PROFAB MEX SA DE CV schema for 3P9033 (2012)	\N
 7526	Kia Rio Schema for KNA - 2010	\N
@@ -4579,7 +4579,7 @@
 7547	Speed Street Custom Builds Motorcycle Schema for 4S9030 - 2006	\N
 7548	Dodge Truck (Ram/Dakota) Schema - 2003	f
 7549	Progress Solar Solutions schema for 1P9661 (2010)	\N
-7550	Ruff & Tuff Electric Vehicles schema for 5UH for 2004-	f
+7550	Ruff & Tuff Electric Vehicles schema for 5UH (2004-2009)	f
 7551	Jeep MPV/Truck Schema - 2003	\N
 7552	Rufneck Custom Trailers schema for 1R9707 for 2010-	f
 7553	Sweat's Portable Buildings Schema for 4S9SPB - 2006	\N
@@ -4685,10 +4685,10 @@
 7660	Tanfield Engineering Systems US Schema for 1T9956 - 2008	f
 7661	Trail Creek RV,LLC Trailer Schema for 4T9046	f
 7662	Tank Master Schema for 1T9955 - 2007	\N
-7663	Tank Sports Schema for L4T - 2009	\N
+7663	Tank Sports Schema for L4T (2009-2010)	\N
 7664	RYFAB & Coating, Inc. schema for 1R9743 for 2013-	\N
 7665	S & C Trailer Sales & Manufacturer schema for 4S9200 for 2009-	\N
-7666	Trail Master Trailer Schema for 5BE	\N
+7666	Trail Master Trailer Schema for 5BE (2006-2012)	\N
 7667	Tankko LLC Schema for 4T9121 - 2013	\N
 7668	S&S Motorsports Schema for 5VM for 2007-	\N
 7669	Big Dog Motorcycles Schema for 5J1 (2002-2013)	\N
@@ -4712,7 +4712,7 @@
 7687	TYRSOL Schema for 3T9206 (2012-2018)	f
 7688	TareLite Trailer Schema for 4C9220 - 2009	f
 7689	Tarter Industries Schema for 4T9002 - 2009	f
-7690	Tarter Industries (Tarter West) Schema for 4T9102 - 2012	f
+7690	Tarter Industries (Tarter West) Schema for 4T9102 (2012-2013)	f
 7691	Tarter Industries (Tarter West) Schema for 57F - 2012	f
 7692	Tate's Customizations Schema for 4T9040 - 2010	\N
 7693	Tattoo Yachts, LLC. Schema for 4T9120 - 2013	f
@@ -4720,7 +4720,7 @@
 7695	S & S Lite Line Schema for 4S9121 for 2007-	\N
 7696	Tavasci Schema for 3T9064 - 2006	f
 7697	S&S Worldwide schema for 4S9286 for 2011-	\N
-7698	Taylor-Dunn Schema for 5ZY - 2010	\N
+7698	Taylor-Dunn Schema for 5ZY (2010-2016)	\N
 7699	Chrysler MPV Schema - 2006	\N
 7700	TBEI Schema for 4T9016 - 2009	\N
 7701	Trail-A-Toy Manufacturing Trailer Schema for 4T9038	\N
@@ -4732,10 +4732,10 @@
 7707	TrailBlazer INC Trailer Schema for 4T9080	\N
 7708	TCM LLC Schema for 1T9930 - 2007	\N
 7709	TCS Bagger Chassis Schema for 4T9152 - 2014	\N
-7710	Tebben Enterprises Schema for 4ZP - 2006	\N
+7710	Tebben Enterprises Schema for 4ZP (2006-2023)	\N
 7711	Lincoln Aviator 5LM 2004	\N
 7712	Trailer Alabama Co.,INC Schema for 5TP	\N
-7713	Trailer Baron of S.C., INC Trailer Schema for 532	\N
+7713	Trailer Baron of S.C., INC Trailer Schema for 532 (2009-2016)	\N
 7714	Trailer Components, INC Tariler Schema for 1T9987	f
 7715	Lincoln Navigator 5LM/5L1 2004	\N
 7716	Mazda B-Series 4F4 2004	\N
@@ -4772,7 +4772,7 @@
 7748	Rondar Raceboats Schema for SA9173 (2009)	\N
 7749	Terco Manufacturing Schema for 4T9092 - 2012	f
 7750	Texas Star Fabrications schema for 1T9923 (2008)	f
-7751	Terex USA LLC Schema for 4ZJ - 2012	\N
+7751	Terex USA LLC Schema for 4ZJ (2012-2021)	\N
 7752	Texas Trailers Sales and Service schema for 4T9035 (2011)	\N
 7753	Materials Processing Systems Schema for 4T9154 - 2014	f
 7754	Terry's Trailers Schema for 1T9908 - 2007	\N
@@ -4787,7 +4787,7 @@
 7763	Texstar Manufacturing schema for 4T9130 (2013)	f
 7764	Sun Country Trailers Schema for 4S9100 - 2007	f
 7765	Trailer Rush, Inc Trailer Schema for 4T9096	\N
-7766	Sun Country Trailers Schema for 4S9133 - 2007	f
+7766	Sun Country Trailers Schema for 4S9133 (2007-2013)	f
 7767	Taiwan Golden Bee Co schema for RFC (2009-2018 )	\N
 7768	Dodge Ram Schema (NICB) - 2007	f
 7769	Sun Country Schema for 585 - 2009	f
@@ -4802,13 +4802,13 @@
 7778	S/C Choppers schema for 4C9066 for 2006-	\N
 7779	Trailer sales of MI, INC Schema for 53X	\N
 7780	Sabers Specialties schema for 1S9991 for 2005-	\N
-7781	The Advance Metalworking Co schema for 1LP (2008)	f
+7781	The Advance Metalworking Co schema for 1LP (2008-2021)	f
 7782	Jeep MPV/Truck Schema - 2006	\N
 7783	Swift Schema for 1S9771 (2000 - 2007)	\N
 7784	Swift Schema for 1S9771 (2008 - )	\N
 7785	The American Road Machinery schema for 1A9274 (1992-2018)	\N
 7786	Mitsubishi Raider Schema - (2006-2007)	\N
-7787	Sabertooth Motor Group, LLC schema for 55H for 2012-	f
+7787	Sabertooth Motor Group, LLC schema for 55H (2012-2017)	f
 7788	Shandong Zhongtong Feiyan Automobile Schema for L69FYK - 2008	\N
 7789	T.A. Pelsue Company Schema for 1P9139 (2010 - 2013)	f
 7790	The Bag Lady schema for 4T9163 (2014)	\N
@@ -4818,7 +4818,7 @@
 7794	The Chop Shop schema for 4T9139 (2013)	\N
 7795	Tanom Motors Schema for 4T9062 - 2013	\N
 7796	The Concrete Edge schema for 1T9716 (2007)	f
-7797	Sabertooth Motor Group, LLC schema for 55G for 2012-	\N
+7797	Sabertooth Motor Group, LLC schema for 55G (2012-2017)	\N
 7798	Ford Superduty (F-650 and F-750) Schema for 3FR (MY2004)	\N
 7799	SVI, Inc (Bus) Schema for 4S9251 - 2011	\N
 7800	The Dickirson Corporation schema for 1D9033 (2006)	f
@@ -4844,7 +4844,7 @@
 7821	Tazzari GL SPA Schema for ZLF - 2010	\N
 7822	Trailerman Trailer LLC Schema for 5L3	f
 7823	The Factory Metal Works Trailer schema for 4T9056 (2010)	f
-7824	Trailerman Trailer LLC Schema for 5L3 for 2012	f
+7824	Trailerman Trailer LLC Schema for 5L3 (2012-2019)	f
 7825	TEBCO of KY, Inc Schema for 1T9968 (2008 - 2011)	\N
 7826	The Factory Metal Works Motorcycle schema for 4T9055 (2010)	\N
 7827	TEBCO of KY, Inc Schema for 1T9968 (2012 - )	f
@@ -4920,7 +4920,7 @@
 7901	Spurlock Vehicles, Inc. Trailer Schema for 4S9163 - 2008	f
 7902	Stoughton Trailers schema for 1DW (1980-1989)	f
 7903	Royal Enfield Motorcycle Schema for ME3 (MY2005 - MY2013)	f
-7904	R-Vision schema for 4WY for 2005-	f
+7904	R-Vision schema for 4WY (2005-2014)	f
 7905	Three Feathers Manufacturing schema for 1T9846 (2007)	f
 7906	Three Feathers Manufacturing schema for 1T9846 (2008)	f
 7907	Three Feathers Manufacturing schema for 1T9846 (2011)	f
@@ -4945,7 +4945,7 @@
 7928	Vision Industries Schema for 1V9179 (2010-)	\N
 7929	THT Manufacturing schema for 4T9022 (2009)	\N
 7930	Thug Custom Cycles schema for 1T9892 (2006)	\N
-7931	THULE Trailers schema for UH2 (2005)	f
+7931	THULE Trailers schema for UH2 (2005-2011)	f
 7933	SS Trike, LLC Motorcycle Schema for 4S9096 - 2010	\N
 7934	Thunderstruck Custom Bikes schema for 1T9910 (2006)	\N
 7935	Standard Motor Corporation Motorcycle Schema for RFR - 2010	\N
@@ -4990,14 +4990,14 @@
 7976	Twisted Iron Customs schema for 4T9144 for 2013-	\N
 7977	VT Hackney Schema for 526 (2010-2012)	\N
 7978	Dodge Passenger Car Schema for 1B3/2B3/3B3 - 2005	f
-7979	Voyager Trailers Schema for 4JV (2008- )	f
+7979	Voyager Trailers Schema for 4JV (2008-2014)	f
 7980	Voyager Aluminum Schema for 1V9177 (2010-2012)	\N
 7981	Voodoo Choppers Schema for 1V9136 (2005-)	\N
 7982	Vogel Traffic Schema for 1V9174 (2009-2012)	\N
 7983	Mazda B-series Schema for 4F4 - 1997	\N
 7984	Mazda Passenger cars schema for JM1/1YV - 1997	\N
 7985	Viva Motorsports Schema for 1V9149 (2006-)	\N
-7986	Tiger Motor Co., Ltd. schema for MLP (2007)	\N
+7986	Tiger Motor Co., Ltd. schema for MLP (2007-2015)	\N
 7987	Visionary Metal Schema for 1V9162 (2008-2011)	f
 7988	Vision Metals Schema for 4F7 (2008-2011)	f
 7989	Transhaul Trailer Schema for 5KN	\N
@@ -5023,8 +5023,8 @@
 8009	Porsche 911 Carrera Schema for WP0 - 1995	\N
 8010	Timberwolf Manufacturing Corporation schema for 5RZ (2005)	f
 8011	Transportation System Solutions,LLC Trailer Schema for 1T9949	f
-8012	Timberwolf Manufacturing Corporation schema for 5RZ (2013)	f
-8016	SHENZHEN GREENWHEEL ELECTRIC VEHICLE Schmea for LHA - 2008	\N
+8012	Timberwolf Manufacturing Corporation schema for 5RZ (2013-2017)	f
+8016	SHENZHEN GREENWHEEL ELECTRIC VEHICLE Schema for LHA (2008-2025)	\N
 8017	Timbery LLC schema for 4T9112 (2012)	f
 8018	Porsche 911 Turbo Schema for WP0 - 1996	\N
 8019	Transworld Equipment Corp Trailer Schema for 4T9078	f
@@ -5125,7 +5125,7 @@
 8117	Toyota Corolla Schema for 1NX/2T1 - 2003-2003	\N
 8118	Truck Bed and Trailer sales, LLC Schema for 4T9138	f
 8119	Porsche Cayenne Schema for WP1 - 2009	\N
-8120	Ukeycheyma schema for 1U9126 for 2004-	\N
+8120	Ukeycheyma schema for 1U9126 (2004-2011)	\N
 8122	Truck Crane Solutions Trailer Schema for 1T9969	f
 8123	Chrysler/Dodge/Jeep/Plymouth MPV/Truck Restraint,Plant,Engine Schema - 1997	\N
 8124	Truck-Tech Engineers Inc Trailer Schema for 1T9940	f
@@ -5154,7 +5154,7 @@
 8148	SILVER EAGLE BUS MANUFACTURING Schema for 1S9080 - 2006	\N
 8149	SILVER EAGLE MANUFACTURING Schema for 4S9140 - 2007	\N
 8151	SILVER RANCH INDUSTRIES Schema for 4S9352 - 2014	\N
-8152	SILVER STAR TRAILERS Schema for 4S9015 - 2005	f
+8152	SILVER STAR TRAILERS Schema for 4S9015 (2005-2008)	f
 8153	SILVER STATE INDUSTRIES DIVISION Schema for 4S9004 - 2009	\N
 8154	Warrior Manufacturing Schema for 1W9423 (2004)	f
 8155	Washington Choppers Schema for 1W9455 (2007-)	\N
@@ -5162,7 +5162,7 @@
 8157	Watco Truck Rigging Schema for 1W9148 (2007-2011)	f
 8158	Watec, Inc. Schema for 5UW (2006-2007)	f
 8159	Water Hog Schema for 1W9525 (2012-2013)	f
-8160	Waterblasting Schema for 1W9447 (2005-2009)	f
+8160	Waterblasting Schema for 1W9447 (2005-2025)	f
 8161	Waterford Tank Schema for 1W9474 (2008-2011)	\N
 8162	Water-Land Schema 1ZJ (2008)	f
 8163	Water-Land Schema 1ZJ (2009-2024)	\N
@@ -5197,7 +5197,7 @@
 8192	Unique Fabrications schema for 1U9134 for 2009-	f
 8194	Weber Trailers Schema for 1M9771 (2007-2011)	f
 8195	Wee Engineer Schema for 1W9459 (2007-)	f
-8196	Weekend Warrior Schema for 5HR (2007 - )	\N
+8196	Weekend Warrior Schema for 5HR (2007-2008)	\N
 8197	TNT Trailers schema for 5WB (2006)	\N
 8198	Wegener Steel Schema 1W9494 (2010)	f
 8199	Weiler Schema for 1W9548 (2013-2014)	\N
@@ -5327,7 +5327,7 @@
 8332	West Side Cycles Schema for 1W9456 (2007 - )	\N
 8333	Westar Schema for 1W9543 (2013-)	f
 8334	Western Innovation Schema for 1W9510 (2010-2012)	f
-8335	SMART TRANSPORT SOLUTIONS Schema for 5TG - 2005	\N
+8335	SMART TRANSPORT SOLUTIONS Schema for 5TG (2005-2015)	\N
 8336	SMI & HYDRAULICS Schema for 1F9164 - 2008	f
 8337	SMILEY RILEY'S TRAILER Schema for 5YT - 2008	f
 8338	SMJ TRAILERS Schema for 4S9182 - 2009	f
@@ -5352,12 +5352,12 @@
 8362	V. Marone Enterprises schema for 1V9640 for 2008-	f
 8363	STAR Electric Cars schema for 4S9011 (2006)	\N
 8364	V. Marone Enterprises schema for 1V9172 for 2006-	\N
-8365	V.E. Enterprises schema for 5AG for 1998-	f
+8365	V.E. Enterprises schema for 5AG (1998-2011)	f
 8366	V/M Custom Boat Trailers schema for 1VM for 2010-	\N
 8367	VA Enterprises schema for 1V9153 for 2007-	\N
 8368	Stonewell Bodies & Machine schema for 4S9242 (2011)	f
 8369	Vacation Structures schema for 1V9VAS for 2007-	\N
-8370	Vac-Tron Equipment schema for 5HZ for 2005-	\N
+8370	Vac-Tron Equipment schema for 5HZ (2005-2020)	\N
 8371	Valenti Choppers schema for 1V9151 for 2006-	\N
 8372	Valew Quality Truck Bodies East schema for 1V9201 for 2014-	\N
 8373	Valley Farm Industries schema for 1V9150 for 2006-	f
@@ -5538,7 +5538,7 @@
 8559	AMAZE-N-TOW schema for 1A9590- (2002 - )	\N
 8560	American Airport Support & Rescue Systems schema for 1A9522 -(2000 - )	f
 8561	American Custom Coach schema for 1A9827 - (2008 - )	\N
-8562	American Hauler schema for 5N6 for 2003-	\N
+8562	American Hauler schema for 5N6 (2003-2017)	\N
 8564	American Steel V-Twin schema for 1A9513 - (1999 - )	\N
 8565	American Trailers schema for 1A9682 - (2004 - )	\N
 8566	American Welding Service schema for 1A9493 (1999 - )	f
@@ -5636,10 +5636,10 @@
 8679	B.T. Custom Trailers schema for 1B9935 for 2009-	\N
 8680	GM Restraint System Schema - 2014	\N
 8681	Back Track Trailers schema for 5HE for 2007-	\N
-8683	Bad Boy, Inc. schema for 52F for 2009-	\N
+8683	Bad Boy, Inc. schema for 52F (2009-2014)	\N
 8684	Badge Boyz Customz schema for 1B9756 for 2005-	\N
 8685	GM Engine/Restraint Passenger Car info schema for (2011)	\N
-8686	Baggett's Trailer Connection schema for 5WP for 2007-	\N
+8686	Baggett's Trailer Connection schema for 5WP (2007-2017)	\N
 8687	Mclendon Trailer Schema for 1M9776 (2006-2009)	f
 8688	Mike's Welding Schema for 1M9685 (2006-)	f
 8689	IRONHORSE TRAILERS Schema for 1Z9209 (2009-  )	f
@@ -5652,7 +5652,7 @@
 8696	GM Buick Passenger Car schema (2011)	f
 8697	ITI TRAILERS AND TRUCK BODIES Schema for 1Z9048 - 2007	f
 8698	CENTRAL PURCHASING Schema for Y69001 - 2000	\N
-8699	CENTURION Schema for 5D6 - 2000	f
+8699	CENTURION Schema for 5D6 (2000-2006)	f
 8700	GM Cadillac passenger car Schema for 1G6 (2011)	\N
 8701	Calico Trailer Schema for 1C9986 (2005-2011)	f
 8702	Calico Trailer Schema for 4GA (2005-	f
@@ -5683,7 +5683,7 @@
 8733	Audi A7/S7 Schema for TRU/WAU - 2016	f
 8734	CUDDLE SHUTTLE LLC schema for 4C9248 for 2010-	\N
 8735	Calhome Schema for 4C9174 (1998-1999) 	f
-8736	Cannondale Schema for 5B6 (2001-2009) 	\N
+8736	Cannondale Schema for 5B6 (2001-2003) 	\N
 8739	Audi A5/S5 Schema for WAU - 2015	f
 8741	GM Buick MPV schema for 5GA (2011)	f
 8742	Cellxion Schema for 1C9775 (1999-2000)	\N
@@ -5711,7 +5711,7 @@
 8766	CHANDLER CUSTOM CYCLES Schema for 4C9059 - 2006	\N
 8767	CHANGENT SYSTEMS Schema for 4C9439 - 2008	\N
 8768	CHANGSHU LIGHT MOTORCYCLE FACTORY Schema for LFY (2003-2019)	\N
-8769	CHARLESTON MARINE CONTAINERS Schema for 5D7 - 2000	\N
+8769	CHARLESTON MARINE CONTAINERS Schema for 5D7 (2000-2016)	\N
 8770	CHEETAH CHASSIS Schema for 5EF - 2000	\N
 8771	CHENGFEI MOTORCYCLE MANUFACTURING Schema for LFG - 2003	\N
 8772	D & L Marketing schema for 1L9287 for 2005-	f
@@ -5828,7 +5828,7 @@
 8895	E. Bergman Company schema for 1E9254 for 2000-	\N
 8896	Fastload Enterprise Schema for 1F9375 (2009-2010)	f
 8897	Featherlite Vogue Schema for 1F9199 (1998-  )	\N
-8898	Zenn Motor Company (Feel Good Cars) Schema for 2FH (2006)	\N
+8898	Zenn Motor Company (Feel Good Cars) Schema for 2FH (2006-2010)	\N
 8899	Ferro Schema for 1F9329 (2006-)	f
 8900	Fifties Schema for 2F9073 (2000)	f
 8901	Five Star Custom Schema for 159001 (1999)	\N
@@ -5837,7 +5837,7 @@
 8904	Floe International Schema for 4L4 (1994-)	\N
 8905	Buick/Cadillac Passenger Car Body Class/Restraint Schema - 2005	\N
 8906	Grasshopper Schema for 1G9324 (2001-2004)	\N
-8907	Giles RV Schema for 5L0 (2003 -)	f
+8907	Giles RV Schema for 5L0 (2003-2007)	f
 8908	General Coach Trailer Schema for 2GL (1999-2006)	f
 8909	GDM Incorporated Schema for 1G9009 (2001)	f
 8910	Gardner Denver Schema for 1G9385 (2007-2011)	f
@@ -5882,7 +5882,7 @@
 8951	ENVASES DE ACERO, S.A. DE C.V. schema for 3E9003 for 1999-	\N
 8952	Environmental Service Products schema for 1E9276 for 2001-	f
 8953	EP Design schema for 1E9463 for 2009-	\N
-8954	Dynasty Electric Car schema for 2DN for 2005-	\N
+8954	Dynasty Electric Car schema for 2DN (2005-2008)	\N
 8955	GM Chevrolet Light Duty/Incomplete Vehicle Series/Trim/Drive Type Schema - 2005	\N
 8956	Maxum Trailers a division of Cam Superline 5ZC (2009)	\N
 8957	Mark Rite Lines Company Schema for 1M9745 (2005- )	\N
@@ -5944,7 +5944,7 @@
 9027	Work Easy Trailers LLC Schema for 1W9477 - 2008	\N
 9028	Work Hawg Trailer Company, LLC Schema for 1W9425 - 2005	\N
 9029	WorldWide Trailer Manufacturing, Inc. Schema for 1W9495 - 2010	f
-9030	WORTHINGTON TRAILER L.P. Schema for 582 - 2013	f
+9030	WORTHINGTON TRAILER L.P. Schema for 582 (2013-2018)	f
 9031	Worthington Welding Inc. Schema for 4MV - 2008	f
 9032	Worthington Welding Inc. Schema for 4MV - 2010	f
 9033	WOT FABRICATION & ENGINEERING, LLC Schema fo 1W9520 - 2011	f
@@ -6028,7 +6028,7 @@
 9120	Gull Wing Industries schema for 1G9233 for 2000-2011	f
 9121	Harvest Services schema for 2H9092 for 2005-	f
 9122	Magic Tilt Trailers schema for 1M5 for 2008-	f
-9123	Magnum Products, Inc. schema for 5AJ for 1998-	f
+9123	Magnum Products, Inc. schema for 5AJ (1998-2011)	f
 9124	Maine Portage schema for 1M9611 for 2002-	\N
 9125	Manning Marine schema for 1M9495 for 2003-	\N
 9126	Chongqing Kinlon Motorcycle Schema for LLC - (2006-2008)	\N
@@ -6049,7 +6049,7 @@
 9146	PAUL THUN'S CUSTOM WELDING Schema for 1P9369 - 2000	f
 9147	PEMBERTON FABRICATORS  Schema for 1P9645 	\N
 9148	GM US Passenger Car Manufacturing Plant schema for 2001	\N
-9149	PERAVES AG Motorcycle Schema for TCP (2008- )	f
+9149	PERAVES AG Motorcycle Schema for TCP (2008-2015)	f
 9150	GM Non-US Passenger Car Manufacturing Plant schema for 2001	\N
 9151	PETERSON INDUSTRIES Schema for 1P9090 - 2003	f
 9152	PHOENIX MOTORCYCLE WORKS Schema for 1P9612 - 2007	\N
@@ -6312,10 +6312,10 @@
 9437	RSVSQUARED Schema for 1R9613 (2000)	f
 9438	Acura MDX Schema for 2010	\N
 9440	Second Trunk Schema for 1S9893 (2005-)	f
-9441	RANGER BOAT Schema for 5K6 - 2001	\N
+9441	RANGER BOAT Schema for 5K6 (2001-2010)	\N
 9442	 REBELL INNOVATION Schema for 2RD - 2006	\N
 9443	REDWOOD METAL WORKS Schema for 1R9396 - 2000	f
-9444	REID'S TRAILER Schema for 11R - (1983 - )	f
+9444	REID'S TRAILER Schema for 11R (1983-2007)	f
 9445	 RC MOTORSPORTS Schema for 5P8 - 2004	\N
 9446	Superlite schema for 1S9723 for 2000-	f
 9447	T & B Welding & Trailers schema for 1t9847 for 2001-	f
@@ -7124,7 +7124,7 @@
 10377	Nissan Infiniti MPV Schema for JN8/5N1/3N8/KNM - 2017	\N
 10378	Amar Motor Development Truck Schema for 4A9012 (2014-)	\N
 10379	Lineman & Sons (Trailers) Schema for 1L9546 (2015-)	\N
-10380	Stag Trailers Schema for 4S9377 (2015-)	f
+10380	Stag Trailers Schema for 4S9377 (2015-2019)	f
 10381	Tower Trikes Schema for 4T9190 (2015-)	\N
 10382	Chimera Customs Motorcycle Schema for 4C9340 (2015-)	\N
 10383	Chimera Customs Low Speed Vehicle Schema for 4C9338 (2015-)	f
@@ -7336,7 +7336,7 @@
 10637	Burch Welding & Tank schema for 1B9772 (2004-2011)	\N
 10638	NIX Evil Twins schema for 1N9226 (2006-)	\N
 10639	Matri-Arc Creations LLC Schema for 4M9016 - (2016 - )	\N
-10640	Four Winns Trailer schema for 42K (2008-)	\N
+10640	Four Winns Trailer schema for 42K (2008-2010)	\N
 10641	Stallion interiors schema for 4S9148 (2008-)	f
 10642	ZHEJIANG JONWAY MOTORCYCLE MANUFACTURING Schema for L8Y (2009-2012)	\N
 10643	Zhejiang Qianjiang Motorcycle schema for LBB (2008)	\N
@@ -8136,7 +8136,7 @@
 11589	Smart Trailers Trailer Schema for 1Z9508 - 2015	\N
 11590	Quality Welding & Fabrication Trailer Schema for 1Z9438 - 2015	f
 11591	Brenner Tank Schema for 10B (2014-2017)	\N
-11592	Iron Panther Incorporated Trailer Schema for 5XA - 2009	f
+11592	Iron Panther Incorporated Trailer Schema for 5XA (2009-2013)	f
 11593	Gatormoto Utility Vehicles & More LLC Trailer Schema for 1G9417 - 2009	\N
 11594	Gregory Industries Schema for 4S9089 - (2009-2013)	\N
 11595	Chad Fuller Construction, Inc. Trailer Schema for 4C9066 - 2006	\N
@@ -8570,7 +8570,7 @@
 12086	Triumph Motorcycles Schema (NICB) 2002 - 2003	f
 12087	Triumph Motorcycles Schema (NICB) 1999 - 2001	f
 12088	Triumph Motorcycles Schema (NICB) 1994 - 1998	f
-12090	Escape Trailer Industries Schema for 2E9068 - 2016	f
+12090	Escape Trailer Industries Schema for 2E9068 - 2016-2026	f
 12091	Bama LSV Schema for 4B9073 MY (2016-2017)	f
 12092	Bauss Manufacturing Inc. Trailer Schema for 4B9123 - 2016	\N
 12093	Century Machinery Trailer Schema for 4C9437 (2016-2020)	f
@@ -8714,7 +8714,7 @@
 12266	Subaru Crosstrek Schema for JF2 (NICB) - 2016	\N
 12267	Buick Encore Schema for KL4 - 2016	\N
 12268	Mike's Trailers Inc. Schema (2014 -  )	f
-12269	Motor Coach Industries, Inc. schema (2006 -2017 )	\N
+12269	Motor Coach Industries, Inc. Bus Schema (2006-2017)	\N
 12270	Toyota Schema for Prius (NICB) - 2007	\N
 12271	Honda Accord Schema - 1986 (NICB)	\N
 12272	Toyota Schema for Prius for JTD - 2006	\N
@@ -8766,7 +8766,7 @@
 12327	TIMPTE TRAILER SCHEMA FOR 1TD (1981 - 1990  )	f
 12328	Chevrolet Spark schema for KL8 - 2016	\N
 12329	PAK-MOR MFG. TRAILER SCHEMA FOR 1P9092 ( 1985 -  )	f
-12330	R & R Trailers Schema for 173 ( 1985 -  )	f
+12330	R & R Trailers Schema for 173 (1985-2004)	f
 12331	Drifta Camping and 4WD Schema for 6K9337 - 2016	\N
 12332	Cadillac SRX Schema for 3GY - 2016	\N
 12333	Mac-Lander Incorporated Trailer Schema for 1M9217 - 1985	\N
@@ -11428,7 +11428,7 @@
 15257	Chevrolet Silverado Schema for 1GC/3GC - 2012	\N
 15258	Chevrolet Silverado Incomplete Schema for 1GB/3GB - 2012	\N
 15259	Anderson Repair Trailer Schema for 1A9462(1998-)	f
-15260	Big Bubba's Trailer Sales Trailer Schema for 1B9416(1997-)	f
+15260	Big Bubba's Trailer Sales Trailer Schema for 1B9416 (1997-2000)	f
 15261	Chevrolet Silverado Schema for 1GC/3GC - 2011	\N
 15262	Chevrolet Silverado Incomplete Schema for 1GB/3GB - 2011	\N
 15263	GM Chevrolet GVWR/Brake Schema for Light Duty/MPV/Incomplete Vehicles - 2011	\N
@@ -11568,7 +11568,7 @@
 15409	E-Z TOW TRAILERS LLC SCHEMA FOR 1UW (1997-)	\N
 15410	Meeks Engineering Trailer Schema for 1M9465  (1998 - )	f
 15411	Meeks Truck & Trailer Schema for 1M9474 (1998 - )	\N
-15412	TRINITY TRAILERS SCHEMA FOR 1T9522 (1997 -)	\N
+15412	TRINITY TRAILERS SCHEMA FOR 1T9522 (1997-2000)	\N
 15413	TRIPLE B TRAILERS SCHEMA FOR 1T9497 (1997 - ) 	f
 15414	Trail Craft Schema for 1T9545 ( 1998 -)	f
 15415	Specialty Metal Schema for 1S9623 (1998-1999)	\N
@@ -11579,7 +11579,7 @@
 15420	Spykgaard Industries Trailer Schema for 1S9658 ( 1998- )	\N
 15421	RC Trailers Schema for 1R9351 ( 1998 - ) 	\N
 15422	SWIFT ENTERPRISES INC.TRAILER SCHEMA FOR 1S9663 (1998 - ) 	\N
-15423	Hyosung Motors & Machinery/United Motors of America Schema for KM1 - (2001 - )	\N
+15423	Hyosung Motors & Machinery/United Motors of America Schema for KM1 (2001-2010)	\N
 15424	SWINFORD TRAILER SALES SCHEMA FOR 1S9649 (1997 - )	f
 15425	Navistar Truck(Tractor) Schema for 1HS/2HS/3HC/3HS (2016)	\N
 15426	PETERSON BUILT PRODUCTS, INC. SCHEMA FOR 1P9351 ( 1998  - )	\N
@@ -12351,20 +12351,20 @@
 16224	MCT INDUSTRIES, INC. SCHEMA FOR 15C ( 1997 - )	f
 16225	METS WELDING SCHEMA FOR 1M9097 (1994 - )	\N
 16226	HIDDENITE METAL PRODUCTS INC TRAILER SCHEMA FOR 1H9295(1997-)	\N
-16227	Skyline Corporation Schema for 1SF (1998 - )	f
+16227	Skyline Corporation Schema for 1SF (1998-2003)	f
 16228	Skyline Corporation Schema for 1SH (1998 - 2006)	f
-16229	Skyline Corporation Schema for 1SG (1998 - )	f
+16229	Skyline Corporation Schema for 1SG (1998-2003)	f
 16230	Skyline Corporation Schema for 1SL (1998 - 2006)	f
 16231	HIGH COUNTRY DEVELOPERS, INC.RV  SCHEMA FOR 1H9336(1998-)	f
 16232	Skyline Corporation Schema for 1SN (1998 - 2006)	f
 16233	Skyline Corporation Schema for 1SV (1998 - 2006)	f
 16234	Skyline Corporation Schema for 1SY (1998 - 2006)	f
 16235	Skyline Corporation Schema for 4BV (1998 - 2006)	f
-16236	Skyline Corporation Schema for 4DV (1998 - )	f
+16236	Skyline Corporation Schema for 4DV (1998-2003)	f
 16237	MGS Incorparated Schema for 16M (1998 - 2013)	\N
-16238	Skyline Corporation Schema for 4SR (1998 - )	f
+16238	Skyline Corporation Schema for 4SR (1998-2003)	f
 16239	Skyline Corporation Schema for 4SW (1998 - 2006)	f
-16240	Skyline Corporation Schema for 4NC (1998 - )	f
+16240	Skyline Corporation Schema for 4NC (1998-2003)	f
 16241	Subaru Schema for JF1/JF2 - 1986	\N
 16242	E-Z PULL TRAILERS LLC SCHEMA FOR 5AR(1998-)	f
 16243	Skyline Corporation Schema for 1SN (1986-1997)	f
@@ -12383,7 +12383,7 @@
 16257	Skyline Corporation Schema for 1SL (1986 - 1997)	f
 16258	Skyline Corporation Schema for 1SY (1986 - 1997)	f
 16259	Skyline Corporation Schema for 1SV (1986 - 1997)	f
-16260	Skyline Corporation Schema for 19D/1SD/1SE/1SH/1SJ/1SL/1SN/1SV/1SY/49E/4BV/4N6/4SW/5JJ/5JK/5KH (2007- )	f
+16260	Skyline Corporation Schema for 19D/1SD/1SE/1SH/1SJ/1SL/1SN/1SV/1SY/49E/4BV/4N6/4SW/5JJ/5JK/5KH (2007-2008)	f
 16261	COOL CARRIERS CUSTOM TRAILERS SCHEMA FOR 1C9702 ( 1998 - )	f
 16262	Subaru Schema for JF1/JF2 (NICB) - 1983	\N
 16263	Subaru Schema for JF1/JF2 (NICB) - 1982	\N
@@ -12391,7 +12391,7 @@
 16265	Subaru Schema for JF1/JF2 (NICB) - 1981	\N
 16266	HOMECO MANUFACTURED HOUSING RV SCHEMA FOR 1H9317(1997-)	f
 16267	Skyline Corporation Schema for 1SE/1SV - (2008-2012)	f
-16268	Skyline Corporation Schema for 1SE/1SV - (2013- )	f
+16268	Skyline Corporation Schema for 1SE/1SV (2013-2014)	f
 16269	DELUXE WELDING INC. SCHEMA FOR 1D9359 ( 1997 - )	f
 16270	SUPERIOR TRAILER INC. SCHEMA FOR 1S9672 ( 1998 - )	f
 16271	MOBILE MEDICAL INNOVATIONS SCHEMA FOR 1M9165 (1996 - )	f
@@ -12400,7 +12400,7 @@
 16274	HOG HAULER INC TRAILER SCHEMA FOR 1NB(1997-)	f
 16275	EASTERN, INC.TRAILER SCHEMA FOR 1E9217(1997-)	f
 16276	ETHER ENTERPRISES, INC.TRAILER SCHEMA FOR 1E9149(1992-)	\N
-16277	Morbark, Inc. Schema for 1M9457 (1998 - )	f
+16277	Morbark, Inc. Schema for 1M9457 (1998-2006)	f
 16278	DORCHEAT MANUFACTURING COMPANY SCHEMA FOR 1D9340 ( 1997 - )	\N
 16279	ETI ELECTRIC TRANSIT INC ELECTRIC TROLLEY BUS SCHEMA FOR 1E9190(1998-)	\N
 16280	DAWSON INDUSTRIES, INC. SCHEMA FOR 1D9355 ( 1998  - )	f
@@ -12521,7 +12521,7 @@
 16401	CUBE MANUFACTURING SCHEMA FOR 1C9635 ( 1997 - )	f
 16402	ASPIRETEC, INC. TRAILER SCHEMA FOR 4A9056 - 2017	\N
 16403	DAVE'S WELDING SERVICE TRAILER SCHEMA FOR 1D9319 ( 1997 - )	\N
-16404	Tomos D.O.O., Motoindustrija schema for ZZ1 (2017-)	\N
+16404	Tomos D.O.O., Motoindustrija schema for ZZ1 (2017-2019)	\N
 16405	ALMAR MANUFACTURING TRAILER SCHEMA FOR 4MK ( 1994 - )	f
 16406	ALTAMONT TECHNOLOGIES, INC SCHEMA FOR 1A9456 ( 1998 - )	\N
 16407	ROCKING R ENTERPRISES INC SCHEMA FOR 4PY ( 1995 - )	f
@@ -12557,7 +12557,7 @@
 16439	HBC GROUP LLC BUS SCHEMA FOR 1H9714(2011-)	\N
 16440	Workhorse Custom Chassis 5B4/5T4 Schema (1999-2000)	\N
 16441	STELLAR INDUSTIES INC. TRAILER SCHEMA FOR 1S9437 ( 1990 -)	\N
-16442	WORTHINGTON WELDING, INC. SCHEMA FOR 1W9003 ( 1994 - )	\N
+16442	WORTHINGTON WELDING, INC. SCHEMA FOR 1W9003 (1994)	\N
 16443	NORTH SHORE MANUFACTURING COMPANY INC. SCHEMA FOR 1N9152 (1997-2010)	f
 16444	MELISSA MANUFACTURING, INC. SCHEMA FOR 1M9384 ( 1991 - )	\N
 16445	MIKE'S CUSTOM CARS SCHEMA FOR 1M9416 ( 1998 - )	f
@@ -12584,7 +12584,7 @@
 16466	West Georgia Mobile Hydraulic, Inc. Trailer Schema for 1W9299 (1998- )	\N
 16467	Wisconsin Body & Hoist Trailer Schema for 1W9269 (1998-2026)	f
 16468	PRODUCTION WELDING SCHEMA FOR 1P9318 ( 1996 - )	f
-16469	AARON WORLDWIDE MACHINE CO., INC. TRAILER SCHEMA FOR 5A0 (1999-)	f
+16469	AARON WORLDWIDE MACHINE CO., INC. TRAILER SCHEMA FOR 5A0 (1999-2004)	f
 16470	PROFILE TRAILERS SCHEMA FOR 1P9327 (1997 - )	f
 16471	X-L SPECIALIZED TRAILERS INC SCHEMA FOR 4U3(1995-1998)	f
 16472	PRYCO, INC. SCHEMA FOR 1P9339 ( 1996 - )	f
@@ -12632,7 +12632,7 @@
 16514	MASTERCRAFT BOAT COMPANY SCHEMA FOR 19M(1997 - )	\N
 16515	BAHR CUSTOM BOATS &  TRAILERS SCHEMA FOR 1B9478 ( 1997 - ) 	f
 16516	BAZ MFG. SCHEMA FOR 1B9470 ( 1997 - ) 	\N
-16517	TIMBERWOLF MANUFACTURING CORPORATION SCHEMA FOR 1T9520 ( 1997 - )	\N
+16517	TIMBERWOLF MANUFACTURING CORPORATION SCHEMA FOR 1T9520 (1997-2005)	\N
 16518	BETTER BUILT TRAILERS SCHEMA FOR 1B9498 (1998-2023)	f
 16519	BURTEK INCORPORATED SCHEMA FOR 1B9473 ( 1997 - ) 	f
 16520	Car Mate Trailers Inc  Schema for  5A3 (1998 - 2008 )	f
@@ -13018,7 +13018,7 @@
 16912	Taizhou Nebula Power Co. Schema for L06 - 2017	\N
 16913	SOUTHERN SPECIALTY WELDING SCHEMA FOR 1S9427 ( 1993 -  )	\N
 16914	NEW HORIZONS RESEARCH CORPORATION SCHEMA FOR 1N9107 ( 1993 -)	f
-16915	Zhejian Doohan Technology Co. Motorcycle Schema for L1T - 2017	\N
+16915	Zhejian Doohan Technology Co. Motorcycle Schema for L1T (2017-2025)	\N
 16916	KNUTSON ENGINEERING LLC TRAILER SCHEMA FOR 1K9377(2017-)	f
 16917	MINNESOTA VALLEY ENGINEERING, INC SCHEMA FOR 1M9437 ( 1993 - )	\N
 16918	Karcher Trailer Schema for 1L9041 - (2017-2021)	\N
@@ -13674,7 +13674,7 @@
 17589	EMB INCORPORATED MOTORCYCLE SCHEMA FOR 1Z9139 ( 2000 -  )	\N
 17590	Ohio Fluid Products Company Trailer Schema for 1Z9249 - 2004	\N
 17591	STEEL TRAILERS OF COLORADO SCHEMA FOR 1S9735 (2000 -  )	\N
-17592	Pilgrim International, Inc. Trailer Schema for 1P9457 - 2002	f
+17592	Pilgrim International, Inc. Trailer Schema for 1P9457 (2002-2003)	f
 17593	Alloy Custom Products Trailer Schema for 1A9503 - 1999	\N
 17594	T.L.R. S.p.A Low Speed Vehicle Schema for ZGR ( 2000 -   )	\N
 17595	Cable Pulling Equipment Inc Trailer Schema for 1C9784 ( 2000 -  )	\N
@@ -13754,7 +13754,7 @@
 17669	Race Rigs & Trailers, L.L.C Schema for 1R9424 ( 2001 -  )	\N
 17670	Metro Tank & Steel, Inc Schema for 1M9560 ( 2000 - )	\N
 17671	Little Guys Group Schema for 1L9437 - 2017	\N
-17672	Silver Star Trailers Schema for 5GS (2000 - )	f
+17672	Silver Star Trailers Schema for 5GS (2000-2008)	f
 17673	Extreme Engineering Inc. Trailer Schema for 5DB - 2017	f
 17674	SIC METALS & FABRICATION Schema for 4S9241 - 2017	f
 17675	WOLVERINE RACING MOTORCYCLE SCHEMA FOR 1W9328 ( 2001 - )	\N
@@ -14121,7 +14121,7 @@
 18044	Carbo Tech, Inc Trailer Schema for 1C9795 (2000 -  )	\N
 18045	Mobile Trailers, Inc Schema for 1M9553 ( 2000 - )	f
 18046	Bear Track Schema for 1B9584 (2000-2002) 	\N
-18047	Wanco, Inc Trailer Schema for 5F1 ( 2000 - )	\N
+18047	Wanco, Inc Trailer Schema for 5F1 (2000-2026)	\N
 18049	CGM Fabrications Trailer Schema for 1C9764 ( 2000 -  )	\N
 18050	Oshkosh Corporation Truck Schema for 10T and 4P1 (2017-2023)	\N
 18051	Petenwell Industries LLC Trailer Schema for 1P9422 (2000 - )	\N
@@ -15085,7 +15085,7 @@
 19028	Potomac RV Trailer Schema for 1P9469 - 2002	f
 19029	Anything In Iron, Inc. Trailer Schema for 1A9603 -2002	\N
 19030	Aero MotorSports, LLC Motorcycle Schema for RKP - 1999	\N
-19031	Holmes Enterprises, Inc. Trailer Schema for 1H9415 - 2002	\N
+19031	Holmes Enterprises, Inc. Trailer Schema for 1H9415 (2002-2003)	\N
 19032	Southeastern Truck Body & Equipment, Inc. Trailer Schema for 1S9762 - 2000	\N
 19033	Amphibian Boat Trailers, Inc. Schema for 5HK - 2001	\N
 19034	Hombilt Trailers Schema for 1H9333 (2000-2004)	\N
@@ -15106,7 +15106,7 @@
 19049	Evans Steel Fabrications, Inc. Trailer Schema for 472 - 1988	f
 19050	Trans National Trailers, Inc. Schema for 46V - 1988	\N
 19051	CZ Engineering, Inc. Trailer Schema for 4CZ - 1989	\N
-19052	Globe Trailer Manufacturing Schema for 44R - 1988	f
+19052	Globe Trailer Manufacturing Schema for 44R (1988-2004)	f
 19053	DURALITE, INC SCHEMA FOR 1D9141 (1989)	\N
 19054	World Dump Trailer Inc. Schema for 1W9128 - 1989	f
 19055	Amko Service Company Trailer Schema for 1A9181 - 1989	\N
@@ -15451,7 +15451,7 @@
 19404	Container Enterprise Trailer Schema for 1C9330 - 1987	\N
 19405	Diamond D Trailer Manufacturing Schema for 1D9121 - 1987	\N
 19407	Dimensional Homes, Inc. Trailer Schema for 1A9149 - 1987	f
-19408	Calico Trailers Schema for 1C9326 - 1987	f
+19408	Calico Trailers Schema for 1C9326 (1987-1992)	f
 19409	Henley's Trailers, Inc. Schema for 1H9110 - 1986	f
 19410	Eagle Bus Manufacturing Inc Schema for 1EU - 1989	f
 19411	Westcar Industries Ltd. Trailer Schema for 1W9135 - 1989	f
@@ -15857,7 +15857,7 @@
 19821	Bigbee Trailers, Inc. Schema for 1B9220 - 1989	\N
 19822	Eclipse Trailers, Inc. Schema for 1E9097 - 1988	\N
 19823	Fitzgerald Industries Inc Trailer Schema for 7JV - 2018	\N
-19824	Accelerated Media Technologies, Inc. Trailer Schema for 4A9091 - 2018	f
+19824	Accelerated Media Technologies, Inc. Trailer Schema for 4A9091 (2018-2025)	f
 19825	Autonation Carriers, Inc. Trailer Schema for 7JW - 2018	f
 19826	Innovative Control dba Criminalistics, Inc. Trailer Schema for 1C9762 - 2017	\N
 19827	Forever Bunkhouses Trailer Schema for 1F9491 - 2018	f
@@ -18072,7 +18072,7 @@
 22261	RED MOUNTAIN INDUSTRIAL Trailer Schema for 1R9925 (2019)	f
 22263	Honda Civic/Civic Hatch Schema for 1HG/5KB/19X (MY2021)	\N
 22269	Hyundai Santa Fe Schema for 5NM (MY2021)	\N
-22271	TAIWAN GOLDEN BEE COMPANY - Schema for Motorcycle RFC (MY2019-	\N
+22271	TAIWAN GOLDEN BEE COMPANY - Schema for Motorcycle RFC (MY2019-MY2023)	\N
 22272	LION BUSES INC. DBA THE LION ELECTRIC CO. - Schema for Bus 2A9198 (MY2020-	\N
 22273	EURO TRAILERS Trailer Schema for 1E9658 (2019)	f
 22274	LION BUSES INC. DBA THE LION ELECTRIC CO.- Schema for Incomplete Vehicle 2A9217 (MY2020-	\N
@@ -18456,7 +18456,7 @@
 22701	GMC Terrain Schema for 3GK (MY2022)	f
 22702	GMC Yukon/Yukon XL Schema for 1GK (MY2022)	f
 22703	Chevrolet Silverado Medium Duty (GM 515/51P) Incomplete Schema for 1HT/1HV (MY2022)	\N
-22704	Proterra Bus Schema for 7JZ - 2021	f
+22704	Proterra Bus Schema for 7JZ (2021-2023)	f
 22705	I-35 TRAILERS, LLC Trailer Schema for 1Z9637 - (2021)	\N
 22706	GARCIA'S TRAILERS LLC Trailer Schema for 1G9602 - (2021)	f
 22709	CIRCLE 8 TRAILERS Trailer Schema for 4C9609 - (2021)	f
@@ -20327,7 +20327,7 @@
 24638	RAD RYDZ, LLC - Schema for LSV 1R9991 (MY2022)	\N
 24639	RO7 SERVICES LLC Trailer Schema for 1R9990 MY(2023-	f
 24640	BUCKSTOP TRUCKWARE, INC - Schema for Trailer 4B9147 (MY2017-	\N
-24641	HK PUVITER INTERNATIONAL CO., LIMITED - Schema for MC R2X (MY2017-	\N
+24641	HK Puviter International Co. Limited Motorcycle Schema for R2X (MY2017-MY2025)	\N
 24642	Toyota Tacoma Schema for 3TM/3TY (MY2023)	\N
 24643	ASTON METAL ART - Schema for Trailer 4A9245 (MY2022-	f
 24644	L & R RACING INC DBA DRR INC - Schema for ATV (Export Only) 1L9600 MY(2022)	\N
@@ -20473,7 +20473,7 @@
 24786	GM Chevrolet Colorado Schema for 1GB (MY2023)	\N
 24787	GMC Canyon Schema for 1GT/1GD (MY2023)	f
 24788	GMC BrightDrop EV Schema for 2G5 (MY2023)	f
-24789	TICO Manufacturing Division Schema for 1T9825 MY(2022-	\N
+24789	TICO Manufacturing Division Schema for 1T9825 MY(2022)	\N
 24790	CELLTECH TRAILERS LLC Schema for 4C9669 MY(2022-	f
 24791	BACK PORCH HOMES, LLC - Schema for Trailer 7P1 MY(2022-	f
 24792	TRAILER SHOP S.A. DE C.V. - Schema for 3T9251 (MY2022-2024)	f
@@ -21379,7 +21379,7 @@
 25721	IRON BULL CARTS LLC - Schema for LSV 7WD (MY2023-	\N
 25722	LANDSEND TRAILERS Schema for 1L9665 MY(2023-	\N
 25723	LONESTAR SPECIALTY VEHICLES - Schema for Truck 1L9660 (MY2019-	\N
-25724	REC BOAT HOLDINGS LLC - Schema for Trailer 566 MY(2024-	\N
+25724	REC BOAT HOLDINGS LLC - Schema for Trailer 566 MY(2024-2026)	\N
 25725	SNYDER WELDING TECHNOLOGIES, LLC - Schema for Trailer 4S9682 (MY2023-	f
 25726	Honda Odyssey Schema for JHL (MY2024)	f
 25727	Honda Odyssey Schema for 5J6/5FN/7FA (MY2024)	f
@@ -21687,7 +21687,7 @@
 26045	Honda Accord / Accord Hybrid Schema for 2HG (MY2024)	\N
 26046	Honda Accord / Accord Hybrid Schema for SHH (MY2024)	\N
 26047	Honda Accord / Accord Hybrid Schema for 3HG (MY2024)	\N
-26048	MOKE INTERNATIONAL LIMITED - Schema for Replica Vehicle SD8 (MY2024-	\N
+26048	Moke International Limited Replica Vehicle Schema for SD8 (MY2024-MY2026)	\N
 26049	ZERO MOTORCYCLES, INC. - Schema for 538 (MY2024)	\N
 26050	Dodge Durango Schema for 1C4 (MY2024)	f
 26053	Dodge Ram ProMaster 1500/2500/3500 Schema for 1C4/1C6 (MY2024)	f
@@ -21972,7 +21972,7 @@
 26346	NOVIELLI BOAT BUILDERS INC Trailer Schema for 1N9440 MY(2024-	\N
 26347	TYPE 2 CAMPERS INC Trailer Schema for 4T9500 MY(2023-	\N
 26348	ACP TRAILERS Schema for 4A9294 MY(2023-	\N
-26349	HARLEY DAVIDSON Motorcycle Schema (ORG/NICB) for 1HD/5HD MY(2024-	f
+26349	HARLEY DAVIDSON Motorcycle Schema (ORG/NICB) for 1HD/5HD MY(2024)	f
 26350	Aston Martin Valour Schema for SCF (MY2024)	\N
 26351	Ford Mustang Mach-E Schema for 3FM (MY2024)	\N
 26352	HERCULES ENTERPRISES LLC. - Schema for Trailer 5K8 (MY2024-	f
@@ -22019,7 +22019,7 @@
 26394	Toyota Passenger Car schema for JTD/JTK - 2006	\N
 26395	TERBERG BENSCHOP B.V. - Schema for Truck XLW (MY2023-MY2024)	\N
 26396	Stageline Mobile Stage Inc. Trailer Schema for 2N9045 MY(2023-2024)	f
-26397	Chongqing Astronautic Bashan Motorcycle Schema for LHJ (MY2023-	\N
+26397	Chongqing Astronautic Bashan Motorcycle Schema for LHJ (MY2023-MY2025)	\N
 26398	Piaggio and Vespa Schema for ZAP (MY2024)	\N
 26400	Piaggio and Vespa Motorcycle Schema for ZAP (MY2025)	\N
 26402	HARBINGER MOTORS INC. - Schema for 1H9813 (MY2024)	\N
@@ -22078,7 +22078,7 @@
 26457	REY CARGO, LLC Trailer Schema for 4R9034 MY(2024-	f
 26458	KCH TRAILERS - Schema for 1K9441 (MY2024-	f
 26459	CONCHO EQUIPMENT & SERVICES - Schema for Trailer 4C9702 (MY2024-	f
-26460	ZHEJIANG FEISHEN VEHICLE INDUSTRY CO., LTD. - Schema for L7K (MY2020-	\N
+26460	Zhejiang Feishen Vehicle Industry Motorcycle Schema for L7K (MY2020-MY2025)	\N
 26461	TEAM REFURB & SUPPORT Trailer Schema for 4T9525 MY(2024-	f
 26462	CARTIOLOGY LLC LSV Schema for 4C9701 MY(2024-	\N
 26463	TENNESSEE TRAILERS INC. - Schema for 1TP (MY2024-2025)	\N
@@ -22105,7 +22105,7 @@
 26484	Navistar Complete/Incomplete Truck Tractor Schema for 1HS/2HS/3HC/3HS (MY2021)	\N
 26485	Navistar Engine and Plant Schema (MY2021)	\N
 26486	T & G SERVICES - Schema for Trailer 4T9527 (MY2024-	f
-26487	SHANDONG ODES INDUSTRY CO.,LTD. - Schema for H0J (MY2023-	\N
+26487	Shandong Odes Industry Off-Road Vehicle Schema for H0J (MY2023-MY2025)	\N
 26488	SUPERIOR STORAGE TANKS & TRAILERS Schema for 4S9697 MY(2024-	f
 26489	SOUTH GEORGIA CARGO, LLC Trailer Schema for 54G MY(2011-	f
 26490	TUSCARORA STRUCTURES INC. - Schema for Trailer 4T9526 (MY2024-	f
@@ -22638,7 +22638,7 @@
 27027	Nissan Kicks MPV Schema for 3N8 (MY2025)	\N
 27028	Nissan Rogue Schema for JN8 (MY2025)	\N
 27029	Nissan Rogue Schema for 5N1 (MY2025)	\N
-27030	BRAVO TRAILERS LLC Schema for 7YL MY(2024-	f
+27030	BRAVO TRAILERS LLC Schema for 7YL MY(2024-2026)	f
 27031	Nissan Sentra Schema for 3N1 (MY2025)	\N
 27032	Infiniti QX60 Schema for 5N1 (MY2025)	\N
 27033	International Motors Complete/Incomplete Truck Schema (MY2024)	\N
@@ -22988,7 +22988,7 @@
 27392	Toyota Corolla Schema for 5YF (MY2025)	\N
 27393	ADAPTIVE HUMANITY LLC Trailer Schema for 4A9315 MY(2024-	\N
 27394	PURPLE LINE LLC - Schema for Trailer 1P9772 (MY2025-	\N
-27395	KING TRAILERS, LLC - Schema for 7ZB (MY2024-	\N
+27395	KING TRAILERS, LLC - Schema for 7ZB (MY2024-2026)	\N
 27396	SHANDONG JEKEEN INTELLIGENT MANUFACTURING TECHNOLOGY CO., LTD. - Schema for Trailer L7Y (MY2024-	\N
 27397	X-STAR TRAILERS LLC Schema for 1X9039 MY(2021-	\N
 27398	NANTONG RELIANCE MACHINERY MANUFACTURING TECHNOLOGY CO., LTD. - Schema for Trailer H09RLC (MY2024-	\N
@@ -23344,7 +23344,7 @@
 27755	ZHEJIANG GEELY MING INDUSTRIAL CO., LTD - Schema for LB2 (MY2024-	\N
 27756	TRAILERS NIAGARA MANUFACTURING Trailer Schema for 2T9149 MY(2012-	f
 27757	FAULT LINE TRAILERS AND AUTO SALES LLC - Schema for Trailer 1F9596 (MY2024-	\N
-27758	TAIZHOU ZHILONG TECHNOLOGY CO.,LTD - Schema for HZ2 (MY2024-	\N
+27758	Taizhou Zhilong Technology Motorcycle Schema for HZ2 (MY2024-MY2025)	\N
 27759	Nissan Kicks Play Schema for 3N1 (MY2025)	\N
 27760	Nissan Z Schema for JN1 (MY2025)	\N
 27761	SO CAL TRAILER BUILDERS - Schema for 4S9718 (MY2024-	\N
@@ -23618,7 +23618,7 @@
 28030	C & B MANUFACTURING - Schema for Trailer 572 (MY2021-MY2023)	\N
 28031	WUXI XIYAO INTELLIGENT TECHNOLOGY CO., LIMITED - Schema for R46 (MY2025-	\N
 28032	BISON MOTORS INC Truck Schema for 4B9395 MY(2025-	\N
-28033	C & B MANUFACTURING - Schema for Trailer 572 (MY2024-	\N
+28033	C & B Manufacturing Trailer Schema for 572 (MY2024-MY2025)	\N
 28034	GEAR HUB TRAILERS LLC - Schema for 1G9666 (MY2025-	\N
 28035	CHTC KINWIN(NANJING) AUTOMOBILE CO., LTD. - Schema for LA9HTK (MY2024-	\N
 28036	Schmucker Welding Trailer Schema for 4S9195 (MY2009-MY2024)	\N
@@ -23760,7 +23760,7 @@
 28174	Forest River Trailer Schema for 4X4 (MY2025)	\N
 28175	TAYLOR RIG AND EQUIPMENT, LLC Trailer Schema for 4T9569 MY(2025-	\N
 28176	TRIPLE TRAILERS LLC - Schema for 4T9570 (MY2025-	\N
-28177	Acura MDX Schema for 5J8 (MY2026-	f
+28177	Acura MDX Schema for 5J8 (MY2026)	f
 28178	Hyundai Genesis GV80 Schema for KMU (MY2026)	\N
 28179	Hyundai Santa Cruz Pickup Schema for 5NT (MY2026)	\N
 28181	ANVIL TRAILER LLC Schema for 7FY MY(2016-	\N
@@ -23788,7 +23788,7 @@
 28203	Volvo EX30 Schema for 7JD (MY2026)	\N
 28204	STREVELER FAB AND MACHINE - Schema for Trailer 1Z9778 (MY2025-	\N
 28205	TOW SMART TRAILERS LLC - Schema for 4T9564 (MY2025-	\N
-28206	ZHEJIANG QIANJIANG MOTORCYCLE CO., LTD. Schema for LBB (MY2025-	\N
+28206	Zhejiang Qianjiang Motorcycle Schema for LBB (MY2025)	\N
 28207	PLAINSCRAFT LLC Trailer Schema for 1P9929 MY(2025-	\N
 28208	Mercedes-Benz Passenger Car Schema for W1K MY(2026)	\N
 28209	Mercedes Benz MPV Schema for W1N MY(2026)	\N
@@ -23808,7 +23808,7 @@
 28223	HAAS METAL ENGINEERING INC. - Schema for Trailer 1H9705 (MY2025-	\N
 28224	Hyundai Santa Fe Schema for 5NM MY(2026)	\N
 28225	ODULAIR, LLC - Schema for Trailer 1Z9467 (MY2025-	\N
-28226	SUNSET PARK & RV INC. - Schema for Trailer 7J3 (MY2026-	\N
+28226	Sunset Park & RV Trailer Schema for 7J3 (MY2026)	\N
 28227	MAXIM TRAILERS INC. Schema for 4M9295 MY(2025-	\N
 28228	Jet Boats of Texas Trailer Schema for 1J9580 MY(2025-	\N
 28229	Gulf of America Manufacturing LLC Trailer Schema for 1G9680 MY(2025-	\N
@@ -23843,7 +23843,7 @@
 28258	MROVI TRAILER PARTS LLC Schema for 4M9296 MY(2025-	\N
 28259	AAA TINY HOME CONSULTANTS LLC Trailer Schema for 4A9334 MY(2025-	\N
 28260	Hyundai Elantra N Schema for KMH (MY2026-	\N
-28261	Hyundai Elantra Schema for KMH (MY2026-	\N
+28261	Hyundai Elantra Schema for KMH (MY2026)	\N
 28262	INTERNATIONAL RV MANUFACTURING LLC - Schema for Trailer 1Z9649 (MY2025-	\N
 28263	VINTAGE CAMPER COMPANY Trailer Schema for 1V9283 MY(2025-	\N
 28264	Honda Civic/Civic SI Sedan Schema for 2HG (MY2026)	\N
@@ -24057,14 +24057,14 @@
 28476	Volkswagen Golf GTI / Golf-R Schema for WVW MY(2026)	f
 28477	UNITED MACHINE CORPORATION Trailer Schema for 1U9227 MY(2025-	\N
 28478	AMBER WAVES INC. Trailer Schema for 4A9224 MY(2025-	\N
-28479	Acura Integra/Integra Type S PC Schema for 19U (MY2026-	f
+28479	Acura Integra/Integra Type S PC Schema for 19U (MY2026)	f
 28480	Hyundai Tucson Schema for 5NM (MY2026-	\N
 28481	Hyundai Tucson Schema for KM8 (MY2026-	\N
 28482	Aston Martin Valhalla Schema for SCF (MY2026)	\N
 28483	Denton Equipment Trailer Schema for 1D9954 (MY2025-	\N
 28484	Toyota Corolla Sedan Schema for JTD (MY2026)	\N
-28485	MAZDA Mazda3 Schema for 3MZ (MY2026-	\N
-28486	MAZDA Mazda3 Schema for JM1 (MY2026-	\N
+28485	MAZDA Mazda3 Schema for 3MZ (MY2026)	\N
+28486	MAZDA Mazda3 Schema for JM1 (MY2026)	\N
 28487	BRIDGER FABRICATION LLC Trailer Schema for 4B9361 MY(2025-	\N
 28488	F.L.T. TRAILERS Schema for 3F9071 MY(2025-	\N
 28489	Bentley Continental GTC Speed (V8) Schema for SCB (MY2025)	\N
@@ -24186,7 +24186,7 @@
 28606	Rolls-Royce Schema for SLA MY(2026)	\N
 28607	Rolls-Royce Schema for SCA MY(2026)	\N
 28608	Hyundai Ioniq 6/Ioniq 6 N Schema for KMH (MY2026)	\N
-28609	Hyundai Ioniq 5 (Robotaxi) Schema for PFD (MY2026-	\N
+28609	Hyundai Ioniq 5 (Robotaxi) Schema for PFD (MY2026)	\N
 28610	MEB TRAILER SALES Schema for 492 (MY2026-	\N
 28611	HTC GROUP LIMITED Trailer Schema for 7UY (MY2026-	\N
 28612	SH DISTRIBUTING, INC Trailer Schema for 590 (MY2026-	\N
@@ -24225,7 +24225,7 @@
 28646	Toyota Land Cruiser Schema for JTE (MY2026)	\N
 28647	JESUS GARZA LUMBRERAS Trailer Schema for 3J9103 MY(2025-	\N
 28648	EDUARDO JAVIER SANMIGUEL SALOMON Trailer Schema for 3E9074 MY(2025-	\N
-28649	Toyota Lexus RZ Schema for JTJ (MY2026-	\N
+28649	Toyota Lexus RZ Schema for JTJ (MY2026)	\N
 28650	LAKESIDE TRAILERS LLC Schema for 1L9711 MY(2025-	\N
 28651	TAYLOR & ARD EQUIPMENT Trailer Schema for 728 MY(2025-	\N
 28652	CUSTOM SITE SOLUTIONS Trailer Schema for 4C9746 MY(2025-	\N
@@ -24272,7 +24272,7 @@
 28693	REITNOUER, INC. Trailer Schema (NICB) for 1RN (MY2021-	\N
 28694	Bay Equipment Rentals Trailer Schema for 4B9396 (MY2025-	\N
 28695	Putzmeister Moertelmaschinen GmbH Trailer Schema for WPU (MY2025-	\N
-28696	DENAGO EV CORPORATION LSV Schema for 7XB MY(2025-	\N
+28696	DENAGO EV CORPORATION LSV Schema for 7XB MY(2025)	\N
 28697	EVOBUS GMBH Bus Schema for WEB MY(2025-	\N
 28698	Great Day Golf Carts of OIB LLC LSV Schema for 1G9685 (MY2025-	\N
 28699	PATRIOT SPECIALTY RV, LLC Trailer Schema for 1P9945 MY(2026-	\N
@@ -24295,14 +24295,14 @@
 28716	GREENFIELD WELDING LLC Trailer Schema for 4C9325 MY(2022-	\N
 28717	Kia K4 Schema for 3KP MY(2026)	\N
 28718	Honda Prelude Schema for JHM (MY2026)	\N
-28719	Harley-Davidson Motorcycle Schema for 1HD (MY2026-	\N
-28720	HDMC (Thailand) Limited Motorcycle Schema for MLY (MY2026-	\N
+28719	Harley-Davidson Motorcycle Schema for 1HD (MY2026)	\N
+28720	HDMC (Thailand) Limited Motorcycle Schema for MLY (MY2026)	\N
 28721	JAGUAR MANUFACTURING, INC. Trailer Schema for 1J9586 MY(2025-	\N
 28722	TEXAS STAR INDUSTRIAL MANUFACTURING Trailer Schema for 4S9659 (MY2025-	\N
 28723	Betts Platinum Group Trailer Schema for 4B9415 (MY2025-	\N
 28724	Indian Motorcycle Schema for 56K (MY2026)	\N
 28725	Chongqing Charming Motorcycle Schema for LTE (MY2025-	\N
-28726	Subaru WRX Schema for JF1 (MY2026-	\N
+28726	Subaru WRX Schema for JF1 (MY2026)	\N
 28727	Fantic Motorcycle Schema for ZFM (MY2025-	\N
 28728	Spectrum Sports International Trailer Schema for 4S9031 (MY2006-	\N
 28729	JRS Food Trailers LLC Schema for 1J9584 MY(2025-	\N
@@ -24310,7 +24310,7 @@
 28731	DNJ Trailers LLC Schema for 1D9870 (MY2026-	\N
 28732	Zhejiang Jianying Locomotive Motorcycle Schema for HT5 (MY2025-MY2026)	\N
 28733	Toyota Sequoia Schema for 7SV (MY2026)	\N
-28734	Toyota Tacoma Schema for 3TM/3TY (MY2026-	\N
+28734	Toyota Tacoma Schema for 3TM/3TY (MY2026)	\N
 28735	Toyota Sienna Schema for 5TD (MY2026-	\N
 28736	Nissan Altima Schema for 1N4 (MY2026)	\N
 28737	Nissan Pathfinder Schema for 5N1 (MY2026)	\N
@@ -24338,7 +24338,7 @@
 28759	NorthUp Saunas Trailer Schema for 1N9471 (MY2025-	\N
 28760	CGS Premier Trailer Schema for 4C9356 (MY2024-	\N
 28761	GCP USA GROUP INC Trailer Schema for 1G9684 MY(2025-	\N
-28762	Toyota 4Runner Schema for JTE (MY2026-	\N
+28762	Toyota 4Runner Schema for JTE (MY2026)	\N
 28763	NOVA CUSTOM TRAILERS INC Schema for 1N9468 MY(2025-	\N
 28764	Forest River Trailer Schema for 5ZT (MY2026-	\N
 28765	Forest River Trailer Schema for 4X4 (MY2026-	\N
@@ -24348,7 +24348,7 @@
 28769	 Integrated Micro-Electronics Motorcycle Schema for PAG (MY2026)	\N
 28770	Zero Motorcycles Inc Schema for 538 (MY2026)	\N
 28771	KENNCO MANUFACTURING INC Trailer Schema for 1K9458 MY(2025-	\N
-28772	Toyota Crown Signia Schema for JTD MY(2026-	\N
+28772	Toyota Crown Signia Schema for JTD MY(2026)	\N
 28773	Ford Bronco Schema 1FM (MY2026)	\N
 28774	Ford Bronco Sport Schema 3FM (MY2026)	\N
 28775	Ford Mustang Mach-E Schema for 3FM (MY2026)	\N
@@ -24357,7 +24357,7 @@
 28778	Bimota Motorcycle Schema for ZRP (MY2025-	\N
 28779	Security View Trailer Schema for 4S9759 (MY2025-	\N
 28780	Northern Towers Industries Trailer Schema for 2N9096 MY(2024-	\N
-28781	Acura ADX Schema for 3HD (MY2026-	f
+28781	Acura ADX Schema for 3HD (MY2026)	f
 28782	MEYERS MANX, LLC Replica Vehicle Schema for 4M9220 (MY2026-	\N
 28783	Chaofeng Automobile (Guangdong) Trailer Schema for LA9CFR (MY2024-	\N
 28784	Shandong Weishi Automobile Manufacturing Trailer Schema for LA9PWS (MY2022-	\N
@@ -24391,7 +24391,7 @@
 28812	JJM TRAILERS LLC Schema for 1J9550 MY(2025-	\N
 28813	ShangDong JiLu Auto-Refitting Trailer Schema for LPG (MY2024-	\N
 28814	15203341 CANADA INC Trailer Schema for 2C9333 MY(2025-	\N
-28815	POLARIS INDUSTRIES INC. Motorcycle Schema for 57X MY(2026-	\N
+28815	Polaris Industries Motorcycle Schema for 57X MY(2026)	\N
 28816	Torrey Lake Manufacturing Trailer Schema for 4T9581 (MY2025-	\N
 28817	Zhejiang Today Sunshine New Energy Vehicle LSV Schema for R8V (MY2025-	\N
 28818	FAB Country Outfitters LLC Trailer Schema for 1F9611 MY(2025-	\N
@@ -24401,7 +24401,7 @@
 28822	WRIGHT TRAILERS INC Schema for 1S9132 MY(1984-	\N
 28823	TRIPLE L GROUP LLC Trailer Schema for 1L9613 MY(2025-	\N
 28824	Fitzgerald Trailers Schema for 7UF (MY2023-MY2025)	\N
-28825	Honda Accord/Accord Hybrid Schema for 1HG/19X MY(2026-	\N
+28825	Honda Accord/Accord Hybrid Schema for 1HG/19X MY(2026)	\N
 28826	JT-Kustoms LSV Schema for 1J9537 (MY2026-	\N
 28827	Stout Conveyors Trailer Schema for 4S9545 (MY2025-	\N
 28828	The Trailer Factory Schema for 4T9582 (MY2025-	\N
@@ -24418,7 +24418,7 @@
 28839	Buffalo Aluminum Designs Trailer Schema for 4B9385 (MY2025-	\N
 28840	TOP GUN MANUFACTURING LLC Schema for Trailer 4T9322 MY(2025-	\N
 28841	Honda Pilot Schema for 5FN (MY2026-	\N
-28842	Jeep Recon Schema for 3C4 (MY2026-	\N
+28842	Jeep Recon Schema for 3C4 (MY2026)	\N
 28843	SWINGLIFT TRANSPORT SERVICES LLC Trailer Schema for 4S9760 MY(2025-	\N
 28844	Koluman Otomotiv Trailer Schema for NLF (MY2025-	\N
 28845	Off Road Accessories (ARB) Trailer Schema for 6RH (MY2025-	\N
@@ -24428,7 +24428,7 @@
 28849	Kawasaki Schema for JKA/JKB/JK1/RGS - 1982	\N
 28850	Kawasaki Schema for JKA/JKB/JK1/RGS - 1983	\N
 28851	Kawasaki Schema for JKA/JKB/JK1/RGS - 1984	\N
-28852	Mazda CX-70 Schema for JM3 (MY2026-	\N
+28852	Mazda CX-70 Schema for JM3 (MY2026)	\N
 28853	ADDAX Overland LLC Trailer Schema for 4A9262 MY(2026-	\N
 28854	ROCKET EQUIPMENT LLC Trailer Schema for 4R9059 MY(2026-	\N
 28855	 Harbinger Motors Chassis Schema for 7ZN (MY2026-	\N
@@ -24440,7 +24440,7 @@
 28861	Honda Civic Hatchback Type R Schema for JHM MY(2026)	\N
 28862	S3E LLC SERIES 2 Trailer Schema for 4S9692 (MY2026-	\N
 28863	Zoox, INC. PC Schema for 7Z0 MY(2027-	\N
-28864	Chongqing Liyang Jiayu Motorcycle Schema for LC4 (MY2025-	\N
+28864	Chongqing Liyang Hongben Motorcycle Schema for LC4 (MY2025)	\N
 28865	Toyota Mirai Schema for JTD (MY2026-	\N
 28866	American EV LSV Schema for 4A9345 (MY2026-	\N
 28867	Profood And Wheels Trailer Schema for 3P9046 MY(2025-	\N
@@ -24457,9 +24457,9 @@
 28878	Touch of Redland Trailer Schema for 4T9401 (MY2026-	\N
 28879	Sol Guard Inc Trailer Schema for 4S9750 (MY2026-	\N
 28880	CWI Trailers Inc Schema for 4C9753 (MY2026-	\N
-28881	Toyota RAV4 / RAV4 Hybrid Schema for 2T3 MY(2026-	\N
-28882	Toyota RAV4 / RAV4 Hybrid Schema for 4T3 MY(2026-	\N
-28884	Toyota RAV4 / RAV4 Hybrid Schema for JTM MY(2026-	\N
+28881	Toyota RAV4 / RAV4 Hybrid Schema for 2T3 MY(2026)	\N
+28882	Toyota RAV4 / RAV4 Hybrid Schema for 4T3 MY(2026)	\N
+28884	Toyota RAV4 / RAV4 Hybrid Schema for JTM MY(2026)	\N
 28885	Toyota Rav4 PHEV (Prime) Schema for JTM MY(2026-	f
 28886	BeeLine Products Trailer Schema for 4B9419 MY(2026-	\N
 28887	Rivers Edge Boatworks Trailer Schema for 4R9086 (MY2026-	\N
@@ -24506,10 +24506,10 @@
 28929	Peter Friesen Loewen Trailer Schema for 3GV MY(2026-	\N
 28930	AC Scott Construction LLC Trailer Schema for 4A9350 MY(2026-	\N
 28931	California Solution Trailers LLC Schema for 4C9695 MY(2025-	\N
-28932	Goldhofer AG Trailer Schema for WG0 MY(2025-	\N
+28932	Goldhofer AG Trailer Schema for WG0 MY(2025)	\N
 28933	Plastic Development Group LSV Schema for 7Y6 (MY2026-	\N
 28934	RS Repair & Custom Trailers INC Schema for 1R9772 MY(2013-	\N
-28935	ZEEKR INTELLIGENT TECHNOLOGY US, LLC Schema for L6T MY(2026-	\N
+28935	ZEEKR INTELLIGENT TECHNOLOGY US, LLC Schema for L6T MY(2026)	\N
 28936	Kinetic Carriers Trailer Schema for 1K9455 MY(2026-	\N
 28937	CABINPRO CONSTRUCTION LLC Trailer Schema for 4C9755 MY(2026-	\N
 28938	CIRCLE B TRAILERS Schema for 4C9751 MY(2026-	\N
@@ -24588,7 +24588,7 @@
 29011	TUFFSHITRAILERS LLC Trailer Schema for 4T9548 MY(2026-	\N
 29012	Lightship Energy, INC  Trailer Schema for 1L9681 MY(2026-	\N
 29013	Bills Custom FAB Inc. Trailer Schema for 4B9411 MY(2026-	\N
-29014	Mazda CX-5 Schema for JM3 (MY2026-	\N
+29014	Mazda CX-5 Schema for JM3 (MY2026)	\N
 29015	Seangles Inc. LSV Schema for 72M MY(2026-	\N
 29016	Altis Powersports Off-Road Vehicle (WMC) Schema for A6A (MY2024-MY2025)	\N
 29017	Countryview Welding Trailer Schema for 4C9756 (MY2026-	\N
@@ -24606,8 +24606,8 @@
 29029	Jayco Trailer Schema for 1UJ (MY2027-	\N
 29030	Precision Trailers LLC Schema for 7KL MY(2026-	\N
 29031	Gridko LLC Trailer Schema for 1G9687 MY(2026-	\N
-29032	Toyota Grand Highlander Schema for 5TD MY(2026-	\N
-29033	Lexus TX Schema for 5TD MY(2026-	f
+29032	Toyota Grand Highlander Schema for 5TD MY(2026)	\N
+29033	Lexus TX Schema for 5TD MY(2026)	f
 29034	Gandall LLC Trailer Schema for 1G9526 MY(2016-	\N
 29035	Beast Cargo LLC Trailer Schema for 72Y MY(2026-	\N
 29036	RGM Custom Welding LLC Trailer Schema for 4R9088 MY(2026-	\N
@@ -24733,7 +24733,7 @@
 29159	Packable Trailers Schema for 1P9966 (MY2026-	\N
 29160	CIF Industries, INC. Trailer Schema for 4C9345 MY(2026-	\N
 29161	Balon Corporation Trailer Schema for 1B9755 for MY(2026-	\N
-29162	Toyota Corolla Cross Schema for 7MU (MY2026-	\N
+29162	Toyota Corolla Cross Schema for 7MU (MY2026)	\N
 29163	Alliance North America, Inc Trailer Schema for 7H6 MY(2026-	\N
 29164	Rydon Electric Vehicles LSV Schema for 732 (MY2027-	\N
 29165	Earth First Campers Trailer Schema for 1E9752 (MY2026-	\N
@@ -25110,7 +25110,7 @@
 29540	J Trailers LLC Schema for 1J9594 MY(2026-	\N
 29541	Hyundai Ioniq 6 N Schema for KMH (MY2027-	\N
 29542	Sherco Motorcycle Schema for VNB (MY2027-	\N
-29543	Mitsubishi Outlander Schema for JA4 (MY2027-	\N
+29543	Mitsubishi Outlander/Outlander PHEV Schema for JA4 (MY2027-	\N
 29544	Ford Mustang GTD Schema for 2FA MY(2027-	\N
 29545	Ford Bronco Sport Schema 3FM MY(2027-	\N
 29546	Ford Maverick Schema for 3FT MY(2027-	\N
@@ -25163,7 +25163,7 @@
 29594	Subaru Uncharted Schema for JTM MY(2027-	\N
 29595	EVFMX USA (Vanta) LSV Schema for 73U (MY2026-	\N
 29596	Winstar Road Supply LLC Trailer Schema for 1W9721 MY(2026-	\N
-29597	Textron E-Z-GO LLC  LSV Schema for 10R MY(2026-	\N
+29597	Textron E-Z-GO LLC  LSV Schema for 10R MY(2026)	\N
 29598	Cenntro Automotive Corporation - Truck Schema for 7MW MY(2026-	\N
 29599	Cenntro Automotive Corporation Incomplete Truck Schema for 7ZD MY(2026-	\N
 29600	Duramex Trailers LLC Schema for 73V MY(2026-	\N
@@ -25373,3 +25373,76 @@
 29804	JUNJIN Construction & Robot Trailer Schema for KP9BEW (MY2026-	\N
 29805	Stellantis Auto S.A.S. LSV Schema for VYF (MY2026-	\N
 29806	Ram Promaster City Schema for ZFB (MY2027-	\N
+29807	Lexus TX Schema for 5TD (MY2027-	\N
+29808	Toyota Grand Highlander Schema for 5TD (MY2027-	\N
+29809	Zeekr Intelligent Technology US, LLC Schema for L6T MY(2027-	\N
+29810	Toyota Tacoma Schema for 3TM/3TY (MY2027-	\N
+29811	Toyota Corolla Cross Schema for 7MU (MY2027-	\N
+29812	Subaru WRX Schema for JF1 (MY2027-	\N
+29813	Volkswagen Atlas Cross Sport/Atlas Cross Sport 4Motion Schema for 1V2 (MY2027-	\N
+29814	Volkswagen Atlas Cross Sport/Atlas Cross Sport 4Motion Schema for 3VV (MY2027-	\N
+29815	Nexon EV LSV Schema for 1N9484 (MY2026-	\N
+29816	Zhejiang Qianjiang Motorcycle Schema for LBB (MY2026-	\N
+29817	MAZDA Mazda3 Schema for JM1 (MY2027-	\N
+29818	MAZDA Mazda3 Schema for 3MZ (MY2027-	\N
+29819	Textron E-Z-GO LLC  LSV Schema for 10R MY(2027-	\N
+29820	Hyundai Ioniq 5 (Waymo) Schema for 7YA (MY2027-	\N
+29821	Sunset Park & RV Trailer Schema for 7J3 (MY2027-	\N
+29822	Quadra Pumps Trailer Schema for 1Z9789 (MY2026-	\N
+29823	MCD Trailers USA Schema for 4M9315 (MY2026-	\N
+29824	Renmark Pacific Corp Trailer Schema for 4R9098 (MY2026-	\N
+29825	Accelerated Media Technologies Trailer Schema for 4A9091 (MY2026-	\N
+29826	Anel Corporation Trailer Schema for 4A9367 MY(2026-	\N
+29827	Freehold Cartage (FCI) Trailer Schema for 1F9623 (MY2026-	\N
+29828	Toyota 4Runner Schema for JTE (MY2027-	\N
+29829	Heartland Trailer Manufacturing & Sales Schema for 430 (MY2026-	\N
+29830	The Alpha Trailer Schema for 4T9610 (MY2026-	\N
+29831	Chongqing Liyang Hongben Motorcycle Schema for LC4 (MY2026-	\N
+29832	Taizhou Zhilong Technology Motorcycle Schema for HZ2 (MY2026-	\N
+29833	Jinan Jedi Motor Technology Motorcycle Schema for LSN (MY2025-	\N
+29834	Off Grid Innovation USA Trailer Schema for 1Z9802 (MY2026-	\N
+29835	Toyota Crown Signia Schema for JTD (MY2027-	\N
+29836	Toyota Rav4/Rav4 PHEV Schema for 2T3 (MY2027-	\N
+29837	Toyota Rav4/Rav4 PHEV Schema for JTM (MY2027-	\N
+29838	Toyota Rav4/Rav4 PHEV Schema for 4T3 (MY2027-	\N
+29839	Galactica Investment Trailer Schema for 1G9699 (MY2026-	\N
+29840	C & B Manufacturing Trailer Schema for 572 (MY2026-	\N
+29841	ChuteHelp Inc. Trailer Schema for 4C9768 MY(2026-	\N
+29842	Direct Trailer Source Schema for 1D9975 (MY2026-	\N
+29843	Goldhofer AG Trailer Schema for WG0 (MY2026-	\N
+29844	HDMC (Thailand) Limited Motorcycle Schema for MLY (MY2027-	\N
+29845	Stag Trailers MFG LLC Schema for 7L4 MY(2019-	\N
+29846	Harley-Davidson Motorcycle Schema for 1HD (MY2027-	\N
+29847	Moke International Limited Replica Vehicle Schema for SD8 (MY2027-	\N
+29848	Shandong Odes Industry Off-Road Vehicle Schema for H0J (MY2026-	\N
+29849	Acura Integra PC Schema for 19U MY(2027-	\N
+29850	Acura Integra Type S PC Schema for 19U MY(2027-	\N
+29851	Mazda CX-5 Schema for JM3 (MY2027-	\N
+29852	Hero Motocorp Limited (Harley-Davidson) Motorcycle Schema for MBL (MY2027-	\N
+29853	Chongqing Astronautic Bashan Motorcycle Schema for LHJ (MY2026-	\N
+29854	Polaris Industries Motorcycle Schema for 57X MY(2027-	\N
+29855	Acura ADX Schema for 3HD MY(2027-	\N
+29856	Solaris Bus & Coach Schema for SUU (MY2026-	\N
+29857	Zhejiang Doohan Technology Motorcycle Schema for L1T (MY2026-	\N
+29858	Great Lakes Golf Carts LSV Schema for 1G9695 (MY2026-	\N
+29859	Madu PropTech Trailer Schema for 4M9314 (MY2026-	\N
+29860	Zhejiang Feishen Vehicle Industry Motorcycle Schema for L7K (MY2026-	\N
+29861	Detroit Trailers Schema for 1D9964 (MY2026-	\N
+29862	Oxlava Trailers Schema for 1Z9803 (MY2027-	\N
+29863	Hyundai Ioniq 5 (Robotaxi) Schema for PFD (MY2027-	\N
+29864	Toyota Lexus RZ Schema for JTJ (MY2027-	\N
+29865	Searra Custom Trailers Schema for 1S9605 (MY1996-	\N
+29866	HK Puviter International Co. Limited Motorcycle Schema for R2X (MY2026-	\N
+29867	Denago EV LSV Schema for 7XB (MY2026-	\N
+29868	Solution 1 Manufacturing Trailer Schema for 4S9794 (MY2027-	\N
+29869	Wanco Trailer Schema for 5F1 (MY2027-	\N
+29870	Voronezh ne dogonezh Trailer Schema for 1V9293 (MY2026-	\N
+29871	Hyundai Elantra Schema for KMH (MY2027-	\N
+29872	EZ Trailers LLC Schema for 1E9758 MY(2027-	\N
+29873	North America Trailer Company LTD Schema for 2J9034 MY(2024-2025)	\N
+29874	North America Trailer Company LTD Schema for 2J9034 MY(2026-	\N
+29875	Honda Accord/Accord Hybrid Schema for 1HG MY(2027-	\N
+29876	MSP (Myers-Seth Pumps) Trailer Schema for 4M9316 (MY2027-	\N
+29877	Acura MDX Schema for 5J8 MY(2027-	\N
+29878	Jeep Recon Schema for 3C4 (MY2027-	\N
+29879	Escape Trailer Industries LTD. Schema for 2E9068 MY(2027-	\N
