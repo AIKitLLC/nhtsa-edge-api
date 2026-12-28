@@ -110,9 +110,9 @@ and parses the XML block into `data/form144/days/<YYYY-MM-DD>.json` plus a
   tag prefixes before reading fields.
 - SEC Archives answers HTTP 403 (not 404) for a day with no index. The ingest
   retries once after a pause before treating the day as a weekend or holiday.
-- Fair access: a declared `User-Agent` (`AIKitLLC data.ai-kit.net
-  tuannx87@gmail.com`) and request starts paced to about 7 per second, under the
-  SEC's 10-per-second ceiling.
+- Fair access: a declared `User-Agent` (overridable via `SEC_USER_AGENT`,
+  defaulting to `AIKitLLC data.ai-kit.net contact@ai-kit.net`) and request
+  starts paced to about 7 per second, under the SEC's 10-per-second ceiling.
 - The cache is only as fresh as the last ingest run. There is no scheduled
   refresh yet; treat `coverage.to` as the dataset's "as of" date.
 

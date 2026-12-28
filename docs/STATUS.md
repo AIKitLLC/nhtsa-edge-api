@@ -1,6 +1,10 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-12-11.
+Updated in the same pull request as every code or docs change. Last updated: 2026-12-28.
+
+## SEC Form 144 insider sale notices (2026-12-28)
+
+Rebased [#32](https://github.com/AIKitLLC/nhtsa-edge-api/pull/32) (for [#31](https://github.com/AIKitLLC/nhtsa-edge-api/issues/31)) onto `main`: 6,415 cached Form 144 notices covering `2026-10-20` to `2026-12-23` under `data/form144/` (`manifest.json` + daily JSON files), with `GET /api/v1/form144`, `docs/FORM144.md`, and `SEC_USER_AGENT` override (default `contact@ai-kit.net`, removing the personal email from code and docs).
 
 The [Quickstart](../README.md#quickstart) in the README shows the single and batch VIN decode calls for [#38](https://github.com/AIKitLLC/nhtsa-edge-api/issues/38).
 

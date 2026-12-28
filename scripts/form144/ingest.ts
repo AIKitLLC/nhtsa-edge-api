@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFile
 import { join, resolve } from "node:path";
 import type { Form144Day, Form144Manifest, Form144Security, SaleNotice } from "../../src/form144/store";
 
-export const USER_AGENT = "AIKitLLC data.ai-kit.net tuannx87@gmail.com";
+export const USER_AGENT = process.env.SEC_USER_AGENT ?? "AIKitLLC data.ai-kit.net contact@ai-kit.net";
 export const EDGAR = "https://www.sec.gov";
 const TICKERS_URL = `${EDGAR}/files/company_tickers.json`;
 const MIN_INTERVAL_MS = 140; // ~7 requests/second, under SEC's 10/second fair-access ceiling
