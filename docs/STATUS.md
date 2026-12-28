@@ -1,6 +1,10 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-12-11.
+Updated in the same pull request as every code or docs change. Last updated: 2026-12-28.
+
+## SEC Form 144 insider sale notices (2026-12-28)
+
+Rebased [#32](https://github.com/AIKitLLC/nhtsa-edge-api/pull/32) (for [#31](https://github.com/AIKitLLC/nhtsa-edge-api/issues/31)) onto `main`: 6,415 cached Form 144 notices covering `2026-10-20` to `2026-12-23` under `data/form144/` (`manifest.json` + daily JSON files), with `GET /api/v1/form144`, `docs/FORM144.md`, and `SEC_USER_AGENT` override (default `contact@ai-kit.net`, removing the personal email from code and docs).
 
 The [Quickstart](../README.md#quickstart) in the README shows the single and batch VIN decode calls for [#38](https://github.com/AIKitLLC/nhtsa-edge-api/issues/38).
 
@@ -53,6 +57,7 @@ Nine issues are open. None use `status:blocked`. Milestone fields are empty beca
 | [#79](https://github.com/AIKitLLC/nhtsa-edge-api/issues/79) Full VIN decode on the web (lazy pattern shards) + per-field truth table (FIELD_TRUTH) | `type:feature`, `area:data` | none |
 | [#81](https://github.com/AIKitLLC/nhtsa-edge-api/issues/81) Web demo: stale not-comparable labels (legacy diffVinFields) + 135-file snapshot — pack core into core.bin | `type:bug`, `area:data` | none |
 | [#74](https://github.com/AIKitLLC/nhtsa-edge-api/issues/74) Monthly vPIC upgrade process for the rulite chain: runbook + new-dump check workflow | `type:docs`, `area:pipeline` | none |
+| [#31](https://github.com/AIKitLLC/nhtsa-edge-api/issues/31) Add SEC Form 144 insider sale notices dataset | `type:feature`, `area:routes`, `area:pipeline`, `area:data`, `status:in-progress`, `priority:p2` | M3 Further public datasets |
 | [#22](https://github.com/AIKitLLC/nhtsa-edge-api/issues/22) Follow-ups from Security review of #21 (non-blocking) | none | none |
 | [#8](https://github.com/AIKitLLC/nhtsa-edge-api/issues/8) Bundle an offline copy of NHTSA safety recalls | `type:feature`, `area:pipeline`, `area:routes`, `status:ready`, `priority:p2` | M2 Dataset completeness |
 | [#10](https://github.com/AIKitLLC/nhtsa-edge-api/issues/10) Add NHTSA complaints and [NCAP](https://www.nhtsa.gov/ratings) (New Car Assessment Program) crash-test ratings | `type:feature`, `area:enrichment`, `status:ready`, `priority:p2` | M2 Dataset completeness |
@@ -72,6 +77,7 @@ No open issue tracks `POST /rapid/v1/batch`. Three ready-to-file issues (secret 
 | [#69](https://github.com/AIKitLLC/nhtsa-edge-api/pull/69) Native rulite snapshot of the vPIC dataset — build, CLI, agent catalog | `feat/rulite-native-snapshot` | #68 |
 | This pull request: distribution docs + MCP Registry listing | `feat/rulite-distribution` | #70 |
 | [#23](https://github.com/AIKitLLC/nhtsa-edge-api/pull/23) Add a RapidAPI proxy batch route | `cursor/rapidapi-proxy-route-d053` | none (no matching open issue; draft) |
+| [#32](https://github.com/AIKitLLC/nhtsa-edge-api/pull/32) Add SEC Form 144 insider sale notices dataset | `feat/form144-insider-sale-notices` | #31 |
 
 Merged, not open: [#30](https://github.com/AIKitLLC/nhtsa-edge-api/pull/30) (STATUS and README layout after the EPA dataset; closes #29), [#26](https://github.com/AIKitLLC/nhtsa-edge-api/pull/26) (full EPA / DOE fuel-economy dataset at `/api/v1/fuel-economy`; closes #9; not on production yet: the last production deploy was `d3d1c28`, 2026-10-29), [#28](https://github.com/AIKitLLC/nhtsa-edge-api/pull/28) (leak check on the hub and in README; #27), [#25](https://github.com/AIKitLLC/nhtsa-edge-api/pull/25) (Pwned Passwords range at `/api/v1/leak/password/range/{prefix}`; email lookup written but not mounted; deployed to production 2026-10-29), [#17](https://github.com/AIKitLLC/nhtsa-edge-api/pull/17) (STATUS refresh), [#21](https://github.com/AIKitLLC/nhtsa-edge-api/pull/21) (data.gov key stays on its hosts, proxy cache bypass closed; closes #20), #19 (drop personal workers.dev hostname), #18 (known-renames allowlist for the parity gate), [#6](https://github.com/AIKitLLC/nhtsa-edge-api/pull/6) (agent standards, closes #7), #16, #5, #4, #3, #2, #1.
 
@@ -91,7 +97,7 @@ None exist. The milestones list for this repository was empty on 2026-10-15. The
 | :-- | :-- | :-- |
 | M1 Foundation | Offline vPIC decoder, dataset hub, weekly git-tracked data, dev deploy. Shipped on `main`. | none open |
 | M2 Dataset completeness | Hub datasets that are partial or planned: offline recalls, complaints and NCAP (full fuel economy shipped in #26) | #8, #10 |
-| M3 Further public datasets | Sources named in `HANDOFF.md`: United Kingdom DVSA MOT history, Australian Green Vehicle Guide, Euro NCAP | #11, #12, #13 |
+| M3 Further public datasets | Sources named in `HANDOFF.md`: United Kingdom DVSA MOT history, Australian Green Vehicle Guide, Euro NCAP; plus SEC Form 144 (#31) | #11, #12, #13, #31 |
 
 ## CI
 
