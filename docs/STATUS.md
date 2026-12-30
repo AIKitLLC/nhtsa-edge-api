@@ -1,6 +1,13 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-12-28.
+Updated in the same pull request as every code or docs change. Last updated: 2026-12-30.
+
+## rulite parity coverage (2026-12-30)
+
+[#87](https://github.com/AIKitLLC/nhtsa-edge-api/issues/87) is open pending review.
+The snapshot gate now tracks vPIC data, builders, decoder sources and the golden fixture.
+It compares every WMI and make against the assets and adds explicit model years,
+a UTC year rollover and range-index tests. No milestone changes or new blockers.
 
 ## SEC Form 144 insider sale notices (2026-12-28)
 

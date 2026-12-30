@@ -3,7 +3,7 @@
 //! Decodes every VIN of the repo's golden fixture
 //! (test/fixtures/vpic-golden.json — 300 VINs recorded from the
 //! live vPIC API, the same fixture test/vpic/golden.test.ts locks
-//! the TS decoder against) with BOTH decoders at a fixed `now`
+//! the TS decoder against) with BOTH decoders at matching timestamps
 //! and compares the full DecodeResult field by field.
 //!
 //! The TS reference is produced by rulite/scripts/decode-golden.ts:
@@ -15,9 +15,6 @@ use nhtsa_rulite::decode::{decode_vin, DecodeOptions};
 use nhtsa_rulite::{build_snapshot, Snapshot};
 use serde_json::Value;
 use std::path::{Path, PathBuf};
-
-/// 2026-12-11T00:00:00.000Z — the --now of the reference run.
-const NOW_MS: f64 = 1_796_947_200_000.0;
 
 fn assets_dir() -> Option<PathBuf> {
     if let Ok(d) = std::env::var("VPIC_ASSETS_DIR") {
@@ -110,7 +107,7 @@ fn rust_decode_matches_ts_decode_on_golden_vins() {
         );
         return;
     };
-    assert_eq!(reference.len(), 300, "golden fixture size");
+    assert_eq!(reference.len(), 304, "300 golden VINs + 4 year cases");
 
     let out = std::env::temp_dir().join(format!("nhtsa-rulite-decode-{}", std::process::id()));
     build_snapshot(&assets, &out).expect("build_snapshot");
@@ -125,20 +122,21 @@ fn rust_decode_matches_ts_decode_on_golden_vins() {
             vin,
             &DecodeOptions {
                 model_year,
-                now_ms: NOW_MS,
+                now_ms: entry["nowMs"].as_f64().expect("reference timestamp"),
             },
         )
         .unwrap_or_else(|e| panic!("decode {vin}: {e}"));
         let rust_json = serde_json::to_value(&rust).unwrap();
         if let Some(d) = diff(vin, &rust_json, &entry["result"]) {
-            failures.push(d);
+            failures.push(format!("{d} (year={model_year:?}, now={})", entry["nowMs"]));
         }
     }
     let _ = std::fs::remove_dir_all(&out);
     assert!(
         failures.is_empty(),
-        "{} of 300 VINs differ from the TS decoder:\n{}",
+        "{} of {} cases differ from the TS decoder:\n{}",
         failures.len(),
+        reference.len(),
         failures
             .iter()
             .take(20)

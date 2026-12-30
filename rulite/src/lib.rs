@@ -1365,3 +1365,35 @@ pub fn catalog_search(query: &str) -> Vec<Value> {
 pub fn counts_map(rows: &[(String, usize)]) -> HashMap<String, usize> {
     rows.iter().cloned().collect()
 }
+
+#[cfg(test)]
+mod range_tests {
+    use super::*;
+
+    #[test]
+    fn range_log_omits_empty_blocks_and_preserves_offsets() {
+        let mut log = RangeLog::default();
+        log.push(6.0, 1.0, 0.0, 0, 2);
+        log.push(6.0, 2.0, 0.0, 2, 0);
+        log.push(6.0, 3.0, 0.0, 2, 1);
+        assert_eq!(
+            log.v,
+            [(6.0, 1.0, 0.0, 0.0, 2.0), (6.0, 3.0, 0.0, 2.0, 1.0)]
+        );
+    }
+
+    #[test]
+    fn pattern_index_replaces_only_table_six_without_falling_back() {
+        let mut snap = Snapshot::from_tables(BTreeMap::new());
+        snap.ranges = std::sync::Arc::new(HashMap::from([
+            ((6, 1, 0), (0, 2)),
+            ((6, 1, 1), (2, 3)),
+            ((5, 1, 0), (7, 1)),
+        ]));
+        assert_eq!(snap.range(6, 1.0, 1.0), Some((2, 3)));
+        snap.pattern_ranges = Some(HashMap::from([((6, 1, 0), (4, 1))]));
+        assert_eq!(snap.range(6, 1.0, 0.0), Some((4, 1)));
+        assert_eq!(snap.range(6, 1.0, 1.0), None);
+        assert_eq!(snap.range(5, 1.0, 0.0), Some((7, 1)));
+    }
+}
