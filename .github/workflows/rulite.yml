@@ -10,10 +10,18 @@ on:
     branches: [main]
     paths:
       - "rulite/**"
+      - "data/vpic/**"
+      - "test/fixtures/vpic-golden.json"
+      - "scripts/vpic/**"
+      - "src/vpic/**"
       - ".github/workflows/rulite.yml"
   pull_request:
     paths:
       - "rulite/**"
+      - "data/vpic/**"
+      - "test/fixtures/vpic-golden.json"
+      - "scripts/vpic/**"
+      - "src/vpic/**"
       - ".github/workflows/rulite.yml"
 
 concurrency:

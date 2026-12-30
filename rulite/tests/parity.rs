@@ -3,7 +3,7 @@
 //! (a) Row-count parity: every snapshot table's row count equals
 //!     an independent count taken straight from the JSON assets
 //!     (the same counting the 2026-12-11 spike did in Python).
-//! (b) Lookup parity: sampled WMI records and make->models lists
+//! (b) Lookup parity: all WMI records and make->models lists
 //!     from the snapshot equal the JSON assets (the data the TS
 //!     decode path reads today).
 //! (c) CLI smoke: the shipped binary answers `catalog`,
@@ -185,8 +185,7 @@ fn snapshot_parity_against_json_assets() {
         "patterns ranges must tile the table"
     );
 
-    // (b) lookup parity — WMI sample: every 499th WMI (sorted) +
-    // the two known anchors; >= 20 samples by construction.
+    // (b) Check every WMI in key order.
     let mut wmis: Vec<(String, Value)> = Vec::new();
     for f in list_json(&assets.join("wmi")) {
         let b = read_json(&f);
@@ -195,16 +194,8 @@ fn snapshot_parity_against_json_assets() {
         }
     }
     wmis.sort_by(|a, b| a.0.cmp(&b.0));
-    let mut sample: Vec<&(String, Value)> = wmis.iter().step_by(499).collect();
-    for anchor in ["1HG", "5YJ"] {
-        if let Some(r) = wmis.iter().find(|(w, _)| w == anchor) {
-            if !sample.contains(&r) {
-                sample.push(r);
-            }
-        }
-    }
-    assert!(sample.len() >= 20, "WMI sample too small: {}", sample.len());
-    for (wmi, rec) in &sample {
+    assert!(!wmis.is_empty());
+    for (wmi, rec) in &wmis {
         let info = snap
             .lookup_wmi(wmi)
             .unwrap_or_else(|| panic!("snapshot missing WMI {wmi}"));
@@ -230,7 +221,7 @@ fn snapshot_parity_against_json_assets() {
         );
     }
 
-    // (b2) make -> models parity on a sample of makes
+    // (b2) make -> models parity for every make
     let makes = read_json(&assets.join("catalog/makes.json"));
     let makes = makes.as_array().unwrap();
     let mut asset_models: BTreeMap<i64, Vec<(f64, String)>> = BTreeMap::new();
@@ -245,18 +236,20 @@ fn snapshot_parity_against_json_assets() {
             }
         }
     }
-    let make_sample: Vec<&Value> = makes.iter().step_by(499).collect();
-    assert!(
-        make_sample.len() >= 20,
-        "make sample: {}",
-        make_sample.len()
-    );
-    for m in make_sample {
+    assert!(!makes.is_empty());
+    for m in makes {
         let name = m["name"].as_str().unwrap();
         let id = m["id"].as_f64().unwrap();
-        let (sid, _sname, mut models) = snap
-            .models_for_make(name)
+        // Numeric input is interpreted as an ID, even for a make named "818".
+        let key = if name.parse::<f64>().is_ok() {
+            id.to_string()
+        } else {
+            name.to_owned()
+        };
+        let (sid, sname, mut models) = snap
+            .models_for_make(&key)
             .unwrap_or_else(|| panic!("snapshot missing make {name}"));
+        assert_eq!(sname, name, "make name parity for {id}");
         assert_eq!(sid, id, "make id parity for {name}");
         let mut expect = asset_models.get(&(id as i64)).cloned().unwrap_or_default();
         models.sort_by(|a, b| a.0.total_cmp(&b.0));

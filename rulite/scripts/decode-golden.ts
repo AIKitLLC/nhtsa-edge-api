@@ -5,11 +5,11 @@
  * Decodes every VIN of the repo's golden fixture (test/fixtures/
  * vpic-golden.json — 300 VINs recorded from the live vPIC API) with
  * the TypeScript decoder (src/vpic/decode.ts) over the locally
- * built assets, at a FIXED `now` so the Rust port can reproduce the
+ * built assets, recording each timestamp so Rust can reproduce the
  * run exactly. Two modes:
  *
- *   bun rulite/scripts/decode-golden.ts --out build/ts-decode.json
- *       write [{vin, modelYear, result}] for rulite/tests/decode_parity.rs
+ *   bun rulite/scripts/decode-golden.ts --out=build/ts-decode.json
+ *       write [{vin, modelYear, nowMs, result}] for rulite/tests/decode_parity.rs
  *   bun rulite/scripts/decode-golden.ts --bench
  *       print per-VIN decode latency (mean/p50/p99) as JSON
  *
@@ -67,9 +67,21 @@ if (bench) {
   const out = arg("out", "");
   if (!out) throw new Error("--out <file> is required (or pass --bench)");
   const results = [];
-  for (const e of golden.vins) {
-    const result = await decodeVin(store, e.vin, { modelYear: e.modelYear ?? null, now });
-    results.push({ vin: e.vin, modelYear: e.modelYear ?? null, result });
+  // Keep the benchmark and the 300 recorded VINs unchanged. The same
+  // descriptor should exercise both a matching year and error 12.
+  const vin = "5YJ3E1EA6KF000000"; // Synthetic serial, valid check digit.
+  const cases = [
+    ...golden.vins.map((e) => ({ ...e, now })),
+    { vin, modelYear: 2019, now },
+    { vin, modelYear: 2018, now },
+    // The upper model-year limit is the UTC calendar year + 2.
+    { vin, modelYear: 2019, now: new Date("2016-12-31T23:59:59.999Z") },
+    { vin, modelYear: 2019, now: new Date("2017-01-01T00:00:00.000Z") },
+  ];
+  for (const e of cases) {
+    const modelYear = e.modelYear ?? null;
+    const result = await decodeVin(store, e.vin, { modelYear, now: e.now });
+    results.push({ vin: e.vin, modelYear, nowMs: e.now.getTime(), result });
   }
   writeFileSync(join(root, out), JSON.stringify(results));
   console.log(JSON.stringify({ wrote: out, vins: results.length, dumpVersion: golden.dumpVersion }));
