@@ -16,6 +16,7 @@ import { ASSETS_DIR } from "../helpers/assets";
 
 interface GoldenFile {
   readonly dumpVersion: string;
+  readonly checkedAt: string;
   readonly vins: readonly { vin: string; modelYear?: number; kind: string; live: Record<string, string> }[];
 }
 
@@ -72,9 +73,12 @@ describe.runIf(golden !== null)("Offline decoder vs recorded live vPIC results",
   });
 
   it("reproduces every recorded live field", async () => {
+    // Model-year inference uses a rolling two-year lookahead. Replay the parity run's clock.
+    const now = new Date(golden?.checkedAt ?? "");
+    expect(now.getTime()).not.toBeNaN();
     const failures: string[] = [];
     for (const entry of golden?.vins ?? []) {
-      const result = await decodeVin(store, entry.vin, { modelYear: entry.modelYear ?? null });
+      const result = await decodeVin(store, entry.vin, { modelYear: entry.modelYear ?? null, now });
       const local = toDecodeVinValues(result, entry.live["VIN"] ?? entry.vin);
       failures.push(...diffGoldenFields(entry.vin, local, entry.live));
     }

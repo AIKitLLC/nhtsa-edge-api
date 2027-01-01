@@ -1,6 +1,12 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2026-12-30.
+Updated in the same pull request as every code or docs change. Last updated: 2027-01-01.
+
+## vPIC golden replay (2027-01-01)
+
+[#94](https://github.com/AIKitLLC/nhtsa-edge-api/issues/94) fixes the UTC year rollover in the golden test. Replay now uses the parity run's `checkedAt` timestamp. The existing fixture uses the time from [the December 28 report](https://github.com/AIKitLLC/nhtsa-edge-api/actions/runs/52299469487). All 300 records and the live decoder are unchanged.
+
+Before this PR, 10 issues were open and [#92](https://github.com/AIKitLLC/nhtsa-edge-api/pull/92) was the only open PR. No open milestones or issues marked `status:blocked`.
 
 ## rulite parity coverage (2026-12-30)
 
