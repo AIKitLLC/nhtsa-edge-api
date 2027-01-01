@@ -1,7 +1,7 @@
 # AI Kit Data (nhtsa-edge-api) — Project Handoff
 
 > **Repository**: https://github.com/AIKitLLC/nhtsa-edge-api (AI Kit LLC)
-> **Production**: https://data.ai-kit.net; manual deploy: GitHub Actions *Deploy production* or `pnpm deploy`
+> **Production**: https://data.ai-kit.net; manual deploy: GitHub Actions *Deploy production*
 > **Dev**: `nhtsa-edge-api-dev` (deployed by `.github/workflows/vpic-data.yml`)
 > **Data**: `vPICList_lite_2026_11` as of 2026-12-04 (the source of truth is `dumpVersion` in `data/vpic/manifest.json`, updated by the weekly data workflow)
 
@@ -67,7 +67,7 @@ Branding: `X-Powered-By` / `X-Repository` headers, `_meta` in v1 responses, land
 2. The weekly schedule runs on the default branch only; allow GitHub Actions to push to
    `main` if it is protected (the workflow commits data updates).
 3. Production (data.ai-kit.net): after checking the dev worker, run the *Deploy production*
-   workflow on `main` (or `pnpm deploy`); it also smoke-tests the workers.dev URL. If a deploy
+   workflow on `main`. It also smoke-tests the workers.dev URL. If a deploy
    fails with an authentication error, run *Cloudflare check* (read-only). Use Workers Paid
    (10 ms CPU limit on the free plan).
 4. Ideas: UK DVSA MOT history, Australian Green Vehicle Guide, Euro NCAP ratings — as

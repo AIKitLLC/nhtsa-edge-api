@@ -45,7 +45,7 @@ Before a large refactor, use the arcade-agent MCP server below: `context_for_tas
 2. The pull request description contains `Closes #N` for that issue.
 3. Update `docs/STATUS.md` in the same pull request (open issues, open PRs, milestones, blockers, and the date).
 4. Never merge without Tony's approval. Do not merge your own pull request.
-5. Never deploy. Never run `wrangler login`, `wrangler deploy`, or the Deploy production workflow. Never touch cloud accounts or secrets. Never add a paid service.
+5. Never deploy. Never run `wrangler login`, `wrangler deploy`, or the Deploy production workflow. Deployments are maintainer-controlled through GitHub Actions on `main` only (`vpic-data.yml` for dev, `deploy-production.yml` for production). Never touch cloud accounts or secrets. Never add a paid service.
 
 `docs/STATUS.md` is the live tracker. Labels and issues #7 through #14 exist. The milestones `M1 Foundation`, `M2 Dataset completeness`, and `M3 Further public datasets` are still only a plan in that file. Do not open a duplicate issue.
 
