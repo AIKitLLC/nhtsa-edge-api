@@ -252,7 +252,11 @@ async function main(): Promise<void> {
     mkdirSync(resolve(target, ".."), { recursive: true });
     writeFileSync(
       target,
-      JSON.stringify({ dumpVersion: core.dumpVersion, source: "live vPIC DecodeVINValuesBatch", vins: golden }, null, 1) + "\n"
+      JSON.stringify(
+        { dumpVersion: core.dumpVersion, checkedAt: now.toISOString(), source: "live vPIC DecodeVINValuesBatch", vins: golden },
+        null,
+        1
+      ) + "\n"
     );
     lines.push("", `Golden fixture: ${golden.length} VINs written to ${goldenPath}`);
   }
