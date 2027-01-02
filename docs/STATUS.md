@@ -1,6 +1,12 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2027-01-01.
+Updated in the same pull request as every code or docs change. Last updated: 2027-01-02.
+
+## rul-sqlite v0.6.0 (2027-01-02)
+
+[#97](https://github.com/AIKitLLC/nhtsa-edge-api/issues/97) updates the CLI and WASM pins together. The new CLI reads the previous full snapshot without a rebuild. The snapshot gate and all 304 decode cases pass. The actual wasm32 package still fails on Zstd tiles with either pin ([#98](https://github.com/AIKitLLC/nhtsa-edge-api/issues/98)).
+
+Before this PR, 10 issues were open and [#92](https://github.com/AIKitLLC/nhtsa-edge-api/pull/92) was the only open PR. No open milestones or issues marked `status:blocked`.
 
 ## Worker deployment guard (2027-01-01)
 
