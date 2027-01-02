@@ -380,6 +380,11 @@ off otherwise, which would take down the original URL.
 
 ---
 
+## More from AI Kit
+
+- [rul-sqlite](https://github.com/AIKitLLC/rul-sqlite): the rulite format behind the offline vPIC snapshot above.
+- [Game & Product Design Skills](https://aikitllc.github.io/game-product-design-skills/): an open skill pack that gives coding agents (Claude Code, Cursor, Codex) game tactics, player psychology, economy, polish, map and 3D design knowledge. Install with `npx skills add AIKitLLC/game-product-design-skills`.
+
 ## Legal
 
 - vPIC data is a work of the U.S. Government, in the public domain (17 U.S.C. § 105).
