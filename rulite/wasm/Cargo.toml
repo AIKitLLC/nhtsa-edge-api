@@ -13,6 +13,8 @@ license = "MIT"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+# Native snapshots include Zstd tiles, but the C decoder is unavailable on wasm32.
+ruzstd = "0.9.1"
 # Pinned to the wasm-bindgen CLI used to generate the JS glue
 # (schema versions must match). Check with: wasm-bindgen --version
 wasm-bindgen = "=0.2.130"

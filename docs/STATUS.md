@@ -1,6 +1,12 @@
 # Status
 
-Updated in the same pull request as every code or docs change. Last updated: 2027-01-01.
+Updated in the same pull request as every code or docs change. Last updated: 2027-01-02.
+
+## Web snapshot decoding (2027-01-02)
+
+[#98](https://github.com/AIKitLLC/nhtsa-edge-api/issues/98) covers Zstd tiles in the packed core and pattern shards. The generated wasm32 package now opens the existing export and matches the 300 TypeScript cases without a model-year override. The same check passes locally with [#99](https://github.com/AIKitLLC/nhtsa-edge-api/pull/99) applied.
+
+Before this PR, 10 issues were open. [#92](https://github.com/AIKitLLC/nhtsa-edge-api/pull/92) and [#99](https://github.com/AIKitLLC/nhtsa-edge-api/pull/99) were open. No open milestones or issues marked `status:blocked`.
 
 ## Worker deployment guard (2027-01-01)
 

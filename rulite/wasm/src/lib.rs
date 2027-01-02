@@ -78,6 +78,7 @@ fn read_ccol(bytes: &[u8]) -> Result<Vec<f64>, String> {
         return Err("ccol tile count mismatch".into());
     }
     let mut tiles = Vec::with_capacity(n_tiles);
+    let mut zstd = ruzstd::decoding::FrameDecoder::new();
     let mut off = 21usize;
     let mut remaining = rows;
     for _ in 0..n_tiles {
@@ -91,11 +92,29 @@ fn read_ccol(bytes: &[u8]) -> Result<Vec<f64>, String> {
             return Err("ccol truncated tile payload".into());
         }
         let len = remaining.min(tile_size);
-        tiles.push(Tile {
-            codec,
-            data: bytes[off..off + plen].to_vec(),
-            len,
-        });
+        // The native writer can select Zstd for both core and pattern tiles.
+        // rulite-columns omits its C decoder on wasm32. Give the shared codec
+        // the original little-endian f64 bytes instead, also in host tests.
+        let payload = &bytes[off..off + plen];
+        let (codec, data) = if codec == CodecId::Zstd {
+            let size = len.checked_mul(8).ok_or("ccol tile size overflow")?;
+            let mut raw = vec![0; size];
+            let written = zstd
+                .decode_all(payload, &mut raw)
+                .map_err(|e| e.to_string())?;
+            if written != size {
+                return Err("ccol Zstd tile length mismatch".into());
+            }
+            if let Some(expected) = zstd.get_checksum_from_data() {
+                if zstd.get_calculated_checksum() != Some(expected) {
+                    return Err("ccol Zstd tile checksum mismatch".into());
+                }
+            }
+            (CodecId::Raw, raw)
+        } else {
+            (codec, payload.to_vec())
+        };
+        tiles.push(Tile { codec, data, len });
         off += plen;
         remaining -= len;
     }

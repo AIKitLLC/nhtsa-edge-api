@@ -53,9 +53,17 @@ wasm-bindgen --target web --out-dir pkg \
 ```
 
 `wasm-bindgen` CLI must match the pinned crate version (0.2.130).
-Output module: 2,083,277 B (no `wasm-opt` in the pipeline).
+The package uses a pure Rust Zstd decoder for the compressed tiles
+the native writer can select for core columns and pattern shards.
+Existing web snapshots need no re-export.
 
 ## Verify
+
+- Offline wasm32 parity with the packed v3 export. Generate the same reference
+  as the native gate with `bun rulite/scripts/decode-golden.ts --out=build/ts-decode.json`
+  from the repository root after `pnpm build:data`. From this directory run
+  `node test-packed-snapshot.mjs pkg <export dir> ../../build/ts-decode.json`.
+  This runs the generated package on the cases without an explicit model year.
 
 - In-crate parity (WASM loader path vs native snapshot, 5 VINs,
   decode JSON byte-identical):
