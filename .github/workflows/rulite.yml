@@ -68,3 +68,19 @@ jobs:
         working-directory: rulite
         env:
           VPIC_ASSETS_DIR: ${{ github.workspace }}/build/assets/vpic
+
+      - name: Compare the generated wasm32 package with the TypeScript reference
+        working-directory: rulite
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --release --locked --manifest-path wasm/Cargo.toml --target wasm32-unknown-unknown
+          # Pinned to wasm/Cargo.toml. Verify the upstream Linux CLI before extracting it.
+          archive=wasm-bindgen-0.2.130-x86_64-unknown-linux-musl
+          curl -fsSL --retry 3 "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/$archive.tar.gz" -o "$RUNNER_TEMP/bindgen.tar.gz"
+          echo "9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f  $RUNNER_TEMP/bindgen.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/bindgen.tar.gz" -C "$RUNNER_TEMP" "$archive/wasm-bindgen"
+          "$RUNNER_TEMP/$archive/wasm-bindgen" --target web --out-dir "$RUNNER_TEMP/pkg" \
+            wasm/target/wasm32-unknown-unknown/release/nhtsa_rulite_wasm.wasm
+          target/release/nhtsa-rulite build --assets ../build/assets/vpic --out "$RUNNER_TEMP/full"
+          target/release/nhtsa-rulite export-web "$RUNNER_TEMP/full" "$RUNNER_TEMP/web"
+          node wasm/test-packed-snapshot.mjs "$RUNNER_TEMP/pkg" "$RUNNER_TEMP/web" ../build/ts-decode.json
