@@ -1,5 +1,7 @@
 # AI Kit Data
 
+[![Architecture report: arcade-agent](https://img.shields.io/badge/architecture%20report-arcade--agent-4c6ef5)](https://github.com/tuannx/arcade-agent-action)
+
 US public data at the edge, served at **https://data.ai-kit.net** from **Cloudflare Workers**.
 The site is a hub of datasets; the first one is NHTSA's vehicle database (vPIC), decoded
 **offline** inside the Worker. The repository, Worker and package keep the name
