@@ -4,9 +4,15 @@ Updated in the same pull request as every code or docs change. Last updated: 202
 
 ## rul-sqlite v0.6.0 (2027-01-02)
 
-[#97](https://github.com/AIKitLLC/nhtsa-edge-api/issues/97) updates the CLI and WASM pins together. The new CLI reads the previous full snapshot without a rebuild. The snapshot gate and all 304 decode cases pass. The actual wasm32 package still fails on Zstd tiles with either pin ([#98](https://github.com/AIKitLLC/nhtsa-edge-api/issues/98)).
+[#97](https://github.com/AIKitLLC/nhtsa-edge-api/issues/97) updates the CLI and WASM pins together. The new CLI reads the previous full snapshot without a rebuild and matches all 304 decode cases. With [#100](https://github.com/AIKitLLC/nhtsa-edge-api/pull/100) merged, the generated wasm32 package also matches all 300 web cases on both the previous and rebuilt exports.
 
-Before this PR, 10 issues were open and [#92](https://github.com/AIKitLLC/nhtsa-edge-api/pull/92) was the only open PR. No open milestones or issues marked `status:blocked`.
+Nine issues and two PRs ([#92](https://github.com/AIKitLLC/nhtsa-edge-api/pull/92) and [#99](https://github.com/AIKitLLC/nhtsa-edge-api/pull/99)) are open. No open milestones or issues marked `status:blocked`.
+
+## Web snapshot decoding (2027-01-02)
+
+[#98](https://github.com/AIKitLLC/nhtsa-edge-api/issues/98) covers Zstd tiles in the packed core and pattern shards. The generated wasm32 package now opens the existing export and matches the 300 TypeScript cases without a model-year override. The same check passes locally with [#99](https://github.com/AIKitLLC/nhtsa-edge-api/pull/99) applied.
+
+Before this PR, 10 issues were open. [#92](https://github.com/AIKitLLC/nhtsa-edge-api/pull/92) and [#99](https://github.com/AIKitLLC/nhtsa-edge-api/pull/99) were open. No open milestones or issues marked `status:blocked`.
 
 ## Worker deployment guard (2027-01-01)
 
