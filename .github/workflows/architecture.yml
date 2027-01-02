@@ -28,3 +28,8 @@ jobs:
           post-pr-comment: "false"
           upload-artifacts: "false"
           store-baseline-on-push: "false"
+      - name: Add architecture report to job summary
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: python3 .github/arcade-agent/architecture-summary.py
