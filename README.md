@@ -247,13 +247,9 @@ RAPIDAPI_PROXY_SECRET=replace-with-the-proxy-secret
 RAPIDAPI_BATCH_MAX=100
 ```
 
-On a deployed Worker the secret is set with Wrangler. `wrangler secret put` publishes a
-Worker version, so run it only when a deploy is intended:
-
-```bash
-npx wrangler secret put RAPIDAPI_PROXY_SECRET --env dev # dev worker first
-npx wrangler secret put RAPIDAPI_PROXY_SECRET           # production, separately approved
-```
+Changing a Worker secret publishes a version. Coordinate secret changes with the
+maintainer through the approved deployment process, first for dev and separately
+for production. The deployment workflows do not provision this secret.
 
 Use the same value RapidAPI is configured to send in `X-RapidAPI-Proxy-Secret`. This
 repository does not contain that value.
@@ -320,6 +316,11 @@ docs/vpic-reference/    NHTSA's decode functions, verbatim, as the porting refer
 
 ## Deployment
 
+Deploy only through GitHub Actions on `main`. The `deploy` and `deploy:dev` scripts
+exit before building assets or starting Wrangler outside the corresponding workflow.
+Keep deployment credentials in Actions. Use `pnpm dev` for local development and
+`pnpm build` for a dry run.
+
 The worker and its data deploy together (`assets` in `wrangler.jsonc`), so every
 deployment is one immutable version that `wrangler rollback` can restore.
 
@@ -345,10 +346,10 @@ Without them the deploy job is skipped with a warning; everything else still run
 Production is served at **https://data.ai-kit.net**. It is deployed manually after the dev worker has been checked, so a data
 update never reaches production without a person looking at it:
 
-- **From GitHub:** Actions → *Deploy production* → Run workflow on `main`, type `deploy`.
-  It runs the tests, deploys, and smoke-tests the live site. Add required reviewers to the
-  `production` environment (Settings → Environments) to make it a two-person step.
-- **Or locally:** `pnpm deploy`.
+In GitHub Actions, run *Deploy production* (`deploy-production.yml`) on `main` and
+type `deploy`. It runs the tests, deploys, and smoke-tests the live site. Add required
+reviewers to the `production` environment (Settings → Environments) to make it a
+two-person step.
 
 The custom domain is the `routes` entry of `wrangler.jsonc`; it needs the `ai-kit.net` zone on
 the same Cloudflare account, and wrangler then creates the DNS record and the certificate itself.
@@ -358,14 +359,6 @@ the token, the zone and what is already bound to the hostname (read-only).
 
 `workers_dev` is set to `true` on purpose: configuring `routes` makes wrangler turn workers.dev
 off otherwise, which would take down the original URL.
-
-### Manual
-
-```bash
-npx wrangler login
-pnpm deploy:dev      # nhtsa-edge-api-dev
-pnpm deploy          # nhtsa-edge-api (production)
-```
 
 ### Configuration (`wrangler.jsonc` vars)
 

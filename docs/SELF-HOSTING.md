@@ -60,4 +60,9 @@ A successful decode has `X-Decode-Source: LOCAL_VPIC` and an `X-Vpic-Data-Versio
 
 ## Deploy to your own account
 
-After verifying locally and checking that the Wrangler session and routes belong to your account, run `pnpm deploy` for the top-level configuration or `pnpm deploy:dev` for `env.dev`. Both scripts rebuild the data before deploying. Use the URL printed by Wrangler in place of `http://localhost:8787` in the same two checks above. The upstream project's production deployment remains managed by its maintainers.
+After verifying locally, configure [the deployment workflows](../README.md#deployment)
+in your own repository with your account’s credentials in GitHub Actions secrets.
+Use `vpic-data.yml` on `main` for dev. Repeat the two checks above with your dev
+URL before running `deploy-production.yml` on `main`. Review the workflow's
+domain and smoke-test URLs for your deployment first. Do not deploy from a local
+Wrangler session.

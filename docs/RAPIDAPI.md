@@ -53,14 +53,10 @@ returned with that section empty. Errors use the standard envelope
 
 ## Worker configuration (operator side, needs deploy approval)
 
-`wrangler secret put` publishes a Worker version, so it is a deploy action.
-Agents do not run it. Sequence for the person doing it, after the pull request
-is approved and merged:
-
-```bash
-npx wrangler secret put RAPIDAPI_PROXY_SECRET --env dev   # dev Worker first
-npx wrangler secret put RAPIDAPI_PROXY_SECRET             # production, separately approved
-```
+Changing a Worker secret publishes a version. The current deploy workflows
+do not provision this secret. A maintainer must arrange an approved CI step
+for dev first and get separate approval for production. Do not set Worker
+secrets from a local session.
 
 Optional: set plain var `RAPIDAPI_BATCH_MAX` in `wrangler.jsonc` (default 100
 is in code; only set it to change the limit). Never commit the secret value.
@@ -108,7 +104,7 @@ PR #23 merged, plus explicit deploy approval. `wrangler secret put` publishes
 a Worker version. Agents do not run it and do not read or write secrets.
 
 ## Steps (person with deploy rights)
-1. `npx wrangler secret put RAPIDAPI_PROXY_SECRET --env dev`
+1. Have the maintainer provision `RAPIDAPI_PROXY_SECRET` for dev through the approved CI step.
 2. Set the proxy secret in the RapidAPI provider console to the same value.
    Do not paste the value into this issue, git, or chat.
 3. Run the direct-to-origin negative check in docs/RAPIDAPI.md (expect 403
